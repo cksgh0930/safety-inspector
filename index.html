@@ -771,7 +771,7 @@
       <div class="form-row-equal">
         <div>
           <label>점검 담당자</label>
-          <input id="inspector" type="text" value="근로감독관" placeholder="근로감독관 성명" oninput="onBasicInfoInput()">
+          <input id="inspector" type="text" placeholder="점검자 성명 입력" oninput="onBasicInfoInput()">
         </div>
         <div>
           <label>점검일자</label>
@@ -2572,7 +2572,7 @@ function resetForm() {
   }
   renderSelectedIndustryChips();
   syncConstructionCostUI();
-  document.getElementById('inspector').value = '근로감독관';
+  document.getElementById('inspector').value = '';
   setTodayDate();
   document.getElementById('industryStepBox').style.display = 'block';
   updateWorkerTierBadge();
@@ -3611,6 +3611,16 @@ function openFineModal(editIdx = null, prefillVio = null) {
     '<label>근거 법조문</label><input type="text" class="f-law" placeholder="근거 법조문 선택 시 자동 입력됩니다" value="' + esc(f.law) + '">' +
     '<label>부과 금액 (근로자수 감경·면제 자동 반영)</label><input type="text" class="f-amount" placeholder="예: 300만원 또는 면제 (0원)" value="' + esc(f.amount) + '">' +
     '<label>비고 (차수·단위·감경/면제 내역)</label><input type="text" class="f-note" placeholder="예: 1차 위반 / 10~49인 20% 감경" value="' + esc(f.note) + '">' +
+    '<div class="fine-extra-box" style="border-color:#93c5fd; background:#eff6ff; margin-top:8px;">' +
+      '<label style="display:flex; align-items:center; gap:6px; margin:0; color:#1e3a8a; font-size:12px; cursor:pointer;">' +
+        '<input type="checkbox" class="f-link-vio-chk" style="width:auto; margin:0;" ' + (editIdx === null ? 'checked' : '') + ' onchange="toggleFineLinkedActionBox(this)">' +
+        '✅ 위반사항(시정지시)에도 함께 자동 추가' +
+      '</label>' +
+      '<div class="f-link-action-wrap" style="margin-top:6px; ' + (editIdx === null ? '' : 'display:none;') + '">' +
+        '<label style="margin-top:0; font-size:11px; color:#1e40af;">시정지시 조치내용 (과태료 항목에 맞춰 자동 작성 · 수정 가능)</label>' +
+        '<input type="text" class="f-link-action" placeholder="예: 안전보건교육 즉시 실시" value="' + esc(f.linkedAction || '') + '">' +
+      '</div>' +
+    '</div>' +
     '<label>증빙 사진 (선택)</label>' +
     '<div class="photo-btn-row" style="flex-wrap:wrap;">' +
       '<button type="button" class="btn-cam" onclick="this.parentElement.querySelector(\'.f-photo-cam\').click()">📷 촬영</button>' +
@@ -3773,12 +3783,44 @@ function saveFineFromModal() {
     alert('과태료 부과 내용을 입력하세요.');
     return;
   }
+  const linkChk = div.querySelector('.f-link-vio-chk');
+  const linkActInp = div.querySelector('.f-link-action');
+  const shouldLinkVio = Boolean(linkChk && linkChk.checked);
+  const linkedAction = (linkActInp && linkActInp.value.trim())
+    ? linkActInp.value.trim()
+    : buildCorrectiveActionFromFine(item.text, item.law);
+  item.linkedAction = linkedAction;
+
   if (editingFineIdx !== null) {
     currentFines[editingFineIdx] = item;
   } else {
     currentFines.push(item);
   }
   renderCompletedFines();
+
+  if (shouldLinkVio) {
+    const extraDetail = [];
+    if (item.eduNames) extraDetail.push('대상 근로자: ' + item.eduNames);
+    if (item.msdsNames) extraDetail.push('대상 물질: ' + item.msdsNames);
+    const vioText = item.text + (extraDetail.length ? ' (' + extraDetail.join(' / ') + ')' : '');
+    const linkedVio = {
+      actType: '시정지시',
+      loc: '',
+      target: item.target || '사업장 전반',
+      text: vioText,
+      law: item.law,
+      action: linkedAction,
+      photo: item.photo
+    };
+    const completedList = document.getElementById('completedVioList');
+    if (completedList) {
+      completedList.appendChild(createVioElement(linkedVio, true, true));
+      renumber();
+    }
+    showToast('💰 과태료 + ✅ 시정지시가 함께 추가되었습니다.');
+  } else {
+    showToast('💰 과태료 내역이 반영되었습니다.');
+  }
   closeFineModal();
 }
 
@@ -3952,6 +3994,73 @@ function calculateFineAmount(div) {
 
   const noteParts = [stepLabel, item.unit + ' (' + qty + ')', ev.label];
   div.querySelector('.f-note').value = noteParts.join(' / ');
+
+  const linkActInp = div.querySelector('.f-link-action');
+  if (linkActInp) {
+    linkActInp.value = buildCorrectiveActionFromFine(item.text, item.law);
+  }
+}
+
+function toggleFineLinkedActionBox(chk) {
+  const box = chk && chk.closest('.fine-extra-box');
+  const wrap = box && box.querySelector('.f-link-action-wrap');
+  if (wrap) wrap.style.display = chk.checked ? 'block' : 'none';
+}
+
+function buildCorrectiveActionFromFine(textStr, lawStr) {
+  let s = String(textStr || '').trim();
+  if (!s) return '관련 법정 안전보건 의무사항 즉시 이행';
+  const rules = [
+    [/게시하지 않거나 갖추어 두지 않은 경우$/, '즉시 게시 및 비치'],
+    [/작성·제출하지 않은 경우$/, '즉시 작성 및 제출'],
+    [/작성하여 제출하지 않은 경우$/, '즉시 작성 및 제출'],
+    [/작성하여 고용노동부장관에게 제출하지 않은 경우$/, '즉시 작성 및 제출'],
+    [/작성·확인하지 않은 경우$/, '즉시 작성 및 확인 이행'],
+    [/작성·보존하지 않은 경우$/, '즉시 작성 및 법정기간 보존'],
+    [/작성하지 않은 경우$/, '즉시 작성'],
+    [/보존하지 않은 경우$/, '즉시 구비 및 법정기간 보존 철저'],
+    [/갖추어 두지 않은 경우$/, '사업장 내 즉시 비치'],
+    [/갖추지 않은 경우$/, '법정 기준에 맞게 즉시 설치·구비'],
+    [/선임하지 않은 경우$/, '즉시 선임 및 선임신고 이행'],
+    [/두지 않은 경우$/, '즉시 선임·배치'],
+    [/지정하지 않은 경우$/, '즉시 지정'],
+    [/업무를 수행하도록 하지 않은 경우$/, '법정 직무 즉시 수행 조치'],
+    [/직무를 수행하도록 하지 않은 경우$/, '법정 직무 즉시 수행 조치'],
+    [/구성·운영하지 않은 경우$/, '즉시 구성 및 정기 운영'],
+    [/개최하지 않거나 회의록을 작성·보존하지 않은 경우$/, '정기회의 즉시 개최 및 회의록 작성·보존'],
+    [/이수하도록 하지 않은 경우$/, '즉시 교육 이수 조치'],
+    [/교육을 하지 않은 경우$/, '즉시 교육 실시 및 결과 보존'],
+    [/경고표시를 하지 않은 경우$/, '용기·포장에 경고표시 즉시 부착'],
+    [/제공하지 않은 경우$/, '즉시 제공 이행'],
+    [/안전검사를 받지 않은 경우$/, '즉시 안전검사 수검'],
+    [/사용한 경우$/, '즉시 사용중단 및 안전검사 합격 후 사용'],
+    [/부착하지 않은 경우$/, '즉시 부착'],
+    [/건강진단을 하지 않은 경우$/, '대상 근로자 건강진단 즉시 실시'],
+    [/작업환경측정을 하지 않은 경우$/, '즉시 작업환경측정 실시'],
+    [/준수하지 않은 경우$/, '법정 설치·관리기준 즉시 보완·준수'],
+    [/보고하지 않거나 거짓 보고한 경우$/, '사실대로 즉시 보고 이행'],
+    [/보고하지 않은 경우$/, '즉시 보고 이행'],
+    [/알리지 않은 경우$/, '해당 작업장 근로자에게 즉시 게시·안내'],
+    [/전혀 계상하지 않은 경우$/, '법정 기준액 이상 즉시 계상'],
+    [/계상한 경우\(부족계상·미계상액 한도\)$/, '법정 기준액 이상 부족분 즉시 추가 계상'],
+    [/목적으로 사용한 경우\(.*\)$/, '목적 외 사용 금지 및 정산·환수 조치'],
+    [/계약을 체결하지 않은 경우$/, '재해예방전문지도기관 기술지도 계약 즉시 체결'],
+    [/설치·부착하지 않은 경우$/, '안전보건표지 즉시 설치·부착'],
+    [/게시하지 않은 경우$/, '명령받은 사항 사업장 내 즉시 게시'],
+    [/통지하지 않은 경우$/, '근로자대표에게 즉시 통지'],
+    [/착용하지 않은 경우$/, '지급된 개인보호구 즉시 착용 철저'],
+    [/이행하지 않은 경우$/, '법정 안전보건 조치 즉시 이행'],
+    [/받지 않은 경우$/, '즉시 수검·확인 이행'],
+    [/거치지 않은 경우$/, '심의·의결 또는 근로자대표 동의 절차 즉시 이행'],
+    [/하지 않은 경우$/, '즉시 실시·이행'],
+    [/위반한 경우$/, '법정 기준 즉시 준수·시정']
+  ];
+  for (let i = 0; i < rules.length; i++) {
+    if (rules[i][0].test(s)) {
+      return s.replace(rules[i][0], rules[i][1]).replace(/\s{2,}/g, ' ').trim();
+    }
+  }
+  return s.replace(/\s*경우$/, '') + ' 즉시 시정조치 이행';
 }
 
 // ==========================================
@@ -4338,7 +4447,7 @@ function renderReport(i) {
       : '';
 
     // 원본 HWPX 동일 표지 + 우측 상단 결재란(모든 외곽선 연결) + 4열 정렬 성명줄 + 1페이지 꽉 찬 레이아웃
-    const inspDisplay = (r.inspector && r.inspector.trim()) ? r.inspector.trim() : '근로감독관';
+    const inspDisplay = (r.inspector && r.inspector.trim()) ? r.inspector.trim() : '';
     reportEl.innerHTML =
       modeToggleHtml +
       '<div class="patrol-doc">' +
@@ -5022,7 +5131,7 @@ function parseTextIntoChipGroups(rawText) {
     segments.push({ type: 'plain', text: text.slice(lastIdx) });
   }
   if (groupCount === 0) return null;
-  return { raw: text, segments, singleMode: false };
+  return { raw: text, segments, singleMode: true };
 }
 
 function buildTextFromChipState(state) {
