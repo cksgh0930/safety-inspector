@@ -737,14 +737,535 @@
     .patrol-cover-inner { min-height: 212mm !important; }
     .patrol-page-break { display: none !important; }
   }
+
+  /* ===== v1.0.10 UI/UX 전면 업그레이드 스타일 ===== */
+  :root {
+    --bg: #eef2f7;
+    --surface: #ffffff;
+    --surface-sub: #f8fafc;
+    --border: #d5deea;
+    --border-strong: #64748b;
+    --text: #0f172a;
+    --text-sub: #334155;
+    --text-muted: #64748b;
+    --primary: #16325c;
+    --primary-bright: #1d4ed8;
+    --primary-soft: #eff6ff;
+    --primary-border: #bfdbfe;
+    --green: #0f766e;
+    --green-soft: #f0fdfa;
+    --green-border: #99f6e4;
+    --amber: #b45309;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --danger: #dc2626;
+    --danger-soft: #fef2f2;
+    --radius: 12px;
+  }
+  .card {
+    border-radius: 14px;
+    padding: 14px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  }
+  .card h3.app-brand-header {
+    padding-bottom: 11px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-mascot {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    border: 1.5px solid #99f6e4;
+    background: #ccfbf1;
+    box-shadow: 0 2px 6px rgba(15, 118, 110, 0.16);
+    flex-shrink: 0;
+    object-fit: cover;
+  }
+  .brand-titles {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .brand-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .brand-title-main {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--primary);
+    letter-spacing: -0.02em;
+  }
+  .brand-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 1단계 서브 카드 계층 */
+  .step1-subcard {
+    background: #ffffff;
+    border: 1px solid #dbe4f0;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+  }
+  .step1-subcard-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #e2e8f0;
+  }
+  input, select {
+    padding: 9px 11px;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    min-height: 40px;
+  }
+  input:focus, select:focus {
+    border-color: var(--primary-bright);
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14);
+  }
+
+  /* 규모 배지 상태 카드 */
+  .worker-tier-badge {
+    border-radius: 10px;
+    padding: 10px 12px;
+    border-left: 4px solid #64748b;
+    background: #f8fafc;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+    font-size: 12px;
+  }
+  .worker-tier-badge.is-exempt {
+    border-left-color: #dc2626;
+    background: #fef2f2;
+  }
+  .worker-tier-badge.is-reduced {
+    border-left-color: #d97706;
+    background: #fffbeb;
+  }
+
+  /* 2단계 상단 다크 요약 바 + 실시간 합계 스트립 */
+  .step2-header-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+    border-radius: 12px;
+    padding: 10px 12px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.16);
+  }
+  .step2-bar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .step2-live-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding-top: 7px;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    font-size: 11.5px;
+  }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 11px;
+  }
+  .live-pill.is-vio { background: rgba(56, 189, 248, 0.18); color: #bae6fd; border: 1px solid rgba(56, 189, 248, 0.35); }
+  .live-pill.is-fine { background: rgba(251, 191, 36, 0.2); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.4); }
+
+  /* 2단계 위반 입력 3단계 위저드 인디케이터 */
+  .vio-wizard-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    margin-bottom: 8px;
+  }
+  .vio-wiz-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 4px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    transition: all 0.15s;
+  }
+  .vio-wiz-step.done {
+    background: #16325c;
+    color: #ffffff;
+    border-color: #16325c;
+  }
+  .vio-wiz-step.current {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #93c5fd;
+  }
+
+  /* 조치유형 알약 버튼 (야외 고대비) */
+  .act-type-row {
+    gap: 5px;
+    margin-top: 4px;
+  }
+  .act-pill {
+    padding: 8px 4px;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 11.5px;
+    font-weight: 800;
+    transition: all 0.12s;
+  }
+  .act-pill.active {
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    transform: translateY(-1px);
+  }
+  .act-pill.active[data-val="시정지시"] { background: #1d4ed8; color: #fff; border-color: #1e40af; }
+  .act-pill.active[data-val="작업중지"] { background: #dc2626; color: #fff; border-color: #991b1b; }
+  .act-pill.active[data-val="사법조치"] { background: #d97706; color: #fff; border-color: #b45309; }
+  .act-pill.active[data-val="행정권고"] { background: #0f766e; color: #fff; border-color: #115e59; }
+
+  /* 사진 썸네일 카드 + 플로팅 오버레이 툴바 */
+  .photo-card-wrap {
+    position: relative;
+    display: none;
+    margin-top: 8px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #0f172a;
+    border: 1.5px solid #94a3b8;
+    max-width: 280px;
+    box-shadow: 0 3px 10px rgba(15,23,42,0.14);
+  }
+  .photo-card-wrap.has-photo {
+    display: block;
+  }
+  .photo-card-wrap img.v-preview,
+  .photo-card-wrap img.f-preview {
+    width: 100%;
+    max-width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    margin-top: 0;
+    border: 0;
+    border-radius: 0;
+    display: block;
+  }
+  .photo-overlay-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    gap: 5px;
+    padding: 7px;
+    background: linear-gradient(to top, rgba(15, 23, 42, 0.88), rgba(15, 23, 42, 0.25));
+  }
+  .photo-overlay-bar button {
+    flex: 1;
+    margin: 0;
+    padding: 6px 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: 6px;
+    min-height: 32px;
+    backdrop-filter: blur(4px);
+  }
+  .photo-overlay-bar .btn-photo-mark { background: rgba(239, 246, 255, 0.95); color: #1d4ed8; border: 1px solid #93c5fd; }
+  .photo-overlay-bar .btn-photo-save { background: rgba(236, 253, 245, 0.95); color: #047857; border: 1px solid #6ee7b7; }
+  .photo-overlay-bar .btn-photo-del { background: rgba(254, 242, 242, 0.95); color: #dc2626; border: 1px solid #fca5a5; }
+
+  /* 작성 완료 위반 카드 2줄 요약 레이아웃 */
+  .vio.is-completed {
+    border-radius: 10px;
+    padding: 9px 11px;
+    transition: box-shadow 0.15s;
+  }
+  .vio.is-completed:hover {
+    box-shadow: 0 2px 8px rgba(15, 118, 110, 0.1);
+  }
+  .vio-inline-brief {
+    white-space: normal;
+    line-height: 1.38;
+  }
+  .vio-brief-line1 {
+    font-size: 12.5px;
+    color: var(--text);
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .vio-brief-line2 {
+    margin-top: 3px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    font-size: 10.5px;
+  }
+  .vio-law-pill {
+    background: #e2e8f0;
+    color: #334155;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+  .vio-photo-pill {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+  }
+
+  /* 바텀시트 추천 검색 칩 */
+  .bs-quick-chips {
+    display: flex;
+    gap: 5px;
+    overflow-x: auto;
+    padding: 6px 0 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .bs-quick-chips::-webkit-scrollbar { display: none; }
+  .bs-qchip {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: 99px;
+    background: #ffffff;
+    color: #1e3a5f;
+    border: 1px solid #cbd5e1;
+    cursor: pointer;
+  }
+  .bs-qchip.is-active {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+  }
+
+  /* 과태료 모달 3단 카드 구조 */
+  .fine-step-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px 11px;
+    margin-bottom: 9px;
+  }
+  .fine-step-card.is-step1 { border-color: #fcd34d; background: #fffdf7; }
+  .fine-step-card.is-step2 { border-color: #bfdbfe; background: #f8fbff; }
+  .fine-step-card.is-step3 { border-color: #86efac; background: #f0fdf4; }
+  .fine-step-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .fine-hero-preview {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    border: 1.5px solid #f59e0b;
+    border-radius: 9px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .fine-hero-preview.is-exempt {
+    background: #fef2f2;
+    border-color: #fca5a5;
+  }
+  .fine-hero-label { font-size: 11.5px; font-weight: 700; color: #92400e; }
+  .fine-hero-val { font-size: 20px; font-weight: 900; color: #b45309; letter-spacing: -0.02em; }
+  .fine-hero-preview.is-exempt .fine-hero-label,
+  .fine-hero-preview.is-exempt .fine-hero-val { color: #b91c1c; }
+
+  /* 점검기록 목록 미니 대시보드 */
+  .list-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .list-kpi-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 9px 8px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+  }
+  .list-kpi-lbl { font-size: 10.5px; font-weight: 700; color: #64748b; }
+  .list-kpi-val { font-size: 16px; font-weight: 900; color: var(--primary); margin-top: 2px; }
+  .list-kpi-card.is-vio .list-kpi-val { color: #1d4ed8; }
+  .list-kpi-card.is-fine .list-kpi-val { color: #b45309; }
+
+  /* 보고서 상단 슬림 액션바 + 더보기 드롭다운 */
+  .report-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+    position: relative;
+  }
+  .report-more-wrap { position: relative; }
+  .report-more-pop {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 5px);
+    min-width: 185px;
+    background: #fff;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(15,23,42,0.18);
+    z-index: 9500;
+    padding: 5px;
+  }
+  .report-more-pop.open { display: block; }
+  .report-more-item {
+    width: 100%;
+    margin: 0 0 3px 0;
+    padding: 9px 10px;
+    text-align: left;
+    background: #fff;
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 700;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .report-more-item:last-child { margin-bottom: 0; }
+  .report-more-item:hover, .report-more-item:active { background: var(--primary-soft); color: var(--primary); }
+
+
+  .btn-quick-fine-bar {
+    margin: 0;
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 99px;
+    background: #f59e0b;
+    color: #0f172a;
+    border: 1px solid #fde68a;
+    white-space: nowrap;
+  }
+  .btn-quick-fine-search {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #fffbeb;
+    color: #92400e;
+    border: 1.5px solid #f59e0b;
+    border-radius: 8px;
+    padding: 9px 11px;
+    margin: 0 0 8px 0;
+    font-size: 12.5px;
+    font-weight: 800;
+    text-align: left;
+  }
+  .btn-quick-fine-search span.sub-pill {
+    font-size: 11px;
+    background: #fff;
+    color: #b45309;
+    border: 1px solid #fcd34d;
+    padding: 1px 7px;
+    border-radius: 99px;
+    font-weight: 700;
+  }
+  .fine-modal-added-strip {
+    display: none;
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin-bottom: 9px;
+    font-size: 11.5px;
+    color: #92400e;
+  }
+  .fine-modal-added-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+  }
+  .fine-modal-added-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 5px;
+  }
+  .fine-added-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #fff;
+    border: 1px solid #f59e0b;
+    color: #78350f;
+    border-radius: 99px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
 </style>
 </head>
 <body>
 
 <div id="inputSection">
   <div class="card">
-    <h3>
-      <span class="app-title-wrap"><span>점검결과 보고</span></span>
+    <h3 class="app-brand-header">
+      <div class="brand-left">
+        <img src="./icon-192.png" alt="고드래곤" class="brand-mascot">
+        <div class="brand-titles">
+          <div class="brand-title-row">
+            <span class="brand-title-main">점검결과 보고</span>
+            <span class="app-ver-tag">v1.0.10</span>
+          </div>
+          <span class="brand-sub">산업안전보건 현장점검 · 과태료 자동계산</span>
+        </div>
+      </div>
       <div class="top-menu-wrap" id="topMenuWrap">
         <button type="button" class="top-menu-btn" onclick="toggleTopMenu(event)">☰ 메뉴</button>
         <div class="top-menu-pop" id="topMenuPop">
@@ -792,35 +1313,41 @@
         </div>
       </div>
 
-      <div>
-        <label style="margin-top:0;">회사명 (현장명)</label>
-        <input id="company" type="text" placeholder="사업장 또는 현장명 입력" oninput="onBasicInfoInput()">
-      </div>
-
-      <div class="form-row-equal" id="workerCostRow">
-        <div>
-          <label>근로자수 (명)</label>
-          <input id="workers" type="number" min="0" placeholder="예: 15" oninput="onWorkersInput()">
-        </div>
-        <div id="constructionCostWrap" style="display:none;">
-          <label>공사금액 (억원 · 소수점 2자리)</label>
-          <input id="constructionCost" type="number" min="0" step="0.01" inputmode="decimal" placeholder="예: 18.50" oninput="onConstructionCostInput()">
-        </div>
-      </div>
-
-      <div>
-        <label>소재지 (현장 주소)</label>
-        <input id="address" type="text" placeholder="예: 부산광역시 사상구 ○○로 123" oninput="onBasicInfoInput()">
-      </div>
-
-      <div class="form-row-equal">
-        <div>
-          <label>점검 담당자</label>
-          <input id="inspector" type="text" placeholder="점검자 성명 입력" oninput="onBasicInfoInput()">
+      <div class="step1-subcard">
+        <div class="step1-subcard-head">
+          <span>🏢 사업장 기본정보</span>
+          <span style="font-size:11px; color:#64748b; font-weight:600;">필수: 회사명</span>
         </div>
         <div>
-          <label>점검일자</label>
-          <input id="date" type="date" onchange="onBasicInfoInput()">
+          <label style="margin-top:0;">회사명 (현장명)</label>
+          <input id="company" type="text" placeholder="사업장 또는 현장명 입력" oninput="onBasicInfoInput()">
+        </div>
+
+        <div class="form-row-equal" id="workerCostRow">
+          <div>
+            <label>근로자수 (명)</label>
+            <input id="workers" type="number" min="0" placeholder="예: 15" oninput="onWorkersInput()">
+          </div>
+          <div id="constructionCostWrap" style="display:none;">
+            <label>공사금액 (억원 · 소수점 2자리)</label>
+            <input id="constructionCost" type="number" min="0" step="0.01" inputmode="decimal" placeholder="예: 18.50" oninput="onConstructionCostInput()">
+          </div>
+        </div>
+
+        <div>
+          <label>소재지 (현장 주소)</label>
+          <input id="address" type="text" placeholder="예: 부산광역시 사상구 ○○로 123" oninput="onBasicInfoInput()">
+        </div>
+
+        <div class="form-row-equal">
+          <div>
+            <label>점검 담당자</label>
+            <input id="inspector" type="text" placeholder="점검자 성명 입력" oninput="onBasicInfoInput()">
+          </div>
+          <div>
+            <label>점검일자</label>
+            <input id="date" type="date" onchange="onBasicInfoInput()">
+          </div>
         </div>
       </div>
 
@@ -832,20 +1359,29 @@
         <button type="button" style="flex:1.4; padding:12px;" onclick="goInputStep(2)">다음: 위반사항 입력 →</button>
         <button type="button" class="gray" style="flex:1; padding:12px;" onclick="showList()">목록 보기</button>
       </div>
-      <div class="app-start-ver">현장점검 보고 앱 v1.0.9</div>
+      <div class="app-start-ver">현장점검 보고 앱 v1.0.10</div>
       <div class="app-credit-line"><span>만든사람: 부산북부 김찬호</span><span>·</span><button type="button" class="btn-ref-law-link" onclick="openRefLawModal()">📜 참조 법령 고시</button><button type="button" class="btn-ref-law-link" onclick="openFeedbackForm()">🐞 오류·피드백</button></div>
     </div>
 
     <!-- [2단계 화면] 위반사항 및 과태료 입력 (Easy 모드 기본 적용, 토글 제거) -->
     <div id="step2Panel" style="display:none;">
       <div class="step2-header-bar">
-        <div class="step2-info-text" id="step2SummaryBanner">
-          <b>사업장 미입력</b>
+        <div class="step2-bar-top">
+          <div class="step2-info-text" id="step2SummaryBanner">
+            <b>사업장 미입력</b>
+          </div>
+          <button type="button" class="toggle-fold" style="margin:0; white-space:nowrap;" onclick="goInputStep(1)">← 기본정보</button>
+          <button type="button" class="btn-top-fine" onclick="openFineModal()">
+            💰 과태료 <span class="cnt-pill" id="topFineBadge">0</span>
+          </button>
         </div>
-        <button type="button" class="toggle-fold" style="margin:0; white-space:nowrap;" onclick="goInputStep(1)">← 기본정보</button>
-        <button type="button" class="btn-top-fine" onclick="openFineModal()">
-          💰 과태료 <span class="cnt-pill" id="topFineBadge">0</span>
-        </button>
+        <div class="step2-live-strip" id="step2LiveStrip">
+          <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+            <span class="live-pill is-vio" id="liveVioSummary">📋 위반 0건</span>
+            <span class="live-pill is-fine" id="liveFineSummary">💰 과태료 합계 0만원</span>
+          </div>
+          <button type="button" class="btn-quick-fine-bar" onclick="openGlobalFineBottomSheet()">🔍 과태료 바로검색</button>
+        </div>
       </div>
 
       <div class="step2-split-grid">
@@ -904,10 +1440,12 @@
       <h4 id="fineModalTitle">💰 과태료 부과 (산안법 시행령 별표 35)</h4>
       <button type="button" class="modal-close" onclick="closeFineModal()">✕ 닫기</button>
     </div>
+    <div id="fineModalAddedStrip" class="fine-modal-added-strip"></div>
     <div id="fineModalBody"></div>
-    <div class="modal-footer">
-      <button type="button" style="flex:1; background:#b06000; padding:11px;" onclick="saveFineFromModal()">✓ 과태료 반영하기</button>
-      <button type="button" class="gray" style="padding:11px;" onclick="closeFineModal()">취소</button>
+    <div class="modal-footer" id="fineModalFooter">
+      <button type="button" style="flex:1.3; background:#b45309; padding:11px;" onclick="saveFineFromModal(true)">+ 반영 후 계속 추가</button>
+      <button type="button" style="flex:1; background:#16325c; padding:11px;" onclick="saveFineFromModal(false)">✓ 반영 후 닫기</button>
+      <button type="button" class="gray" style="padding:11px;" onclick="closeFineModal()">닫기</button>
     </div>
   </div>
 </div>
@@ -1161,14 +1699,14 @@
 <div class="modal-backdrop" id="helpModal" onclick="if(event.target===this) closeHelpModal();">
   <div class="modal-box" style="border-color:#0f766e; max-width:650px;">
     <div class="modal-header" style="border-color:#99f6e4;">
-      <h4 style="color:#0f766e;">🐉 고드래곤과 함께 보는 앱 사용법 (v1.0.9)</h4>
+      <h4 style="color:#0f766e;">🐉 고드래곤과 함께 보는 앱 사용법 (v1.0.10)</h4>
       <button type="button" class="modal-close" onclick="closeHelpModal()">✕ 닫기</button>
     </div>
     <div style="max-height:68vh; overflow-y:auto; padding-right:2px;">
       <div class="help-hero">
         <img src="./icon-192.png" alt="고드래곤">
         <div class="help-hero-txt">
-          <b>현장점검 보고 앱 v1.0.9에 오신 걸 환영해요!</b>
+          <b>현장점검 보고 앱 v1.0.10에 오신 걸 환영해요!</b>
           인터넷이 안 터지는 현장에서도 <b>위반사항 입력 → 과태료 자동계산 → 보고서·엑셀 추출</b>까지 한 번에 끝낼 수 있습니다. 아래 항목을 눌러 하나씩 확인해 보세요.
         </div>
       </div>
@@ -1380,7 +1918,7 @@
       <div style="font-size:11.5px; color:#991b1b; background:#fef2f2; border:1px solid #fecaca; border-radius:6px; padding:8px 10px; margin-top:6px;">
         ※ 본 앱의 법령·과태료·산안비 기준은 현장 점검 및 행정업무 참고용이며, 최종 행정처분·사법처리 시 반드시 국가법령정보센터 최신 개정 조문을 확인하시기 바랍니다.
       </div>
-      <div style="text-align:right; font-size:11px; color:#64748b; margin-top:8px;">현장점검 보고 앱 v1.0.9 · 만든사람: 부산북부 김찬호</div>
+      <div style="text-align:right; font-size:11px; color:#64748b; margin-top:8px;">현장점검 보고 앱 v1.0.10 · 만든사람: 부산북부 김찬호</div>
     </div>
     <div class="modal-footer">
       <button type="button" style="flex:1; background:var(--primary);" onclick="closeRefLawModal()">확인</button>
@@ -1412,6 +1950,20 @@
       <button type="button" class="toggle-fold" style="background:#eff6ff; color:#1d4ed8; border-color:#93c5fd; font-size:11.5px;" onclick="document.getElementById('importRecordFileInput').click()">📥 공유 기록 불러오기</button>
       <input type="file" id="importRecordFileInput" accept=".json,application/json" style="display:none;" onchange="handleImportSharedRecordFile(this)">
     </h3>
+    <div class="list-kpi-grid" id="listKpiGrid">
+      <div class="list-kpi-card">
+        <div class="list-kpi-lbl">총 점검 사업장</div>
+        <div class="list-kpi-val" id="kpiTotalSites">0개소</div>
+      </div>
+      <div class="list-kpi-card is-vio">
+        <div class="list-kpi-lbl">누적 위반 건수</div>
+        <div class="list-kpi-val" id="kpiTotalVios">0건</div>
+      </div>
+      <div class="list-kpi-card is-fine">
+        <div class="list-kpi-lbl">누적 과태료</div>
+        <div class="list-kpi-val" id="kpiTotalFines">0만원</div>
+      </div>
+    </div>
     <div class="list-toolbar">
       <input type="text" id="listSearchInput" class="list-search-inp" placeholder="🔍 사업자명 검색..." oninput="renderList()">
       <select id="listMonthFilter" class="list-filter-sel" onchange="renderList()">
@@ -1456,13 +2008,18 @@
 
 <div id="reportSection" style="display:none">
   <div class="report-top-actions no-print">
-    <button type="button" style="background:#334155;" onclick="window.print()">🖨️ 인쇄/PDF</button>
-    <button type="button" class="excel" style="flex:1;" onclick="exportSingleExcel(currentIdx)">📊 Excel 내보내기</button>
-    <button type="button" class="excel" style="flex:1; background:#0f766e;" onclick="exportSingleExcel(currentIdx, { excludeLaw: true })">📊 Excel (조항 제외)</button>
-    <button type="button" style="background:#7c3aed;" onclick="downloadRecordPhotosZip(currentIdx)">📸 사진 일괄저장</button>
-    <button type="button" style="background:#b45309;" onclick="saveRecordViosToFav(currentIdx)">⭐ 위반 일괄 즐겨찾기</button>
-    <button type="button" style="background:#0284c7;" onclick="openRecordShareModal(currentIdx)">📤 공유</button>
-    <button type="button" class="edit" onclick="editRecord(currentIdx)">✏ 수정</button>
+    <button type="button" style="background:#1e293b; flex:1;" onclick="window.print()">🖨️ 인쇄/PDF</button>
+    <button type="button" class="excel" style="flex:1;" onclick="exportSingleExcel(currentIdx)">📊 Excel</button>
+    <button type="button" style="background:#0284c7; flex:0.85;" onclick="openRecordShareModal(currentIdx)">📤 공유</button>
+    <div class="report-more-wrap" id="reportMoreWrap">
+      <button type="button" class="gray" style="background:#475569;" onclick="toggleReportMoreMenu(event)">⋯ 더보기</button>
+      <div class="report-more-pop" id="reportMorePop">
+        <button type="button" class="report-more-item" onclick="closeReportMoreMenu(); exportSingleExcel(currentIdx, { excludeLaw: true })">📊 Excel (조항 제외)</button>
+        <button type="button" class="report-more-item" onclick="closeReportMoreMenu(); downloadRecordPhotosZip(currentIdx)">📸 사진 일괄저장</button>
+        <button type="button" class="report-more-item" onclick="closeReportMoreMenu(); saveRecordViosToFav(currentIdx)">⭐ 위반 일괄 즐겨찾기</button>
+        <button type="button" class="report-more-item" onclick="closeReportMoreMenu(); editRecord(currentIdx)">✏ 점검기록 수정</button>
+      </div>
+    </div>
     <button type="button" class="gray" onclick="showList()">← 목록</button>
   </div>
   <div class="card report" id="reportBody"></div>
@@ -1482,6 +2039,7 @@
         <input type="text" id="bsSearchInput" class="bs-search-input" placeholder="🔍 키워드·장비명·조문번호 실시간 검색..." oninput="renderBottomSheetList()">
         <button type="button" class="bs-search-clear" onclick="clearBottomSheetSearch()">지우기</button>
       </div>
+      <div class="bs-quick-chips" id="bsQuickChips" style="display:none;"></div>
       <div class="bs-count-line">
         <span id="bsCountText">총 0건</span>
         <span style="font-size:11px; color:#64748b;">항목을 눌러 바로 선택</span>
@@ -1881,6 +2439,8 @@ function updateSheetTriggerLabel(sel) {
   if (cntEl) {
     cntEl.textContent = realCount > 0 ? (realCount + '개') : '0';
   }
+  const vioDiv = sel.closest && sel.closest('.vio');
+  if (vioDiv && typeof updateVioWizardState === 'function') updateVioWizardState(vioDiv);
 }
 
 function refreshAllSheetTriggers(root) {
@@ -1964,9 +2524,40 @@ function openSelectBottomSheet(sel) {
   document.getElementById('bsTitle').textContent = title;
   const searchInp = document.getElementById('bsSearchInput');
   searchInp.value = '';
+  const isVioOrFine = sel.classList.contains('v-easy-obj') || sel.classList.contains('v-easy-text') || sel.classList.contains('v-easy-law') || sel.classList.contains('f-sel-text') || sel.classList.contains('f-sel-law');
+  const isFineSel = sel.classList.contains('f-sel-text') || sel.classList.contains('f-sel-law');
+  renderBottomSheetQuickChips(isVioOrFine ? (isFineSel ? 'fine' : 'vio') : null);
   renderBottomSheetList();
   document.getElementById('bsBackdrop').classList.add('open');
   document.body.style.overflow = 'hidden';
+}
+
+function renderBottomSheetQuickChips(chipType) {
+  const box = document.getElementById('bsQuickChips');
+  if (!box) return;
+  if (!chipType) {
+    box.style.display = 'none';
+    box.innerHTML = '';
+    return;
+  }
+  const keywords = chipType === 'fine'
+    ? ['교육', '건강진단', '측정', 'MSDS', '안전관리자', '휴게시설', '산안비', '안전검사']
+    : ['추락', '개구부', '분전반', '비계', '안전모', '굴착기', '크레인', '사다리'];
+  const curQ = (document.getElementById('bsSearchInput') ? document.getElementById('bsSearchInput').value : '').trim();
+  box.style.display = 'flex';
+  box.innerHTML = keywords.map(kw =>
+    '<button type="button" class="bs-qchip' + (curQ === kw ? ' is-active' : '') + '" onclick="applyBottomSheetQuickChip(\'' + kw + '\')">' + kw + '</button>'
+  ).join('');
+}
+
+function applyBottomSheetQuickChip(kw) {
+  const inp = document.getElementById('bsSearchInput');
+  if (!inp) return;
+  inp.value = (inp.value.trim() === kw) ? '' : kw;
+  document.querySelectorAll('#bsQuickChips .bs-qchip').forEach(b => {
+    b.classList.toggle('is-active', b.textContent === inp.value.trim());
+  });
+  renderBottomSheetList();
 }
 
 function openGlobalRuleBottomSheet(btn) {
@@ -2000,6 +2591,7 @@ function openGlobalRuleBottomSheet(btn) {
   document.getElementById('bsTitle').textContent = '🔍 안전보건규칙 전체 검색 (' + items.length + '개 항목)';
   const searchInp = document.getElementById('bsSearchInput');
   searchInp.value = (vioDiv && vioDiv.querySelector('.v-target')) ? vioDiv.querySelector('.v-target').value.trim() : '';
+  renderBottomSheetQuickChips('vio');
   renderBottomSheetList();
   document.getElementById('bsBackdrop').classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -2092,7 +2684,76 @@ function pickBottomSheetItem(renderIdx) {
     updateVioSummary(vioDiv);
     refreshAllSheetTriggers(vioDiv);
     closeBottomSheet();
+    return;
   }
+
+  if (_bsState.mode === 'globalFine' && picked.fineItem) {
+    const fineObj = picked.fineItem;
+    closeBottomSheet();
+    const fineModalEl = document.getElementById('fineModal');
+    const isModalOpen = fineModalEl && fineModalEl.style.display === 'block';
+    if (isModalOpen) {
+      applyDirectFineItemToOpenModal(fineObj);
+    } else {
+      openFineModal(null, null, fineObj, false);
+    }
+  }
+}
+
+function openGlobalFineBottomSheet() {
+  const wCount = getWorkersCount();
+  const cCost = isConstructionSelected() ? getConstructionCost() : null;
+  const openDiv = document.querySelector('#fineModalBody .fine-item');
+  const showExempt = !!(openDiv && openDiv._showExemptFines);
+  let pool = FINE_DB.slice();
+  if ((wCount !== null || cCost !== null) && !showExempt) {
+    pool = pool.filter(x => !evaluateFineByWorkers(wCount, x.law, x.text, x.f1).exempt);
+  }
+  pool.sort((a, b) => (b.w || 0) - (a.w || 0));
+
+  const items = pool.map((fItem, idx) => ({
+    value: String(idx),
+    fineItem: fItem,
+    mainText: fItem.text || '',
+    tagText: (fItem.cat || '').replace(/^\d+\.\s*/, ''),
+    subText: (fItem.law || '') + ' · 1차 ' + (fItem.f1 || '-') + '만 / 2차 ' + (fItem.f2 || '-') + '만 / 3차 ' + (fItem.f3 || '-') + '만',
+    tagClass: 'is-fine',
+    searchHay: ((fItem.cat || '') + ' ' + (fItem.text || '') + ' ' + (fItem.law || '') + ' ' + (fItem.targetType || '')).toLowerCase(),
+    isSelected: false
+  }));
+
+  _bsState = {
+    mode: 'globalFine',
+    selectEl: null,
+    vioDiv: null,
+    items: items
+  };
+
+  document.getElementById('bsTitle').textContent = '🔍 과태료 전체 빠른 검색 (' + items.length + '개 항목)';
+  const searchInp = document.getElementById('bsSearchInput');
+  searchInp.value = '';
+  renderBottomSheetQuickChips('fine');
+  renderBottomSheetList();
+  document.getElementById('bsBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(function() { searchInp.focus(); }, 120);
+}
+
+function applyDirectFineItemToOpenModal(fineObj) {
+  const div = document.querySelector('#fineModalBody .fine-item');
+  if (!div || !fineObj) return;
+  const catSel = div.querySelector('.f-sel-cat');
+  const textSel = div.querySelector('.f-sel-text');
+  if (!catSel || !textSel) return;
+  rebuildFineCategoryDropdown(div, fineObj.cat);
+  const pool = getVisibleFinePool(div, fineObj.cat);
+  const idx = pool.findIndex(x => x.text === fineObj.text && x.law === fineObj.law);
+  syncFineDropdowns(div, fineObj.cat, idx !== -1 ? idx : '');
+  if (idx !== -1) {
+    textSel.value = String(idx);
+    textSel.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  refreshAllSheetTriggers(div);
 }
 
 function closeBottomSheet() {
@@ -2621,6 +3282,7 @@ function updateStep2SummaryBanner() {
     ? selectedIndustries.map(x => x.sub).join(' + ')
     : '세부 공종 미선택 (전체 검색 또는 1단계에서 추가)';
   banner.innerHTML = '<b>' + esc(co + metaStr) + '</b><br><span style="font-size:11px; color:#93c5fd;">' + esc(subText) + '</span>';
+  if (typeof updateStep2LiveStrip === 'function') updateStep2LiveStrip();
 }
 
 function goInputStep(step) {
@@ -3298,14 +3960,43 @@ function syncActDropdown(div, pickedItem, currentActionVal) {
 
 // 완료된 항목이 스크롤을 차지하지 않도록 한 줄(Inline) 초간결 요약 생성
 function updateVioSummary(div) {
+  updateVioWizardState(div);
   const briefBox = div.querySelector('.vio-inline-brief');
   if (!briefBox) return;
   const v = readVioRow(div);
   const targetStr = esc(v.target || '대상물 미입력');
   const textStr = esc(v.text || '위반내용 미입력');
   const shortLaw = esc(getLawKey(v.law) || '');
-  const photoBadge = v.photo ? ' 📷' : '';
-  briefBox.innerHTML = '<b>' + targetStr + '</b> · ' + textStr + (shortLaw ? ' (' + shortLaw + ')' : '') + photoBadge;
+  briefBox.innerHTML =
+    '<div class="vio-brief-line1"><b>' + targetStr + '</b> · ' + textStr + '</div>' +
+    '<div class="vio-brief-line2">' +
+      (shortLaw ? '<span class="vio-law-pill">' + shortLaw + '</span>' : '') +
+      (v.photo ? '<span class="vio-photo-pill">📷 사진</span>' : '') +
+    '</div>';
+}
+
+function updateVioWizardState(div) {
+  if (!div) return;
+  const wizBar = div.querySelector('.vio-wizard-bar');
+  if (!wizBar) return;
+  const grpVal = (div.querySelector('.v-easy-grp') && div.querySelector('.v-easy-grp').value) || '';
+  const objVal = (div.querySelector('.v-easy-obj') && div.querySelector('.v-easy-obj').value) || '';
+  const txtVal = (div.querySelector('.v-easy-text') && div.querySelector('.v-easy-text').value) || '';
+  const hasDirectText = (div.querySelector('.v-text') && div.querySelector('.v-text').value.trim()) || '';
+  const s1Done = !!grpVal;
+  const s2Done = !!objVal;
+  const s3Done = !!(txtVal && txtVal !== '__custom__') || !!hasDirectText;
+  const steps = [
+    { el: wizBar.querySelector('[data-step="1"]'), done: s1Done, cur: !s1Done, lbl: '① 설비군' },
+    { el: wizBar.querySelector('[data-step="2"]'), done: s2Done, cur: s1Done && !s2Done, lbl: '② 장비' },
+    { el: wizBar.querySelector('[data-step="3"]'), done: s3Done, cur: s2Done && !s3Done, lbl: '③ 위반유형' }
+  ];
+  steps.forEach(s => {
+    if (!s.el) return;
+    s.el.classList.toggle('done', s.done);
+    s.el.classList.toggle('current', !s.done && s.cur);
+    s.el.textContent = (s.done ? '✓ ' : '') + s.lbl;
+  });
 }
 
 function toggleVioCollapse(btn) {
@@ -3334,9 +4025,13 @@ function toggleAllCompleted() {
 }
 
 function togglePhotoActionButtons(container, show) {
+  const wrap = container.querySelector('.photo-card-wrap');
+  if (wrap) {
+    wrap.classList.toggle('has-photo', !!show);
+  }
   ['.btn-photo-mark', '.btn-photo-save', '.btn-photo-del'].forEach(sel => {
     const b = container.querySelector(sel);
-    if (b) b.style.display = show ? 'inline-block' : 'none';
+    if (b && !wrap) b.style.display = show ? 'inline-block' : 'none';
   });
 }
 
@@ -3608,6 +4303,11 @@ function createVioElement(v, isCompleted = false, isCollapsed = false) {
       '<span class="sub-pill">853개 항목</span>' +
     '</button>' +
     '<div class="easy-vio-panel">' +
+    '<div class="vio-wizard-bar">' +
+      '<div class="vio-wiz-step current" data-step="1">① 설비군</div>' +
+      '<div class="vio-wiz-step" data-step="2">② 장비</div>' +
+      '<div class="vio-wiz-step" data-step="3">③ 위반유형</div>' +
+    '</div>' +
     '<label style="margin-top:0;">① 설비·위험군</label>' +
     '<select class="v-easy-grp" data-bs-title="① 설비·위험군 선택">' + grpOptions + '</select>' +
     '<label>② 세부 점검 장비·설비</label>' +
@@ -3652,16 +4352,20 @@ function createVioElement(v, isCompleted = false, isCollapsed = false) {
 
       '<label>조치내용</label><input type="text" class="v-action" placeholder="예: 안전난간 즉시 설치" value="' + esc(v.action) + '">' +
       '<label>현장 사진 (선택)</label>' +
-      '<div class="photo-btn-row" style="flex-wrap:wrap;">' +
+      '<div class="photo-btn-row">' +
         '<button type="button" class="btn-cam" onclick="this.parentElement.querySelector(\'.v-photo-cam\').click()">📷 촬영</button>' +
         '<button type="button" class="btn-gal" onclick="this.parentElement.querySelector(\'.v-photo-gal\').click()">🖼️ 사진첩</button>' +
-        '<button type="button" class="btn-photo-mark" style="' + (v.photo ? 'display:inline-block;' : 'display:none;') + '" onclick="openPhotoMarkModal(this, \'.v-preview\')">✏️ 마킹</button>' +
-        '<button type="button" class="btn-photo-save" style="' + (v.photo ? 'display:inline-block;' : 'display:none;') + '" onclick="saveRowPhotoToDevice(this, \'.v-preview\')">💾 저장</button>' +
-        '<button type="button" class="btn-photo-del" style="' + (v.photo ? 'display:inline-block;' : 'display:none;') + '" onclick="removeRowPhoto(this, \'.v-preview\')">삭제</button>' +
         '<input type="file" class="v-photo-cam" accept="image/*" capture="environment" style="display:none;">' +
         '<input type="file" class="v-photo-gal" accept="image/*" style="display:none;">' +
       '</div>' +
-      '<img class="v-preview" style="' + (v.photo ? 'display:block;' : 'display:none;') + '" src="' + (v.photo || '') + '">' +
+      '<div class="photo-card-wrap' + (v.photo ? ' has-photo' : '') + '">' +
+        '<img class="v-preview" style="' + (v.photo ? 'display:block;' : 'display:none;') + '" src="' + (v.photo || '') + '">' +
+        '<div class="photo-overlay-bar">' +
+          '<button type="button" class="btn-photo-mark" onclick="openPhotoMarkModal(this, \'.v-preview\')">✏️ 마킹</button>' +
+          '<button type="button" class="btn-photo-save" onclick="saveRowPhotoToDevice(this, \'.v-preview\')">💾 저장</button>' +
+          '<button type="button" class="btn-photo-del" onclick="removeRowPhoto(this, \'.v-preview\')">🗑️ 삭제</button>' +
+        '</div>' +
+      '</div>' +
     '</div>';
 
   ['.v-loc', '.v-target', '.v-text', '.v-law'].forEach(sel => {
@@ -3935,13 +4639,50 @@ function formatFineExtraNote(f) {
   return parts.join(' / ');
 }
 
-function openFineModal(editIdx = null, prefillVio = null) {
+function renderFineModalAddedStrip() {
+  const strip = document.getElementById('fineModalAddedStrip');
+  if (!strip) return;
+  if (!currentFines || currentFines.length === 0) {
+    strip.style.display = 'none';
+    strip.innerHTML = '';
+    return;
+  }
+  const fineSum = currentFines.reduce((a, x) => a + parseManwonNumber(x.amount), 0);
+  strip.style.display = 'block';
+  strip.innerHTML =
+    '<div class="fine-modal-added-head">' +
+      '<span>✅ 현재 반영된 과태료 ' + currentFines.length + '건 · 합계 ' + fineSum.toLocaleString() + '만원</span>' +
+      '<span style="font-size:10.5px; color:#b45309;">연속 추가 가능</span>' +
+    '</div>' +
+    '<div class="fine-modal-added-chips">' +
+      currentFines.map((x, idx) =>
+        '<span class="fine-added-chip">#' + (idx + 1) + ' ' + esc((x.text || x.law || '과태료').slice(0, 14)) + ' · ' + esc(x.amount || '-') + '</span>'
+      ).join('') +
+    '</div>';
+}
+
+function openFineModal(editIdx = null, prefillVio = null, prefillFineItem = null, isContinue = false) {
   editingFineIdx = editIdx;
   const f = (editIdx !== null && currentFines[editIdx]) ? currentFines[editIdx] : {};
   document.getElementById('fineModalTitle').textContent =
     (editIdx !== null) ? '💰 과태료 부과 수정 #' + (editIdx + 1) : '💰 과태료 부과 (산안법 시행령 별표 35)';
 
-  if (editIdx === null && !prefillVio) {
+  const footerEl = document.getElementById('fineModalFooter');
+  if (footerEl) {
+    if (editIdx !== null) {
+      footerEl.innerHTML =
+        '<button type="button" style="flex:1.2; background:#b45309; padding:11px;" onclick="saveFineFromModal(false)">✓ 수정 반영하기</button>' +
+        '<button type="button" class="gray" style="padding:11px;" onclick="closeFineModal()">취소</button>';
+    } else {
+      footerEl.innerHTML =
+        '<button type="button" style="flex:1.3; background:#b45309; padding:11px;" onclick="saveFineFromModal(true)">+ 반영 후 계속 추가</button>' +
+        '<button type="button" style="flex:1; background:#16325c; padding:11px;" onclick="saveFineFromModal(false)">✓ 반영 후 닫기</button>' +
+        '<button type="button" class="gray" style="padding:11px;" onclick="closeFineModal()">닫기</button>';
+    }
+  }
+  renderFineModalAddedStrip();
+
+  if (editIdx === null && !prefillVio && !prefillFineItem && !isContinue) {
     const activeDiv = document.querySelector('#activeVioSlot .vio');
     if (activeDiv) {
       const av = readVioRow(activeDiv);
@@ -3977,23 +4718,31 @@ function openFineModal(editIdx = null, prefillVio = null) {
   const catOptions = '';
 
   div.innerHTML =
-    '<div class="fine-panel">' +
-      '<div style="font-size:11.5px; color:#7c2d12; background:#fff; border:1px solid #f6c26b; border-radius:4px; padding:6px 7px; margin-bottom:7px;">' +
+    '<div class="fine-step-card is-step1">' +
+      '<div class="fine-step-title"><span>1. 위반항목 선택 (시행령 별표 35)</span></div>' +
+      '<div style="font-size:11.5px; color:#7c2d12; background:#fff; border:1px solid #f6c26b; border-radius:6px; padding:7px 8px; margin-bottom:8px;">' +
         '👷 ' + wBannerText + (exemptToggleHtml ? '<br>' + exemptToggleHtml : '') +
         '<div style="margin-top:6px; display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; border-top:1px dashed #fed7aa; padding-top:6px;">' +
           '<button type="button" class="btn-serious-acc' + (seriousAccidentMode ? ' is-on' : '') + '" onclick="toggleSeriousAccidentMode()">' + (seriousAccidentMode ? '🚨 중대재해 발생 ON (전체 3차 적용 중)' : '🚨 중대재해 발생 (과태료 전체 3차 적용)') + '</button>' +
           '<span style="font-size:10.5px; color:#9a3412;">클릭 시 모든 과태료 3차 일괄 반영</span>' +
         '</div>' +
       '</div>' +
-      '<label style="margin-top:0;">① 위반 분야 선택 (시행령 별표 35)</label>' +
+      '<button type="button" class="btn-quick-fine-search" onclick="openGlobalFineBottomSheet()">' +
+        '<span>🔍 과태료 전체 빠른 검색 (키워드·조문)</span>' +
+        '<span class="sub-pill">즉시 선택</span>' +
+      '</button>' +
+      '<label style="margin-top:0;">① 위반 분야 선택</label>' +
       '<select class="f-sel-cat" data-bs-title="① 과태료 위반 분야 선택">' + catOptions + '</select>' +
       '<label>② 위반행위 선택 (근거 법조문·금액 자동 연동)</label>' +
       '<select class="f-sel-text" data-bs-title="② 과태료 위반행위 선택"></select>' +
       '<label>③ 근거 법조문 선택 (위반행위·금액 자동 연동)</label>' +
       '<select class="f-sel-law" data-bs-title="③ 과태료 근거 법조문 선택"></select>' +
-      '<div class="fine-calc-grid">' +
+    '</div>' +
+    '<div class="fine-step-card is-step2">' +
+      '<div class="fine-step-title"><span>2. 차수 · 인원 · 감경 조건</span></div>' +
+      '<div class="fine-calc-grid" style="margin-top:0;">' +
         '<div>' +
-          '<label>④ 위반 차수</label>' +
+          '<label style="margin-top:0;">④ 위반 차수</label>' +
           '<select class="f-sel-step">' +
             '<option value="1">1차 위반</option>' +
             '<option value="2">2차 위반</option>' +
@@ -4001,49 +4750,62 @@ function openFineModal(editIdx = null, prefillVio = null) {
           '</select>' +
         '</div>' +
         '<div>' +
-          '<label>⑤ 인원·대수·개소 수</label>' +
+          '<label style="margin-top:0;">⑤ 인원·대수·개소 수</label>' +
           '<input type="number" class="f-sel-qty" min="1" value="' + (f._qty || 1) + '">' +
         '</div>' +
       '</div>' +
-      '<div class="fine-rate-info" style="display:none;"></div>' +
-    '</div>' +
-    '<div class="fine-extra-box f-edu-box" style="display:none;">' +
-      '<label>👷 교육 미실시 인원 성명 (쉼표로 구분 입력)</label>' +
-      '<div class="fine-extra-row">' +
-        '<input type="text" class="f-edu-names" placeholder="예: 홍길동, 김철수, 이영희" value="' + esc(f.eduNames) + '">' +
-        '<button type="button" class="btn-qty-sync" onclick="syncEduCountToQty(this)">인원수 반영</button>' +
+      '<div class="fine-extra-box f-edu-box" style="display:none;">' +
+        '<label>👷 교육 미실시 인원 성명 (쉼표로 구분 입력)</label>' +
+        '<div class="fine-extra-row">' +
+          '<input type="text" class="f-edu-names" placeholder="예: 홍길동, 김철수, 이영희" value="' + esc(f.eduNames) + '">' +
+          '<button type="button" class="btn-qty-sync" onclick="syncEduCountToQty(this)">인원수 반영</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="fine-extra-box is-msds f-msds-box" style="display:none;">' +
+        '<label>🧪 대상 화학물질(MSDS) 물질명</label>' +
+        '<input type="text" class="f-msds-names" placeholder="예: 에폭시 신너, 우레탄 도료, 방청페인트" value="' + esc(f.msdsNames) + '">' +
       '</div>' +
     '</div>' +
-    '<div class="fine-extra-box is-msds f-msds-box" style="display:none;">' +
-      '<label>🧪 대상 화학물질(MSDS) 물질명</label>' +
-      '<input type="text" class="f-msds-names" placeholder="예: 에폭시 신너, 우레탄 도료, 방청페인트" value="' + esc(f.msdsNames) + '">' +
-    '</div>' +
-    '<label>부과 대상 (사업주 / 도급인 / 근로자 등)</label><input type="text" class="f-target" placeholder="예: 사업주 / 도급인 / 근로자(홍길동)" value="' + esc(f.target) + '">' +
-    '<label>위반내용 (과태료 부과 사유)</label><input type="text" class="f-text" placeholder="위반행위 선택 시 자동 입력됩니다" value="' + esc(f.text) + '">' +
-    '<label>근거 법조문</label><input type="text" class="f-law" placeholder="근거 법조문 선택 시 자동 입력됩니다" value="' + esc(f.law) + '">' +
-    '<label>부과 금액 (근로자수 감경·면제 자동 반영)</label><input type="text" class="f-amount" placeholder="예: 300만원 또는 면제 (0원)" value="' + esc(f.amount) + '">' +
-    '<label>비고 (차수·단위·감경/면제 내역)</label><input type="text" class="f-note" placeholder="예: 1차 위반 / 10~49인 20% 감경" value="' + esc(f.note) + '">' +
-    '<div class="fine-extra-box" style="border-color:#93c5fd; background:#eff6ff; margin-top:8px;">' +
-      '<label style="display:flex; align-items:center; gap:6px; margin:0; color:#1e3a8a; font-size:12px; cursor:pointer;">' +
-        '<input type="checkbox" class="f-link-vio-chk" style="width:auto; margin:0;" ' + (editIdx === null ? 'checked' : '') + ' onchange="toggleFineLinkedActionBox(this)">' +
-        '✅ 위반사항(시정지시)에도 함께 자동 추가' +
-      '</label>' +
-      '<div class="f-link-action-wrap" style="margin-top:6px; ' + (editIdx === null ? '' : 'display:none;') + '">' +
-        '<label style="margin-top:0; font-size:11px; color:#1e40af;">시정지시 조치내용 (과태료 항목에 맞춰 자동 작성 · 수정 가능)</label>' +
-        '<input type="text" class="f-link-action" placeholder="예: 안전보건교육 즉시 실시" value="' + esc(f.linkedAction || '') + '">' +
+    '<div class="fine-step-card is-step3">' +
+      '<div class="fine-step-title"><span>3. 산출 금액 미리보기 및 상세 입력</span></div>' +
+      '<div class="fine-hero-preview" style="' + (f.amount ? '' : 'display:none;') + '">' +
+        '<span class="fine-hero-label">💰 최종 산출 과태료</span>' +
+        '<span class="fine-hero-val">' + esc(f.amount || '0만원') + '</span>' +
       '</div>' +
-    '</div>' +
-    '<label>증빙 사진 (선택)</label>' +
-    '<div class="photo-btn-row" style="flex-wrap:wrap;">' +
-      '<button type="button" class="btn-cam" onclick="this.parentElement.querySelector(\'.f-photo-cam\').click()">📷 촬영</button>' +
-      '<button type="button" class="btn-gal" onclick="this.parentElement.querySelector(\'.f-photo-gal\').click()">🖼️ 사진첩</button>' +
-      '<button type="button" class="btn-photo-mark" style="' + (initPhoto ? 'display:inline-block;' : 'display:none;') + '" onclick="openPhotoMarkModal(this, \'.f-preview\')">✏️ 마킹</button>' +
-      '<button type="button" class="btn-photo-save" style="' + (initPhoto ? 'display:inline-block;' : 'display:none;') + '" onclick="saveRowPhotoToDevice(this, \'.f-preview\')">💾 저장</button>' +
-      '<button type="button" class="btn-photo-del" style="' + (initPhoto ? 'display:inline-block;' : 'display:none;') + '" onclick="removeRowPhoto(this, \'.f-preview\')">삭제</button>' +
-      '<input type="file" class="f-photo-cam" accept="image/*" capture="environment" style="display:none;">' +
-      '<input type="file" class="f-photo-gal" accept="image/*" style="display:none;">' +
-    '</div>' +
-    '<img class="f-preview" style="' + (initPhoto ? 'display:block;' : 'display:none;') + '" src="' + initPhoto + '">';
+      '<div class="fine-rate-info" style="display:none; margin-top:0; margin-bottom:7px;"></div>' +
+      '<label style="margin-top:0;">부과 대상 (사업주 / 도급인 / 근로자 등)</label><input type="text" class="f-target" placeholder="예: 사업주 / 도급인 / 근로자(홍길동)" value="' + esc(f.target) + '">' +
+      '<label>위반내용 (과태료 부과 사유)</label><input type="text" class="f-text" placeholder="위반행위 선택 시 자동 입력됩니다" value="' + esc(f.text) + '">' +
+      '<label>근거 법조문</label><input type="text" class="f-law" placeholder="근거 법조문 선택 시 자동 입력됩니다" value="' + esc(f.law) + '">' +
+      '<div class="form-row-equal">' +
+        '<div><label>부과 금액 (자동 반영)</label><input type="text" class="f-amount" placeholder="예: 300만원" value="' + esc(f.amount) + '"></div>' +
+        '<div><label>비고 (차수·감경 내역)</label><input type="text" class="f-note" placeholder="예: 1차 위반 / 20% 감경" value="' + esc(f.note) + '"></div>' +
+      '</div>' +
+      '<div class="fine-extra-box" style="border-color:#93c5fd; background:#eff6ff; margin-top:8px;">' +
+        '<label style="display:flex; align-items:center; gap:6px; margin:0; color:#1e3a8a; font-size:12px; cursor:pointer;">' +
+          '<input type="checkbox" class="f-link-vio-chk" style="width:auto; margin:0;" ' + (editIdx === null ? 'checked' : '') + ' onchange="toggleFineLinkedActionBox(this)">' +
+          '✅ 위반사항(시정지시)에도 함께 자동 추가' +
+        '</label>' +
+        '<div class="f-link-action-wrap" style="margin-top:6px; ' + (editIdx === null ? '' : 'display:none;') + '">' +
+          '<label style="margin-top:0; font-size:11px; color:#1e40af;">시정지시 조치내용 (과태료 항목에 맞춰 자동 작성 · 수정 가능)</label>' +
+          '<input type="text" class="f-link-action" placeholder="예: 안전보건교육 즉시 실시" value="' + esc(f.linkedAction || '') + '">' +
+        '</div>' +
+      '</div>' +
+      '<label>증빙 사진 (선택)</label>' +
+      '<div class="photo-btn-row">' +
+        '<button type="button" class="btn-cam" onclick="this.parentElement.querySelector(\'.f-photo-cam\').click()">📷 촬영</button>' +
+        '<button type="button" class="btn-gal" onclick="this.parentElement.querySelector(\'.f-photo-gal\').click()">🖼️ 사진첩</button>' +
+        '<input type="file" class="f-photo-cam" accept="image/*" capture="environment" style="display:none;">' +
+        '<input type="file" class="f-photo-gal" accept="image/*" style="display:none;">' +
+      '</div>' +
+      '<div class="photo-card-wrap' + (initPhoto ? ' has-photo' : '') + '">' +
+        '<img class="f-preview" style="' + (initPhoto ? 'display:block;' : 'display:none;') + '" src="' + initPhoto + '">' +
+        '<div class="photo-overlay-bar">' +
+          '<button type="button" class="btn-photo-mark" onclick="openPhotoMarkModal(this, \'.f-preview\')">✏️ 마킹</button>' +
+          '<button type="button" class="btn-photo-save" onclick="saveRowPhotoToDevice(this, \'.f-preview\')">💾 저장</button>' +
+          '<button type="button" class="btn-photo-del" onclick="removeRowPhoto(this, \'.f-preview\')">🗑️ 삭제</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
 
   const catSel = div.querySelector('.f-sel-cat');
   const textSel = div.querySelector('.f-sel-text');
@@ -4067,6 +4829,9 @@ function openFineModal(editIdx = null, prefillVio = null) {
       const idxInCat = sortedInCat.findIndex(x => x.text === f.text && x.law === f.law);
       if (idxInCat !== -1) initSortedIdx = idxInCat;
     }
+  } else if (prefillFineItem) {
+    initCat = prefillFineItem.cat || '';
+    catSel.value = initCat;
   } else if (prefillVio) {
     const globalIdx = findMatchingFineIndex(prefillVio.law, prefillVio.text);
     if (globalIdx !== -1 && FINE_DB[globalIdx]) {
@@ -4084,6 +4849,9 @@ function openFineModal(editIdx = null, prefillVio = null) {
     const pool = getVisibleFinePool(div, initCat);
     if (editIdx !== null && (f.text || f.law)) {
       const idx2 = pool.findIndex(x => x.text === f.text && x.law === f.law);
+      initSortedIdx = (idx2 !== -1) ? idx2 : '';
+    } else if (prefillFineItem) {
+      const idx2 = pool.findIndex(x => x.text === prefillFineItem.text && x.law === prefillFineItem.law);
       initSortedIdx = (idx2 !== -1) ? idx2 : '';
     } else if (prefillVio) {
       const gIdx = findMatchingFineIndex(prefillVio.law, prefillVio.text);
@@ -4171,7 +4939,7 @@ function closeFineModal() {
   editingFineIdx = null;
 }
 
-function saveFineFromModal() {
+function saveFineFromModal(keepOpen = false) {
   const div = document.querySelector('#fineModalBody .fine-item');
   if (!div) return;
   const preview = div.querySelector('.f-preview');
@@ -4229,11 +4997,17 @@ function saveFineFromModal() {
       completedList.appendChild(createVioElement(linkedVio, true, true));
       renumber();
     }
-    showToast('💰 과태료 + ✅ 시정지시가 함께 추가되었습니다.');
+    showToast(keepOpen ? ('💰 과태료 #' + currentFines.length + ' + 시정지시 반영! 다음 과태료를 입력하세요.') : '💰 과태료 + ✅ 시정지시가 함께 추가되었습니다.');
   } else {
-    showToast('💰 과태료 내역이 반영되었습니다.');
+    showToast(keepOpen ? ('💰 과태료 #' + currentFines.length + ' 반영 완료! 다음 과태료를 입력하세요.') : '💰 과태료 내역이 반영되었습니다.');
   }
-  closeFineModal();
+  if (keepOpen && editingFineIdx === null) {
+    openFineModal(null, null, null, true);
+    const fm = document.getElementById('fineModal');
+    if (fm) fm.scrollTop = 0;
+  } else {
+    closeFineModal();
+  }
 }
 
 function deleteFineItem(idx) {
@@ -4268,6 +5042,7 @@ function renderCompletedFines() {
       '<div style="font-size:11.5px; color:#8a4b00; margin-top:2px;">' + esc(f.law || '') + (f.note ? ' (' + esc(f.note) + ')' : '') + '</div>' +
     '</div>'
   ).join('');
+  if (typeof updateStep2LiveStrip === 'function') updateStep2LiveStrip();
 }
 
 function getVisibleFinePool(div, selectedCat) {
@@ -4389,12 +5164,19 @@ function calculateFineAmount(div) {
     : '';
 
   rateBox.style.display = 'block';
+  const heroBox = div.querySelector('.fine-hero-preview');
+  const heroVal = div.querySelector('.fine-hero-val');
   if (ev.exempt) {
     rateBox.innerHTML =
       '<b>📊 별표 35 기준액:</b> 1차 <b>' + item.f1.toLocaleString() + '만</b> / 2차 <b>' + item.f2.toLocaleString() + '만</b> / 3차↑ <b>' + item.f3.toLocaleString() + '만</b><br>' +
       '<b style="color:#d93025;">🛡️ 근로자수 판정 결과: ' + esc(ev.label) + ' → 부과금액 0원 (면제)</b>' +
       fineCertBtn;
     div.querySelector('.f-amount').value = '면제 (0원)';
+    if (heroBox && heroVal) {
+      heroBox.style.display = 'flex';
+      heroBox.classList.add('is-exempt');
+      heroVal.textContent = '면제 (0원)';
+    }
   } else {
     rateBox.innerHTML =
       '<b>📊 별표 35 기준액:</b> 1차 <b>' + item.f1.toLocaleString() + '만</b> / 2차 <b>' + item.f2.toLocaleString() + '만</b> / 3차↑ <b>' + item.f3.toLocaleString() + '만</b> (' + esc(item.unit) + ')<br>' +
@@ -4402,6 +5184,11 @@ function calculateFineAmount(div) {
       ' <span style="color:#b06000;">[' + esc(ev.label) + ']</span>' +
       fineCertBtn;
     div.querySelector('.f-amount').value = formatManwon(totalAmt);
+    if (heroBox && heroVal) {
+      heroBox.style.display = 'flex';
+      heroBox.classList.remove('is-exempt');
+      heroVal.textContent = formatManwon(totalAmt);
+    }
   }
 
   const noteParts = [stepLabel, item.unit + ' (' + qty + ')', ev.label];
@@ -4493,6 +5280,29 @@ function renumber() {
   if (compSec && compCnt) {
     compCnt.textContent = completedEls.length;
     compSec.style.display = completedEls.length > 0 ? 'block' : 'none';
+  }
+  if (typeof updateStep2LiveStrip === 'function') updateStep2LiveStrip();
+}
+
+function updateStep2LiveStrip() {
+  const vioEl = document.getElementById('liveVioSummary');
+  const fineEl = document.getElementById('liveFineSummary');
+  if (!vioEl && !fineEl) return;
+  const completedCnt = document.querySelectorAll('#completedVioList .vio').length;
+  const activeDiv = document.querySelector('#activeVioSlot .vio');
+  let activeHas = 0;
+  if (activeDiv) {
+    const t = (activeDiv.querySelector('.v-text') && activeDiv.querySelector('.v-text').value.trim()) || '';
+    const l = (activeDiv.querySelector('.v-law') && activeDiv.querySelector('.v-law').value.trim()) || '';
+    if (t || l) activeHas = 1;
+  }
+  const totalVios = completedCnt + activeHas;
+  if (vioEl) {
+    vioEl.textContent = '📋 위반 ' + totalVios + '건' + (activeHas ? ' (작성중 포함)' : '');
+  }
+  if (fineEl) {
+    const fineSum = (currentFines || []).reduce((acc, f) => acc + parseManwonNumber(f.amount), 0);
+    fineEl.textContent = '💰 과태료 ' + (currentFines || []).length + '건 · 합계 ' + fineSum.toLocaleString() + '만원';
   }
 }
 
@@ -4691,6 +5501,17 @@ function renderList() {
   const container = document.getElementById('savedList');
   const totalBadge = document.getElementById('listTotalBadge');
   if (totalBadge) totalBadge.textContent = '(' + list.length + '건)';
+
+  const kpiSites = document.getElementById('kpiTotalSites');
+  const kpiVios = document.getElementById('kpiTotalVios');
+  const kpiFines = document.getElementById('kpiTotalFines');
+  if (kpiSites || kpiVios || kpiFines) {
+    const totVios = list.reduce((s, r) => s + (r.vios || []).length, 0);
+    const totFines = list.reduce((s, r) => s + (r.fines || []).reduce((a, f) => a + parseManwonNumber(f.amount), 0), 0);
+    if (kpiSites) kpiSites.textContent = list.length + '개소';
+    if (kpiVios) kpiVios.textContent = totVios + '건';
+    if (kpiFines) kpiFines.textContent = totFines.toLocaleString() + '만원';
+  }
 
   syncListMonthOptions(list);
 
@@ -6207,9 +7028,22 @@ function closeTopMenu() {
   if (pop) pop.classList.remove('open');
 }
 
+function toggleReportMoreMenu(e) {
+  if (e) e.stopPropagation();
+  const pop = document.getElementById('reportMorePop');
+  if (pop) pop.classList.toggle('open');
+}
+
+function closeReportMoreMenu() {
+  const pop = document.getElementById('reportMorePop');
+  if (pop) pop.classList.remove('open');
+}
+
 document.addEventListener('click', (e) => {
   const wrap = document.getElementById('topMenuWrap');
   if (wrap && !wrap.contains(e.target)) closeTopMenu();
+  const rWrap = document.getElementById('reportMoreWrap');
+  if (rWrap && !rWrap.contains(e.target)) closeReportMoreMenu();
 });
 
 function openRefLawModal() {
