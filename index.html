@@ -6121,8 +6121,7 @@ async function copyPresetShareLink() {
   const baseUrl = window.location.href.split('#')[0];
   const shareUrl = baseUrl + '#preset=' + encoded;
   if (shareUrl.length > 4200) {
-    alert('공유할 항목이 많아 링크가 너무 깁니다(' + shareUrl.length + '자).
-아래 [📁 프리셋 파일 저장 (.json)] 버튼을 이용해 파일로 공유해주세요.');
+    alert('공유할 항목이 많아 링크가 너무 깁니다(' + shareUrl.length + '자).\n아래 [📁 프리셋 파일 저장 (.json)] 버튼을 이용해 파일로 공유해주세요.');
     return;
   }
   const ok = await copyTextToClipboard(shareUrl);
@@ -6171,8 +6170,7 @@ function importPresetFile(mode) {
       applyIncomingPreset(parsed, mode);
       closeSharePresetModal();
     } catch (err) {
-      alert('올바른 프리셋 JSON 파일이 아닙니다.
-' + err.message);
+      alert('올바른 프리셋 JSON 파일이 아닙니다.\n' + err.message);
     }
   };
   reader.readAsText(file, 'utf-8');
@@ -6263,8 +6261,7 @@ async function copyRecordShareLink() {
   const baseUrl = window.location.href.split('#')[0];
   const shareUrl = baseUrl + '#record=' + encoded;
   if (shareUrl.length > 4800) {
-    alert('위반내용이 많아 링크 길이가 초과되었습니다.
-위의 [📁 파일로 공유] 버튼을 이용해주세요.');
+    alert('위반내용이 많아 링크 길이가 초과되었습니다.\n위의 [📁 파일로 공유] 버튼을 이용해주세요.');
     return;
   }
   const ok = await copyTextToClipboard(shareUrl);
@@ -6336,8 +6333,8 @@ function checkIncomingShareHash() {
       titleEl.textContent = '📥 공유받은 지적사항·가중치 도착';
       descEl.innerHTML = '동료가 보낸 프리셋이 도착했습니다.<br><b>⭐ 즐겨찾기 ' + fCnt + '건 · 📊 가중치 ' + wCnt + '건</b><br><br>어떻게 적용할까요?';
       actEl.innerHTML =
-        '<button type="button" style="flex:1.2; background:#1d4ed8;" onclick="confirmPendingShare('merge')">기존 목록에 합치기</button>' +
-        '<button type="button" style="flex:1; background:#b45309;" onclick="confirmPendingShare('replace')">덮어쓰기</button>' +
+        '<button type="button" style="flex:1.2; background:#1d4ed8;" onclick="confirmPendingShare(\'merge\')">기존 목록에 합치기</button>' +
+        '<button type="button" style="flex:1; background:#b45309;" onclick="confirmPendingShare(\'replace\')">덮어쓰기</button>' +
         '<button type="button" class="gray" onclick="closeImportShareModal()">취소</button>';
     } else if (payload && payload.record) {
       const r = payload.record;
@@ -6345,7 +6342,7 @@ function checkIncomingShareHash() {
       descEl.innerHTML = '<b>' + esc(r.company || '사업장 미입력') + '</b> (' + esc(r.date || '-') + ')<br>' +
         '위반사항 <b>' + (r.vios || []).length + '건</b> · 과태료 <b>' + (r.fines || []).length + '건</b><br><br>내 점검기록 목록에 추가할까요? (기존 기록은 유지됩니다)';
       actEl.innerHTML =
-        '<button type="button" style="flex:1.3; background:#0f766e;" onclick="confirmPendingShare('record')">✓ 내 목록에 추가하기</button>' +
+        '<button type="button" style="flex:1.3; background:#0f766e;" onclick="confirmPendingShare(\'record\')">✓ 내 목록에 추가하기</button>' +
         '<button type="button" class="gray" style="flex:0.7;" onclick="closeImportShareModal()">취소</button>';
     }
     const m = document.getElementById('importShareModal');
