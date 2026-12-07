@@ -669,6 +669,28 @@
     .step2-split-right .completed-vio-section, .step2-split-right .completed-fine-section { margin-top: 0; border-top: 0; padding-top: 0; }
     .step2-split-right .completed-fine-section { margin-top: 12px; border-top: 1px solid var(--amber-border); padding-top: 10px; }
   }
+  /* v1.0.8: 즐겨찾기 · 공유 · 고드래곤 가이드형 사용법 스타일 */
+  .fav-quick-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6px; margin: 0 0 8px 0; }
+  .btn-fav-open { margin: 0; padding: 8px 10px; font-size: 12px; font-weight: 700; border-radius: 7px; background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; display: flex; align-items: center; justify-content: space-between; min-height: 38px; }
+  .btn-fav-save { margin: 0; padding: 8px 10px; font-size: 12px; font-weight: 700; border-radius: 7px; background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; min-height: 38px; }
+  .fav-pill-cnt { background: #f59e0b; color: #fff; font-size: 10.5px; padding: 1px 6px; border-radius: 99px; font-weight: 800; }
+  .fav-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 9px 10px; margin-bottom: 7px; }
+  .fav-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .fav-card-title { font-weight: 800; font-size: 13px; color: #0f172a; }
+  .fav-card-meta { font-size: 11.5px; color: #475569; line-height: 1.45; }
+  .help-hero { display: flex; align-items: center; gap: 11px; background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%); border: 1.5px solid #99f6e4; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+  .help-hero img { width: 58px; height: 58px; border-radius: 12px; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(15,23,42,0.12); flex-shrink: 0; background: #ccfbf1; }
+  .help-hero-txt { font-size: 12px; line-height: 1.5; color: #0f172a; }
+  .help-hero-txt b { color: #0f766e; font-size: 13px; display: block; margin-bottom: 2px; }
+  .help-tip { display: flex; align-items: flex-start; gap: 7px; background: #f0fdfa; border: 1px dashed #5eead4; border-radius: 8px; padding: 7px 9px; margin-top: 8px; font-size: 11.5px; color: #115e59; line-height: 1.45; }
+  .help-tip img { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; border: 1px solid #99f6e4; }
+  .help-mock { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 7px; padding: 7px 9px; margin: 7px 0; font-size: 11.5px; }
+  .help-mock-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 4px; }
+  .hm-chip { display: inline-block; padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 700; border: 1px solid #93c5fd; background: #eff6ff; color: #1e3a8a; }
+  .hm-chip.off { background: #f1f5f9; color: #94a3b8; border-color: #cbd5e1; text-decoration: line-through; }
+  .hm-chip.red { background: #dc2626; color: #fff; border-color: #991b1b; }
+  .hm-chip.amber { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
+  .hm-chip.teal { background: #0f766e; color: #fff; border-color: #0f766e; }
   @page {
     size: A4 portrait;
     margin: 8mm;
@@ -708,6 +730,7 @@
           <button type="button" class="top-menu-item" onclick="closeTopMenu(); openHelpModal()">❓ 사용법 안내</button>
           <button type="button" class="top-menu-item" onclick="closeTopMenu(); openChecklistUploadModal()">📋 HWPX 점검표 추가</button>
           <button type="button" class="top-menu-item" onclick="closeTopMenu(); openWeightModal()">⭐ 가중치(우선순위)</button>
+          <button type="button" class="top-menu-item" onclick="closeTopMenu(); openSharePresetModal()">📤 지적사항·가중치 공유</button>
           <button type="button" class="top-menu-item" onclick="closeTopMenu(); openBackupModal()">💾 데이터 백업·복구</button>
           <button type="button" class="top-menu-item" onclick="closeTopMenu(); openRefLawModal()">📜 참조 법령 고시</button>
           <button type="button" class="top-menu-item" onclick="closeTopMenu(); openFeedbackForm()">🐞 오류 제보·피드백</button>
@@ -788,7 +811,7 @@
         <button type="button" style="flex:1.4; padding:12px;" onclick="goInputStep(2)">다음: 위반사항 입력 →</button>
         <button type="button" class="gray" style="flex:1; padding:12px;" onclick="showList()">목록 보기</button>
       </div>
-      <div class="app-start-ver">현장점검 보고 앱 v1.0.7</div>
+      <div class="app-start-ver">현장점검 보고 앱 v1.0.8</div>
       <div class="app-credit-line"><span>만든사람: 부산북부 김찬호</span><span>·</span><button type="button" class="btn-ref-law-link" onclick="openRefLawModal()">📜 참조 법령 고시</button><button type="button" class="btn-ref-law-link" onclick="openFeedbackForm()">🐞 오류·피드백</button></div>
     </div>
 
@@ -1113,56 +1136,194 @@
   </div>
 </div>
 
-<!-- 앱 사용법 안내 모달 팝업 -->
+<!-- 앱 사용법 안내 모달 팝업 (고드래곤 가이드형 v1.0.8) -->
 <div class="modal-backdrop" id="helpModal" onclick="if(event.target===this) closeHelpModal();">
-  <div class="modal-box" style="border-color:#047857; max-width:640px;">
-    <div class="modal-header" style="border-color:#a7f3d0;">
-      <h4 style="color:#047857;">❓ 현장점검 보고 앱 사용법 (v1.0.7)</h4>
+  <div class="modal-box" style="border-color:#0f766e; max-width:650px;">
+    <div class="modal-header" style="border-color:#99f6e4;">
+      <h4 style="color:#0f766e;">🐉 고드래곤과 함께 보는 앱 사용법 (v1.0.8)</h4>
       <button type="button" class="modal-close" onclick="closeHelpModal()">✕ 닫기</button>
     </div>
-    <div style="max-height:66vh; overflow-y:auto;">
+    <div style="max-height:68vh; overflow-y:auto; padding-right:2px;">
+      <div class="help-hero">
+        <img src="./icon-192.png" alt="고드래곤">
+        <div class="help-hero-txt">
+          <b>현장점검 보고 앱 v1.0.8에 오신 걸 환영해요!</b>
+          인터넷이 안 터지는 현장에서도 <b>위반사항 입력 → 과태료 자동계산 → 보고서·엑셀 추출</b>까지 한 번에 끝낼 수 있습니다. 아래 항목을 눌러 하나씩 확인해 보세요.
+        </div>
+      </div>
+
       <details class="help-sec" open>
-        <summary>1. 빠른 점검 순서 (1단계 → 2단계 → 저장) <span>▾</span></summary>
+        <summary>1. 사업장 정보 입력 &amp; 공종 다중 선택 <span>▾</span></summary>
         <div class="help-sec-body">
-          • <b>1단계 (사업장 정보):</b> 회사명, 근로자수, 소재지, 점검 담당자, 점검일자를 입력하고 산업 대분류·세부 공종을 선택합니다.<br>
-          • <b>2단계 (위반사항 입력):</b> 설비·위험군 → 장비 → 위반유형 → 법조항 → 조치내용을 선택하고 현장 사진을 촬영(필요 시 <b>✏️ 마킹</b>으로 빨간 원·화살표 표시)한 뒤 <b>[추가]</b> 버튼을 누릅니다.<br>
-          • 모든 항목을 추가한 뒤 <b>[✓ 최종 저장하기]</b>를 누르면 결과보고서가 자동 생성됩니다.
+          • <b>1단계 상단(산업·공종):</b> <code>1. 산업 대분류</code>를 고르면 <code>2. 세부 공종/업종</code> 선택창이 자동으로 열립니다. 여러 공종을 고르면 초록 태그로 누적되고, 2단계에서 중복 설비·조항이 자동 통합됩니다.<br>
+          • <b>사업장 규모 입력:</b> 상시근로자 수(건설업은 <b>공사금액 억원·소수점 2자리</b>까지)를 입력하면 과태료 감경 및 법적 적용제외(미부과)가 자동 계산됩니다.
+          <div class="help-tip">
+            <img src="./icon-192.png" alt="팁">
+            <span><b>고드래곤 꿀팁:</b> 건설업 현장은 <b>공사금액</b>을 꼭 넣어주세요! 산안비(2천만원↑), 책임자·총괄책임자·휴게시설(20억↑), 안전관리자(50억↑), 산보위(120억↑)가 자동으로 걸러집니다.</span>
+          </div>
         </div>
       </details>
+
       <details class="help-sec">
-        <summary>2. 단어 칩 삭제 · 이지모드 · 가중치 활용 <span>▾</span></summary>
+        <summary>2. 위반사항 선택 &amp; 단어 칩 빠른 정리 <span>▾</span></summary>
         <div class="help-sec-body">
-          • <b>단어 토글 칩 (빠른 문구 정리):</b> 위반 대상물이나 위반내용에 <code>·</code>, <code>,</code>, <code>/</code>로 여러 단어가 뭉쳐 있으면 입력칸 아래에 <b>알약 버튼</b>이 자동 생성됩니다. 현장에 해당 없는 단어만 톡 눌러 지우거나, <b>[단독선택]</b>을 켜고 필요한 단어 1개만 눌러 나머지를 한 번에 지울 수 있습니다.<br>
-          • <b>⚡ 이지모드 ON/OFF:</b> 직접 타이핑만 빠르게 하고 싶을 때는 2단계 우측 상단의 이지모드를 꺼서 선택 패널을 접어둘 수 있습니다.<br>
-          • <b>⭐ 가중치:</b> 자주 쓰는 조항은 자동으로 점수가 쌓여 상단에 올라오며, 상단 <b>[⭐ 가중치]</b>에서 수동 고정(+10점)도 가능합니다.
+          • <b>연속 자동 선택:</b> <code>① 설비·위험군 → ② 장비 → ③ 위반유형</code>을 고를 때마다 다음 선택창이 자동으로 열립니다. 업종 목록에 없는 특수 조항은 상단 <b>[🔍 안전보건규칙 전체 검색]</b>(853개 항목)에서 바로 찾을 수 있습니다.<br>
+          • <b>단어 토글 칩 (기본 단독선택):</b> 대상물이나 위반내용에 <code>·</code>, <code>,</code>, <code>/</code>로 여러 단어가 묶여 있으면 입력칸 아래에 알약 칩이 뜹니다. <b>현장에 해당하는 단어 1개만 톡 누르면</b> 나머지가 자동 삭제되고 <b>조치내용까지 함께 정리</b>됩니다.
+          <div class="help-mock">
+            <div style="font-weight:700; color:#1e40af;">✂️ 단어 칩 정리 예시 (단독선택 ON)</div>
+            <div class="help-mock-row">
+              <span class="hm-chip">✓ 개구부</span>
+              <span class="hm-chip off">✕ 창호</span>
+              <span class="hm-chip off">✕ 옥상</span>
+              <span style="color:#475569;">→ 위반내용·조치내용에 <b>개구부</b>만 자동 유지!</span>
+            </div>
+          </div>
+          <div class="help-tip">
+            <img src="./icon-192.png" alt="팁">
+            <span><b>고드래곤 꿀팁:</b> 여러 단어를 남기고 싶을 땐 우측 <b>[단독선택]</b> 버튼을 눌러 끄면 개별 토글로 바뀝니다. 실수했다면 <b>[복원]</b>을 누르세요.</span>
+          </div>
         </div>
       </details>
+
       <details class="help-sec">
-        <summary>3. 과태료 자동 필터링 및 법령 별표 참고 <span>▾</span></summary>
+        <summary>3. 현장 사진 마킹 &amp; ⚡ 이지모드 활용 <span>▾</span></summary>
         <div class="help-sec-body">
-          • <b>💰 과태료:</b> 1단계에 입력한 상시근로자 수에 따라 <b>감경(70~90%)</b>이 자동 계산되며, 해당 규모에서 <b>미부과(적용제외)되는 규정은 목록에서 자동 숨김</b> 처리됩니다. (필요 시 팝업 내 <code>제외 항목도 보기</code> 체크)<br>
-          • <b>📘 관련 별표·기준 확인:</b> 위반사항이나 과태료를 선택하면 관련 항목(안전인증 31종·안전검사 13종·안전보건관리규정 별표 2·3·교육시간/특별교육 39종 별표 4·5·작업환경측정 별표 21·휴게시설 별표 21의2·특수건강진단 별표 22·23)에 맞춰 참고 버튼이 자동으로 뜹니다.
+          • <b>사진 촬영 &amp; 마킹:</b> <b>[📷 촬영]</b> 또는 <b>[🖼️ 사진첩]</b>으로 사진을 넣은 뒤 <b>[✏️ 마킹]</b>을 누르면 사진 위에 <b>⭕ 빨간 원 · ↗️ 화살표 · ✏️ 자유펜</b>으로 위험 부위를 바로 표시할 수 있습니다.<br>
+          • <b>⚡ 이지모드 ON/OFF:</b> 드롭다운 선택 없이 직접 타이핑만 빠르게 입력하고 싶을 때는 2단계 우측 상단의 <b>[⚡ 이지모드]</b>를 꺼서 선택 패널을 접어둘 수 있습니다.<br>
+          • <b>하단 고정 액션바:</b> 스크롤을 끝까지 내리지 않아도 화면 아래 고정 바에서 <b>[+ 위반 추가]</b>와 <b>[✓ 최종 저장]</b>을 한 손으로 바로 누를 수 있습니다.
         </div>
       </details>
+
       <details class="help-sec">
-        <summary>4. 결과보고서 양식 전환 · 엑셀 · 본부 HWPX 연동 <span>▾</span></summary>
+        <summary>4. 💰 과태료 · 산안비 계산 · 시정지시 동시 연계 <span>▾</span></summary>
         <div class="help-sec-body">
-          • <b>결과보고서 양식 전환:</b> 저장 후 보고서 화면 상단에서 <b>[📋 상시 패트롤 양식]</b>, <b>[📄 간단 요약표]</b>, 또는 추가한 본부 점검표 양식으로 자유롭게 전환할 수 있습니다.<br>
-          • <b>직접 수정 &amp; 출력:</b> 보고서 표 안의 글자를 눌러 바로 수정할 수 있으며, <b>[📊 Excel 내보내기]</b>(법조문 포함/제외 선택) 및 <b>[🖨️ 인쇄/PDF]</b>로 즉시 출력합니다.<br>
-          • <b>📋 점검표 추가:</b> 본부에서 받은 <code>.hwpx</code> 점검표를 올리면 문서 내 법조문 가중치(+8점)가 자동 상향되고, 결과보고서 양식 버튼에도 추가됩니다.
+          • <b>업종·인원·공사금액별 자동 필터:</b> 법령상 적용제외(미부과)되는 항목(예: 5인 미만, 담당자 선임·직무교육 20~49인 외, 총괄책임자 50/100인 미만 등)은 목록에서 자동 숨김 처리됩니다. *(필요 시 팝업 상단 <code>제외 항목도 보기</code> 체크)*<br>
+          • <b>인원수(`명당`) 근로자명 입력:</b> 교육·건강진단·측정·보호구 등 <code>명당</code> 과태료를 고르면 <b>근로자 성명 입력칸</b>이 뜨며, 쉼표(<code>,</code>)로 입력 후 <b>[인원수 반영]</b>을 누르면 금액이 자동 곱셈됩니다.<br>
+          • <b>시정지시 동시 추가 &amp; 중대재해 전체 3차:</b> 과태료 팝업 하단 <b>[✅ 위반사항(시정지시)에도 함께 자동 추가]</b>를 체크하면 시정조치 문구까지 한 번에 등록됩니다.
+          <div class="help-mock">
+            <div class="help-mock-row">
+              <span class="hm-chip red">🚨 중대재해 발생 (전체 3차)</span>
+              <span class="hm-chip teal">🏗️ 산안비 계상 계산기</span>
+              <span class="hm-chip teal">📘 별표·기준 참고</span>
+            </div>
+            <div style="margin-top:4px; color:#475569;">중대재해 버튼을 켜면 모든 과태료가 <b>3차 기준 + 규모 감경 배제(100%)</b>로 즉시 재계산됩니다.</div>
+          </div>
         </div>
       </details>
+
       <details class="help-sec">
-        <summary>5. 데이터 백업·복구 및 오프라인 업데이트 <span>▾</span></summary>
+        <summary>5. ⭐ 내 즐겨찾기 · 가중치 · 동료와 공유하기 <span>▾</span></summary>
         <div class="help-sec-body">
-          • <b>💾 백업:</b> 모든 기록과 사진은 휴대폰 내부에 오프라인 저장됩니다. 기기 변경이나 브라우저 초기화 전 <b>[💾 백업]</b>에서 <code>.json</code> 파일로 내보내 보관하세요.<br>
-          • <b>앱 업데이트:</b> 새 버전이 올라온 뒤 인터넷이 켜진 상태에서 앱을 한 번 열었다 완전히 닫고 다시 실행하면 최신 버전으로 자동 갱신됩니다.
+          • <b>⭐ 내 자주 쓰는 지적사항:</b> 2단계 입력칸에 내가 자주 쓰는 문구 세트를 다듬은 뒤 <b>[⭐ 즐겨찾기 저장]</b>을 누르면 내 폰에 저장됩니다. 다음 현장에서는 <b>[⭐ 내 즐겨찾기]</b>에서 터치 한 번으로 바로 불러옵니다.<br>
+          • <b>📤 지적사항·가중치 동료 공유:</b> 우측 상단 <b>[☰ 메뉴 → 📤 지적사항·가중치 공유]</b>에서 <b>카톡 공유 링크</b> 또는 <b>프리셋 파일(.json)</b>로 동료에게 보낼 수 있습니다. *(현장 기록·사진은 제외)*<br>
+          • <b>📤 개별 점검기록 공유:</b> 점검기록 목록이나 보고서 상단의 <b>[📤 공유]</b>로 사업장 1건(사진 포함)을 카톡으로 보내고, 받은 동료는 목록 상단 <b>[📥 공유 기록 불러오기]</b>로 기존 기록을 유지한 채 추가할 수 있습니다.
+          <div class="help-tip">
+            <img src="./icon-192.png" alt="팁">
+            <span><b>고드래곤 꿀팁:</b> 동료가 보낸 카톡 공유 링크를 누르면 앱이 열리면서 <b>[기존 목록에 합치기(병합)]</b> 팝업이 자동으로 뜹니다. 내 즐겨찾기는 날아가지 않으니 안심하세요!</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="help-sec">
+        <summary>6. 📋 보고서 양식 · 엑셀 · HWPX 점검표 · 백업·오류제보 <span>▾</span></summary>
+        <div class="help-sec-body">
+          • <b>결과보고서 출력:</b> <b>[📋 상시 패트롤 양식]</b>과 <b>[📄 간단 요약표]</b> 전환, 표 안 글자 직접 수정, 상단 <b>[🖨️ 인쇄/PDF]</b>(A4 꽉 참), <b>[📊 Excel 내보내기]</b>(사진 셀 자동 맞춤 · 조항 포함/제외 선택)를 지원합니다.<br>
+          • <b>📋 본부 HWPX 점검표 연동:</b> <b>[☰ 메뉴 → HWPX 점검표 추가]</b>로 본부 한글 점검표를 올리면 법조문 가중치(+8점)가 자동 상향되고 보고서 양식에도 추가됩니다.<br>
+          • <b>💾 백업 &amp; 🐞 오류 제보:</b> <b>[☰ 메뉴 → 데이터 백업·복구]</b>로 전체 기록·사진·즐겨찾기·가중치를 <code>.json</code> 파일로 보관할 수 있으며, 개선 요청은 <b>[🐞 오류 제보·피드백]</b>으로 바로 보내실 수 있습니다.
         </div>
       </details>
     </div>
     <div class="modal-footer">
-      <button type="button" style="flex:1; background:#047857;" onclick="closeHelpModal()">확인</button>
+      <button type="button" style="flex:1; background:#0f766e;" onclick="closeHelpModal()">확인</button>
     </div>
+  </div>
+</div>
+
+<!-- ⭐ 내 자주 쓰는 지적사항(즐겨찾기) 모달 -->
+<div class="modal-backdrop" id="favVioModal" onclick="if(event.target===this) closeFavVioModal();">
+  <div class="modal-box" style="border-color:#d97706; max-width:600px;">
+    <div class="modal-header" style="border-color:#fde68a;">
+      <h4 style="color:#b45309;">⭐ 내 자주 쓰는 지적사항 (즐겨찾기)</h4>
+      <button type="button" class="modal-close" onclick="closeFavVioModal()">✕ 닫기</button>
+    </div>
+    <div style="display:flex; gap:6px; margin-bottom:8px;">
+      <input type="text" id="favVioSearch" style="margin-top:0; border-color:#fcd34d;" placeholder="🔍 즐겨찾기 검색 (별칭·대상물·위반내용·조문)" oninput="renderFavVioList()">
+      <button type="button" style="margin:0; background:#b45309; white-space:nowrap; font-size:12px;" onclick="closeFavVioModal(); openSharePresetModal();">📤 공유</button>
+    </div>
+    <div id="favVioList" style="max-height:56vh; overflow-y:auto; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:8px;"></div>
+    <div class="modal-footer">
+      <button type="button" class="gray" style="flex:1;" onclick="closeFavVioModal()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 📤 지적사항·가중치 공유 모달 (카톡 링크 + 프리셋 파일) -->
+<div class="modal-backdrop" id="sharePresetModal" onclick="if(event.target===this) closeSharePresetModal();">
+  <div class="modal-box" style="border-color:#0284c7; max-width:580px;">
+    <div class="modal-header" style="border-color:#bae6fd;">
+      <h4 style="color:#0369a1;">📤 내 지적사항·가중치 공유 및 불러오기</h4>
+      <button type="button" class="modal-close" onclick="closeSharePresetModal()">✕ 닫기</button>
+    </div>
+    <div style="font-size:12px; color:#334155; background:#f0f9ff; border:1px solid #bae6fd; border-radius:7px; padding:8px 10px; margin-bottom:10px; line-height:1.5;">
+      • <b>사업장 점검기록·사진은 제외</b>하고, 내가 저장한 <b>자주 쓰는 지적사항(즐겨찾기)</b>과 <b>조항 가중치</b>만 동료에게 안전하게 공유합니다.
+    </div>
+    <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:7px; padding:9px 10px; margin-bottom:10px;">
+      <div style="font-size:12px; font-weight:700; color:#0f172a; margin-bottom:6px;">보낼 항목 선택</div>
+      <label style="display:flex; align-items:center; gap:6px; margin:0 0 6px 0; font-size:12.5px; cursor:pointer;">
+        <input type="checkbox" id="shareChkFavs" checked style="width:auto; margin:0;">
+        ⭐ 내 즐겨찾기 지적사항 (<span id="shareFavCnt">0</span>건)
+      </label>
+      <label style="display:flex; align-items:center; gap:6px; margin:0; font-size:12.5px; cursor:pointer;">
+        <input type="checkbox" id="shareChkWeights" checked style="width:auto; margin:0;">
+        📊 조항 가중치 우선순위 (<span id="shareWeightCnt">0</span>건)
+      </label>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:12px;">
+      <button type="button" style="margin:0; background:#0284c7; padding:11px 8px;" onclick="copyPresetShareLink()">🔗 카톡 공유 링크 복사</button>
+      <button type="button" style="margin:0; background:#0f766e; padding:11px 8px;" onclick="exportPresetFile()">📁 프리셋 파일 저장 (.json)</button>
+    </div>
+    <div style="border-top:1px dashed #cbd5e1; padding-top:10px;">
+      <label style="margin-top:0;">📥 동료에게 받은 프리셋 파일 불러오기 (.json)</label>
+      <input type="file" id="presetFileInput" accept=".json,application/json" style="margin-top:4px; background:#f8fafc;">
+      <div style="display:flex; gap:6px; margin-top:8px;">
+        <button type="button" style="flex:1; background:#1d4ed8; margin:0;" onclick="importPresetFile('merge')">기존 목록에 합치기 (병합)</button>
+        <button type="button" style="flex:1; background:#b45309; margin:0;" onclick="importPresetFile('replace')">새로 덮어쓰기</button>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="gray" style="flex:1;" onclick="closeSharePresetModal()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 📤 개별 점검기록(1건) 공유 모달 -->
+<div class="modal-backdrop" id="recordShareModal" onclick="if(event.target===this) closeRecordShareModal();">
+  <div class="modal-box" style="border-color:#0284c7; max-width:520px;">
+    <div class="modal-header" style="border-color:#bae6fd;">
+      <h4 style="color:#0369a1;">📤 점검기록 공유하기 (단건)</h4>
+      <button type="button" class="modal-close" onclick="closeRecordShareModal()">✕ 닫기</button>
+    </div>
+    <div id="recordShareInfo" style="font-size:12.5px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:7px; padding:9px 10px; margin-bottom:10px; color:#0f172a; line-height:1.5;"></div>
+    <button type="button" style="width:100%; background:#0284c7; padding:11px; margin:0 0 7px 0;" onclick="shareRecordAsFile()">📁 파일로 공유 (사진·과태료 전체 포함 · 카톡/메일)</button>
+    <button type="button" style="width:100%; background:#0f766e; padding:11px; margin:0;" onclick="copyRecordShareLink()">🔗 카톡 텍스트 링크 복사 (사진 제외 · 즉시 열기)</button>
+    <div style="font-size:11.5px; color:#475569; margin-top:8px; line-height:1.45;">
+      ※ 파일로 받은 동료는 아무 폴더(다운로드)에나 저장한 뒤, <b>목록 보기 → [📥 공유 기록 불러오기]</b>에서 선택하면 기존 기록을 유지한 채 추가됩니다.
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="gray" style="flex:1;" onclick="closeRecordShareModal()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 📥 공유 링크 자동 수신 확인 모달 -->
+<div class="modal-backdrop" id="importShareModal">
+  <div class="modal-box" style="border-color:#1d4ed8; max-width:520px;">
+    <div class="modal-header" style="border-color:#bfdbfe;">
+      <h4 id="importShareTitle" style="color:#1d4ed8;">📥 공유 데이터 도착</h4>
+      <button type="button" class="modal-close" onclick="closeImportShareModal()">✕ 닫기</button>
+    </div>
+    <div id="importShareDesc" style="font-size:12.5px; color:#334155; background:#eff6ff; border:1px solid #bfdbfe; border-radius:7px; padding:10px; line-height:1.55;"></div>
+    <div class="modal-footer" id="importShareActions"></div>
   </div>
 </div>
 
@@ -1198,7 +1359,7 @@
       <div style="font-size:11.5px; color:#991b1b; background:#fef2f2; border:1px solid #fecaca; border-radius:6px; padding:8px 10px; margin-top:6px;">
         ※ 본 앱의 법령·과태료·산안비 기준은 현장 점검 및 행정업무 참고용이며, 최종 행정처분·사법처리 시 반드시 국가법령정보센터 최신 개정 조문을 확인하시기 바랍니다.
       </div>
-      <div style="text-align:right; font-size:11px; color:#64748b; margin-top:8px;">현장점검 보고 앱 v1.0.7 · 만든사람: 부산북부 김찬호</div>
+      <div style="text-align:right; font-size:11px; color:#64748b; margin-top:8px;">현장점검 보고 앱 v1.0.8 · 만든사람: 부산북부 김찬호</div>
     </div>
     <div class="modal-footer">
       <button type="button" style="flex:1; background:var(--primary);" onclick="closeRefLawModal()">확인</button>
@@ -1211,7 +1372,11 @@
 
 <div id="listSection" style="display:none">
   <div class="card">
-    <h3>점검기록 목록</h3>
+    <h3>
+      <span>점검기록 목록</span>
+      <button type="button" class="toggle-fold" style="background:#eff6ff; color:#1d4ed8; border-color:#93c5fd; font-size:11.5px;" onclick="document.getElementById('importRecordFileInput').click()">📥 공유 기록 불러오기</button>
+      <input type="file" id="importRecordFileInput" accept=".json,application/json" style="display:none;" onchange="handleImportSharedRecordFile(this)">
+    </h3>
     <div id="savedList"></div>
     <button type="button" class="gray" style="width:100%; margin-top:10px;" onclick="startNewInput()">← 새 점검 입력 화면으로</button>
   </div>
@@ -1247,6 +1412,7 @@
     <button type="button" style="background:#334155;" onclick="window.print()">🖨️ 인쇄/PDF</button>
     <button type="button" class="excel" style="flex:1;" onclick="exportSingleExcel(currentIdx)">📊 Excel 내보내기</button>
     <button type="button" class="excel" style="flex:1; background:#0f766e;" onclick="exportSingleExcel(currentIdx, { excludeLaw: true })">📊 Excel (조항 제외)</button>
+    <button type="button" style="background:#0284c7;" onclick="openRecordShareModal(currentIdx)">📤 공유</button>
     <button type="button" class="edit" onclick="editRecord(currentIdx)">✏ 수정</button>
     <button type="button" class="gray" onclick="showList()">← 목록</button>
   </div>
@@ -1517,8 +1683,9 @@ function openBackupModal() {
   const w = getWeights();
   const wCnt = Object.keys(w).filter(k => k !== '_keywords').length + Object.keys(w._keywords || {}).length;
   const cCnt = getCustomOpts().length;
+  const fCnt = getFavVios().length;
   document.getElementById('backupStatsBox').innerHTML =
-    '현재 기기에 저장된 데이터: <b>점검기록 ' + recs.length + '건</b> · <b>가중치 설정 ' + wCnt + '건</b> · <b>직접등록 ' + cCnt + '건</b>';
+    '현재 기기에 저장된 데이터: <b>점검기록 ' + recs.length + '건</b> · <b>즐겨찾기 ' + fCnt + '건</b> · <b>가중치 ' + wCnt + '건</b> · <b>직접등록 ' + cCnt + '건</b>';
   document.getElementById('backupFileInput').value = '';
   document.getElementById('backupModal').style.display = 'block';
 }
@@ -1534,7 +1701,8 @@ function exportBackupFile() {
     exportedAt: new Date().toISOString(),
     records: getRecords(),
     weights: getWeights(),
-    customOpts: getCustomOpts()
+    customOpts: getCustomOpts(),
+    favVios: getFavVios()
   };
   const jsonStr = JSON.stringify(payload, null, 2);
   const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
@@ -1566,12 +1734,14 @@ function importBackupFile(mode) {
       const inRecs = Array.isArray(parsed.records) ? parsed.records : [];
       const inWeights = (parsed.weights && typeof parsed.weights === 'object') ? parsed.weights : {};
       const inCustom = Array.isArray(parsed.customOpts) ? parsed.customOpts : [];
+      const inFavs = Array.isArray(parsed.favVios) ? parsed.favVios : [];
 
       if (mode === 'replace') {
         if (!confirm('현재 기기의 데이터를 지우고 백업 파일(점검기록 ' + inRecs.length + '건)로 덮어쓰시겠습니까?')) return;
         setRecords(inRecs);
         setWeights(inWeights);
         try { localStorage.setItem(CUSTOM_OPT_KEY, JSON.stringify(inCustom)); } catch (e) {}
+        if (Array.isArray(parsed.favVios)) setFavVios(inFavs);
       } else {
         const curRecs = getRecords();
         const mergedRecs = [...curRecs];
@@ -1595,6 +1765,7 @@ function importBackupFile(mode) {
         setWeights(curW);
 
         inCustom.forEach(c => saveCustomOpt(c));
+        if (inFavs.length > 0) mergeFavVios(inFavs);
       }
 
       alert('백업 파일 복구가 완료되었습니다.');
@@ -2082,12 +2253,12 @@ function evaluateFineByWorkers(workers, lawStr, textStr, baseUnitAmt) {
   }
 
   // 안전보건관리담당자(제19조): 대상 5개 업종(제조업·임업·하수폐수분뇨·폐기물·환경정화) 외 제외
-  if (l.includes('제19조') && ctx.list.length > 0 && !ctx.isSafetyOfficerTarget) {
+  if ((l.includes('제19조') || l.includes('제32조제1항제4호')) && ctx.list.length > 0 && !ctx.isSafetyOfficerTarget) {
     return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (안전보건관리담당자 대상 5개 업종 외 제외)' };
   }
 
   // 1) 건설업 공사금액(억원) 기준 법적 적용제외 판정 (안전보건관리규정 제25·26조는 상시근로자 100인 기준 적용)
-  const constCostLaws = ['제15조', '제17조', '제18조', '제22조', '제24조', '제62조', '제67조', '제68조', '제72조', '제73조', '제75조', '제128조의2'];
+  const constCostLaws = ['제15조', '제17조', '제18조', '제22조', '제24조', '제32조제1항제1~3호', '제62조', '제67조', '제68조', '제72조', '제73조', '제75조', '제128조의2'];
   const isConstCostControlled = isConst && cost !== null && constCostLaws.some(k => l.includes(k));
 
   if (isConst && cost !== null) {
@@ -2098,7 +2269,7 @@ function evaluateFineByWorkers(workers, lawStr, textStr, baseUnitAmt) {
     if (l.includes('제73조') && (cost < 1 || cost >= techMax)) {
       return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (공사금액 ' + cost.toFixed(2) + '억 · 기술지도 1억~' + techMax + '억 미만 대상 외)' };
     }
-    if (cost < 20 && (l.includes('제15조') || l.includes('제62조') || l.includes('제128조의2'))) {
+    if (cost < 20 && (l.includes('제15조') || l.includes('제32조제1항제1~3호') || l.includes('제62조') || l.includes('제128조의2'))) {
       return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (공사금액 ' + cost.toFixed(2) + '억 · 20억원 미만 건설업 적용제외)' };
     }
     if (cost < 50 && (l.includes('제17조') || l.includes('제67조') || l.includes('제68조'))) {
@@ -2129,7 +2300,7 @@ function evaluateFineByWorkers(workers, lawStr, textStr, baseUnitAmt) {
     if (workers < 5) {
       const exemptUnder5 = [
         '제15조', '제16조', '제17조', '제18조', '제19조', '제22조', '제24조', '제25조', '제26조',
-        '제29조제1항', '제29조제2항', '제34조', '제37조', '제62조'
+        '제29조제1항', '제29조제2항', '제32조제1항제1~3호', '제32조제1항제4호', '제34조', '제37조', '제62조'
       ];
       if (exemptUnder5.some(k => l.includes(k))) {
         return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (상시 ' + workers + '명 · 5인 미만 법 적용제외 조항)' };
@@ -2137,7 +2308,7 @@ function evaluateFineByWorkers(workers, lawStr, textStr, baseUnitAmt) {
     }
 
     // 제19조 안전보건관리담당자: 20인 이상 50인 미만만 적용
-    if (l.includes('제19조') && (workers < 20 || workers >= 50)) {
+    if ((l.includes('제19조') || l.includes('제32조제1항제4호')) && (workers < 20 || workers >= 50)) {
       return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (상시 ' + workers + '명 · 담당자는 20~49인 대상)' };
     }
 
@@ -2158,7 +2329,7 @@ function evaluateFineByWorkers(workers, lawStr, textStr, baseUnitAmt) {
     }
 
     // 제17조(안전관리자) · 제18조(보건관리자) · 제22조(산업보건의): 50인 이상
-    if (workers < 50 && (l.includes('제17조') || l.includes('제18조') || l.includes('제22조'))) {
+    if (workers < 50 && (l.includes('제17조') || l.includes('제18조') || l.includes('제22조') || l.includes('제32조제1항제1~3호'))) {
       return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (상시 ' + workers + '명 · 50인 미만 적용제외 조항)' };
     }
 
@@ -3305,11 +3476,22 @@ function createVioElement(v, isCompleted = false, isCollapsed = false) {
   const grpOptions = '<option value="">선택해주세요 (' + grps.length + '개)</option>' +
     grps.map(g => '<option value="' + esc(g) + '">' + esc(g) + '</option>').join('');
 
+  const favCntNow = getFavVios().length;
+  const favQuickBarHtml =
+    '<div class="fav-quick-row">' +
+      '<button type="button" class="btn-fav-open" onclick="openFavVioModal(this)">' +
+        '<span>⭐ 내 즐겨찾기</span>' +
+        '<span class="fav-pill-cnt">' + favCntNow + '</span>' +
+      '</button>' +
+      '<button type="button" class="btn-fav-save" onclick="saveCurrentVioToFav(this)">⭐ 현재 내용 저장</button>' +
+    '</div>';
+
   const easyPanelHtml =
+    favQuickBarHtml +
     '<div class="easy-vio-wrap">' +
     '<button type="button" class="btn-quick-global-search" onclick="openGlobalRuleBottomSheet(this)">' +
       '<span>🔍 안전보건규칙 전체 검색 (키워드·조문번호)</span>' +
-      '<span class="sub-pill">812개 조항</span>' +
+      '<span class="sub-pill">853개 항목</span>' +
     '</button>' +
     '<div class="easy-vio-panel">' +
     '<label style="margin-top:0;">① 설비·위험군</label>' +
@@ -4345,7 +4527,7 @@ function renderList() {
       '<button type="button" class="excel" onclick="exportSingleExcel(' + i + ')">📊 Excel 내보내기</button>' +
       '<button type="button" class="excel" style="background:#0f766e;" onclick="exportSingleExcel(' + i + ', { excludeLaw: true })">📊 Excel (위반조항 제외)</button>' +
       '<button type="button" onclick="showReport(' + i + ')">📄 보고서</button>' +
-      
+      '<button type="button" style="background:#0284c7;" onclick="openRecordShareModal(' + i + ')">📤 공유</button>' +
       '<button type="button" class="edit" onclick="editRecord(' + i + ')">✏ 수정</button>' +
       '<button type="button" class="del" onclick="deleteRecord(' + i + ')">삭제</button>' +
       '</div></div>';
@@ -5680,6 +5862,522 @@ function closeRefLawModal() {
 function openFeedbackForm() {
   window.open('https://docs.google.com/forms/d/e/1FAIpQLSeNSc5J3zFF1JjusKgtxxMVma7r3beE4G2qmjPw_ZEBkTkinA/viewform', '_blank', 'noopener,noreferrer');
 }
+
+
+// ==========================================
+// 11. ⭐ 내 자주 쓰는 지적사항(즐겨찾기) · 공유(링크/JSON) · 단건 기록 공유 모듈 (v1.0.8)
+// ==========================================
+const FAV_VIOS_KEY = 'patrol_fav_vios_v1';
+let _favTargetVioDiv = null;
+let _sharingRecordIdx = null;
+let _pendingSharePayload = null;
+
+function getFavVios() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(FAV_VIOS_KEY) || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch (e) { return []; }
+}
+
+function setFavVios(arr) {
+  try { localStorage.setItem(FAV_VIOS_KEY, JSON.stringify(Array.isArray(arr) ? arr : [])); } catch (e) {}
+  refreshFavVioBadges();
+}
+
+function refreshFavVioBadges() {
+  const cnt = getFavVios().length;
+  document.querySelectorAll('.fav-pill-cnt').forEach(el => { el.textContent = cnt; });
+}
+
+function mergeFavVios(incoming) {
+  const cur = getFavVios();
+  let added = 0;
+  (incoming || []).forEach(it => {
+    if (!it || (!it.target && !it.text && !it.law)) return;
+    const dup = cur.some(c =>
+      (c.target || '') === (it.target || '') &&
+      (c.text || '') === (it.text || '') &&
+      (c.law || '') === (it.law || '')
+    );
+    if (!dup) {
+      cur.unshift({
+        id: it.id || ('fav_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6)),
+        alias: String(it.alias || it.target || it.text || '즐겨찾기').slice(0, 40),
+        target: String(it.target || ''),
+        text: String(it.text || ''),
+        law: String(it.law || ''),
+        actionType: String(it.actionType || '시정지시'),
+        action: String(it.action || '')
+      });
+      added++;
+    }
+  });
+  setFavVios(cur);
+  return added;
+}
+
+function saveCurrentVioToFav(btn) {
+  const div = btn && btn.closest('.vio');
+  if (!div) return;
+  const v = readVioRow(div);
+  if (!v.target && !v.text && !v.law) {
+    showToast('⚠️ 먼저 위반 대상물이나 위반내용을 입력해주세요.');
+    return;
+  }
+  const defaultAlias = (v.target ? v.target + ' - ' : '') + (v.text || v.law).slice(0, 22);
+  const alias = prompt('⭐ 즐겨찾기 목록에 표시할 별칭을 입력하세요:', defaultAlias);
+  if (alias === null) return;
+  const item = {
+    id: 'fav_' + Date.now(),
+    alias: alias.trim() || defaultAlias,
+    target: v.target,
+    text: v.text,
+    law: v.law,
+    actionType: v.actionType || '시정지시',
+    action: v.action
+  };
+  const list = getFavVios();
+  const existingIdx = list.findIndex(c => c.target === item.target && c.text === item.text && c.law === item.law);
+  if (existingIdx !== -1) {
+    list[existingIdx] = item;
+  } else {
+    list.unshift(item);
+  }
+  setFavVios(list);
+  showToast('⭐ 즐겨찾기에 저장되었습니다! (총 ' + list.length + '건)');
+}
+
+function openFavVioModal(btn) {
+  _favTargetVioDiv = (btn && btn.closest('.vio')) || document.querySelector('#activeVioSlot .vio');
+  const s = document.getElementById('favVioSearch');
+  if (s) s.value = '';
+  renderFavVioList();
+  const m = document.getElementById('favVioModal');
+  if (m) m.style.display = 'block';
+}
+
+function closeFavVioModal() {
+  const m = document.getElementById('favVioModal');
+  if (m) m.style.display = 'none';
+}
+
+function renderFavVioList() {
+  const box = document.getElementById('favVioList');
+  if (!box) return;
+  const kw = (document.getElementById('favVioSearch') ? document.getElementById('favVioSearch').value : '').trim().toLowerCase();
+  const all = getFavVios();
+  const filtered = all.map((it, idx) => ({ it, idx })).filter(({ it }) => {
+    if (!kw) return true;
+    return ((it.alias || '') + ' ' + (it.target || '') + ' ' + (it.text || '') + ' ' + (it.law || '') + ' ' + (it.action || '')).toLowerCase().includes(kw);
+  });
+  if (all.length === 0) {
+    box.innerHTML = '<div style="text-align:center; padding:24px 10px; color:#64748b; font-size:12.5px; line-height:1.6;">저장된 즐겨찾기가 없습니다.<br>위반사항을 입력한 뒤 <b>[⭐ 현재 내용 저장]</b>을 눌러 등록해보세요!</div>';
+    return;
+  }
+  if (filtered.length === 0) {
+    box.innerHTML = '<div style="text-align:center; padding:20px; color:#64748b; font-size:12.5px;">검색 결과가 없습니다.</div>';
+    return;
+  }
+  box.innerHTML = filtered.map(({ it, idx }) =>
+    '<div class="fav-card">' +
+      '<div class="fav-card-top">' +
+        '<span class="fav-card-title">⭐ ' + esc(it.alias || it.target || '즐겨찾기') + '</span>' +
+        '<div style="display:flex; gap:4px; flex-shrink:0;">' +
+          '<button type="button" style="margin:0; padding:4px 9px; font-size:11.5px; background:#0f766e;" onclick="applyFavVio(' + idx + ')">불러오기</button>' +
+          '<button type="button" class="del" onclick="deleteFavVio(' + idx + ')">삭제</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="fav-card-meta">' +
+        '<b>대상:</b> ' + esc(it.target || '-') + ' · <b>조치:</b> [' + esc(it.actionType || '시정지시') + '] ' + esc(it.action || '-') + '<br>' +
+        '<b>위반:</b> ' + esc(it.text || '-') + (it.law ? '<br><span style="color:#1e40af;">' + esc(it.law) + '</span>' : '') +
+      '</div>' +
+    '</div>'
+  ).join('');
+}
+
+function applyFavVio(idx) {
+  const list = getFavVios();
+  const it = list[idx];
+  const div = _favTargetVioDiv || document.querySelector('#activeVioSlot .vio');
+  if (!it || !div) return;
+  if (div.querySelector('.v-target')) div.querySelector('.v-target').value = it.target || '';
+  if (div.querySelector('.v-text')) div.querySelector('.v-text').value = it.text || '';
+  if (div.querySelector('.v-law')) div.querySelector('.v-law').value = it.law || '';
+  if (div.querySelector('.v-action')) div.querySelector('.v-action').value = it.action || '';
+  const actType = it.actionType || '시정지시';
+  const hiddenAct = div.querySelector('.v-act-type');
+  if (hiddenAct) hiddenAct.value = actType;
+  div.querySelectorAll('.act-pill').forEach(b => b.classList.toggle('active', b.dataset.val === actType));
+  updateVioSummary(div);
+  refreshVioWordChips(div);
+  closeFavVioModal();
+  showToast('⭐ 즐겨찾기 항목을 불러왔습니다.');
+}
+
+function deleteFavVio(idx) {
+  const list = getFavVios();
+  if (!list[idx]) return;
+  if (!confirm('"' + (list[idx].alias || list[idx].target || '항목') + '" 즐겨찾기를 삭제할까요?')) return;
+  list.splice(idx, 1);
+  setFavVios(list);
+  renderFavVioList();
+  showToast('🗑️ 즐겨찾기가 삭제되었습니다.');
+}
+
+// --- UTF-8 Base64URL 인코딩/디코딩 ---
+function encodeShareObj(obj) {
+  const json = JSON.stringify(obj);
+  const bytes = new TextEncoder().encode(json);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function decodeShareObj(str) {
+  let b64 = String(str || '').replace(/-/g, '+').replace(/_/g, '/');
+  while (b64.length % 4) b64 += '=';
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+function countWeightsObj(w) {
+  if (!w || typeof w !== 'object') return 0;
+  return Object.keys(w).filter(k => k !== '_keywords').length + Object.keys(w._keywords || {}).length;
+}
+
+function mergeWeightsObj(inW) {
+  const curW = getWeights();
+  Object.keys(inW || {}).forEach(k => {
+    if (k === '_keywords') {
+      if (!curW._keywords) curW._keywords = {};
+      Object.keys(inW._keywords || {}).forEach(kw => {
+        curW._keywords[kw] = Math.min(MAX_ACCUM_WEIGHT, Math.max(Number(curW._keywords[kw] || 0), Number(inW._keywords[kw] || 0)));
+      });
+    } else {
+      curW[k] = Math.min(MAX_ACCUM_WEIGHT, Math.max(Number(curW[k] || 0), Number(inW[k] || 0)));
+    }
+  });
+  setWeights(curW);
+}
+
+// --- 지적사항·가중치 공유 모달 ---
+function openSharePresetModal() {
+  const fCnt = getFavVios().length;
+  const wCnt = countWeightsObj(getWeights());
+  const fEl = document.getElementById('shareFavCnt');
+  const wEl = document.getElementById('shareWeightCnt');
+  if (fEl) fEl.textContent = fCnt;
+  if (wEl) wEl.textContent = wCnt;
+  const fi = document.getElementById('presetFileInput');
+  if (fi) fi.value = '';
+  const m = document.getElementById('sharePresetModal');
+  if (m) m.style.display = 'block';
+}
+
+function closeSharePresetModal() {
+  const m = document.getElementById('sharePresetModal');
+  if (m) m.style.display = 'none';
+}
+
+function buildPresetPayload() {
+  const incFav = document.getElementById('shareChkFavs') ? document.getElementById('shareChkFavs').checked : true;
+  const incW = document.getElementById('shareChkWeights') ? document.getElementById('shareChkWeights').checked : true;
+  const favs = incFav ? getFavVios() : [];
+  const weights = incW ? getWeights() : {};
+  if (favs.length === 0 && countWeightsObj(weights) === 0) {
+    alert('공유할 즐겨찾기 또는 가중치 항목이 없습니다.');
+    return null;
+  }
+  return {
+    type: 'patrol_preset_v1',
+    exportedAt: new Date().toISOString(),
+    favVios: favs,
+    weights: weights
+  };
+}
+
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+async function copyPresetShareLink() {
+  const payload = buildPresetPayload();
+  if (!payload) return;
+  const encoded = encodeShareObj(payload);
+  const baseUrl = window.location.href.split('#')[0];
+  const shareUrl = baseUrl + '#preset=' + encoded;
+  if (shareUrl.length > 4200) {
+    alert('공유할 항목이 많아 링크가 너무 깁니다(' + shareUrl.length + '자).
+아래 [📁 프리셋 파일 저장 (.json)] 버튼을 이용해 파일로 공유해주세요.');
+    return;
+  }
+  const ok = await copyTextToClipboard(shareUrl);
+  if (ok) {
+    showToast('🔗 공유 링크가 복사되었습니다! 카톡에 붙여넣어 보내세요.');
+  } else {
+    prompt('아래 링크를 복사해 동료에게 보내세요:', shareUrl);
+  }
+}
+
+async function exportPresetFile() {
+  const payload = buildPresetPayload();
+  if (!payload) return;
+  const jsonStr = JSON.stringify(payload, null, 2);
+  const dStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  const fileName = '지적사항_프리셋_' + dStr + '.json';
+  const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+  if (navigator.share && navigator.canShare) {
+    try {
+      const f = new File([blob], fileName, { type: 'application/json' });
+      if (navigator.canShare({ files: [f] })) {
+        await navigator.share({ title: '현장점검 지적사항·가중치 프리셋', text: '현장점검 보고 앱 프리셋 파일입니다.', files: [f] });
+        showToast('📤 프리셋 파일 공유 완료!');
+        return;
+      }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
+  showToast('📁 프리셋 파일이 저장되었습니다.');
+}
+
+function importPresetFile(mode) {
+  const inp = document.getElementById('presetFileInput');
+  const file = inp && inp.files && inp.files[0];
+  if (!file) { alert('먼저 불러올 프리셋 파일(.json)을 선택해주세요.'); return; }
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      applyIncomingPreset(parsed, mode);
+      closeSharePresetModal();
+    } catch (err) {
+      alert('올바른 프리셋 JSON 파일이 아닙니다.
+' + err.message);
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function applyIncomingPreset(parsed, mode) {
+  const inFavs = Array.isArray(parsed.favVios) ? parsed.favVios : [];
+  const inW = (parsed.weights && typeof parsed.weights === 'object') ? parsed.weights : {};
+  const wCnt = countWeightsObj(inW);
+  if (mode === 'replace') {
+    if (!confirm('기존 즐겨찾기·가중치를 지우고 공유받은 항목(즐겨찾기 ' + inFavs.length + '건 · 가중치 ' + wCnt + '건)으로 덮어쓸까요?')) return;
+    if (Array.isArray(parsed.favVios)) setFavVios(inFavs);
+    if (parsed.weights) setWeights(inW);
+    showToast('✅ 덮어쓰기 완료! (즐겨찾기 ' + inFavs.length + '건 · 가중치 ' + wCnt + '건)');
+  } else {
+    const added = mergeFavVios(inFavs);
+    mergeWeightsObj(inW);
+    showToast('✅ 합치기 완료! (즐겨찾기 +' + added + '건 · 가중치 ' + wCnt + '건 반영)');
+  }
+  refreshAllVioRows();
+}
+
+// --- 개별 점검기록(사업장 1건) 공유 & 불러오기 ---
+function openRecordShareModal(idx) {
+  const r = getRecords()[idx];
+  if (!r) return;
+  _sharingRecordIdx = idx;
+  const vCnt = (r.vios || []).length;
+  const fCnt = (r.fines || []).length;
+  const pCnt = (r.vios || []).filter(v => v.photo).length + (r.fines || []).filter(f => f.photo).length;
+  const infoEl = document.getElementById('recordShareInfo');
+  if (infoEl) {
+    infoEl.innerHTML =
+      '<b>' + esc(r.company || '사업장 미입력') + '</b> (' + esc(r.date || '-') + ')<br>' +
+      '위반사항 <b>' + vCnt + '건</b> · 과태료 <b>' + fCnt + '건</b> · 사진 <b>' + pCnt + '장</b>';
+  }
+  const m = document.getElementById('recordShareModal');
+  if (m) m.style.display = 'block';
+}
+
+function closeRecordShareModal() {
+  const m = document.getElementById('recordShareModal');
+  if (m) m.style.display = 'none';
+}
+
+async function shareRecordAsFile() {
+  const r = getRecords()[_sharingRecordIdx];
+  if (!r) return;
+  const payload = {
+    type: 'patrol_single_record_v1',
+    exportedAt: new Date().toISOString(),
+    record: r
+  };
+  const safeCo = String(r.company || '점검기록').replace(/[\\\/\?\*\[\]:\s]+/g, '_').slice(0, 20);
+  const fileName = '점검기록_' + safeCo + '_' + (r.date || new Date().toISOString().slice(0, 10)) + '.json';
+  const blob = new Blob([JSON.stringify(payload)], { type: 'application/json;charset=utf-8' });
+
+  if (navigator.share && navigator.canShare) {
+    try {
+      const f = new File([blob], fileName, { type: 'application/json' });
+      if (navigator.canShare({ files: [f] })) {
+        await navigator.share({ title: (r.company || '현장점검') + ' 점검기록', text: '현장점검 보고 앱 단건 점검기록 파일입니다.', files: [f] });
+        closeRecordShareModal();
+        showToast('📤 점검기록 파일 공유 완료!');
+        return;
+      }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
+  closeRecordShareModal();
+  showToast('📁 점검기록 파일이 저장되었습니다. 카톡으로 전달하세요!');
+}
+
+async function copyRecordShareLink() {
+  const r = getRecords()[_sharingRecordIdx];
+  if (!r) return;
+  const lightRec = Object.assign({}, r, {
+    vios: (r.vios || []).map(v => Object.assign({}, v, { photo: '' })),
+    fines: (r.fines || []).map(f => Object.assign({}, f, { photo: '' }))
+  });
+  const encoded = encodeShareObj({ type: 'patrol_single_record_v1', record: lightRec });
+  const baseUrl = window.location.href.split('#')[0];
+  const shareUrl = baseUrl + '#record=' + encoded;
+  if (shareUrl.length > 4800) {
+    alert('위반내용이 많아 링크 길이가 초과되었습니다.
+위의 [📁 파일로 공유] 버튼을 이용해주세요.');
+    return;
+  }
+  const ok = await copyTextToClipboard(shareUrl);
+  closeRecordShareModal();
+  if (ok) {
+    showToast('🔗 점검기록 링크 복사 완료! (사진 제외)');
+  } else {
+    prompt('아래 링크를 복사해 보내세요:', shareUrl);
+  }
+}
+
+function appendImportedRecord(rec) {
+  if (!rec || typeof rec !== 'object') return false;
+  const cur = getRecords();
+  cur.unshift(rec);
+  setRecords(cur);
+  renderList();
+  showToast('✅ "' + (rec.company || '공유 기록') + '" 기록이 목록에 추가되었습니다!');
+  return true;
+}
+
+function handleImportSharedRecordFile(inp) {
+  const file = inp && inp.files && inp.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (parsed.type === 'patrol_single_record_v1' && parsed.record) {
+        appendImportedRecord(parsed.record);
+      } else if (parsed.type === 'patrol_preset_v1') {
+        applyIncomingPreset(parsed, 'merge');
+      } else if (Array.isArray(parsed.records) && parsed.records.length > 0) {
+        const cur = getRecords();
+        let added = 0;
+        parsed.records.forEach(r => { cur.unshift(r); added++; });
+        setRecords(cur);
+        renderList();
+        showToast('✅ ' + added + '건의 점검기록을 불러왔습니다!');
+      } else {
+        alert('지원하지 않는 공유 파일 형식입니다.');
+      }
+    } catch (err) {
+      alert('파일을 읽을 수 없습니다: ' + err.message);
+    } finally {
+      inp.value = '';
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+// --- 공유 링크 자동 수신(#preset= / #record=) ---
+function checkIncomingShareHash() {
+  const hash = window.location.hash || '';
+  if (!hash.startsWith('#preset=') && !hash.startsWith('#record=')) return;
+  try {
+    const isPreset = hash.startsWith('#preset=');
+    const raw = hash.slice(isPreset ? 8 : 8);
+    const payload = decodeShareObj(raw);
+    _pendingSharePayload = { isPreset, payload };
+    try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+
+    const titleEl = document.getElementById('importShareTitle');
+    const descEl = document.getElementById('importShareDesc');
+    const actEl = document.getElementById('importShareActions');
+    if (isPreset) {
+      const fCnt = Array.isArray(payload.favVios) ? payload.favVios.length : 0;
+      const wCnt = countWeightsObj(payload.weights);
+      titleEl.textContent = '📥 공유받은 지적사항·가중치 도착';
+      descEl.innerHTML = '동료가 보낸 프리셋이 도착했습니다.<br><b>⭐ 즐겨찾기 ' + fCnt + '건 · 📊 가중치 ' + wCnt + '건</b><br><br>어떻게 적용할까요?';
+      actEl.innerHTML =
+        '<button type="button" style="flex:1.2; background:#1d4ed8;" onclick="confirmPendingShare('merge')">기존 목록에 합치기</button>' +
+        '<button type="button" style="flex:1; background:#b45309;" onclick="confirmPendingShare('replace')">덮어쓰기</button>' +
+        '<button type="button" class="gray" onclick="closeImportShareModal()">취소</button>';
+    } else if (payload && payload.record) {
+      const r = payload.record;
+      titleEl.textContent = '📥 공유받은 점검기록 도착';
+      descEl.innerHTML = '<b>' + esc(r.company || '사업장 미입력') + '</b> (' + esc(r.date || '-') + ')<br>' +
+        '위반사항 <b>' + (r.vios || []).length + '건</b> · 과태료 <b>' + (r.fines || []).length + '건</b><br><br>내 점검기록 목록에 추가할까요? (기존 기록은 유지됩니다)';
+      actEl.innerHTML =
+        '<button type="button" style="flex:1.3; background:#0f766e;" onclick="confirmPendingShare('record')">✓ 내 목록에 추가하기</button>' +
+        '<button type="button" class="gray" style="flex:0.7;" onclick="closeImportShareModal()">취소</button>';
+    }
+    const m = document.getElementById('importShareModal');
+    if (m) m.style.display = 'block';
+  } catch (e) {
+    console.warn('공유 링크 파싱 실패:', e);
+  }
+}
+
+function confirmPendingShare(mode) {
+  if (!_pendingSharePayload) { closeImportShareModal(); return; }
+  const { isPreset, payload } = _pendingSharePayload;
+  if (isPreset) {
+    applyIncomingPreset(payload, mode);
+  } else if (payload && payload.record) {
+    appendImportedRecord(payload.record);
+    showList();
+  }
+  _pendingSharePayload = null;
+  closeImportShareModal();
+}
+
+function closeImportShareModal() {
+  _pendingSharePayload = null;
+  const m = document.getElementById('importShareModal');
+  if (m) m.style.display = 'none';
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  refreshFavVioBadges();
+  setTimeout(checkIncomingShareHash, 250);
+});
 
 </script>
 </body>
