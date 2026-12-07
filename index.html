@@ -669,7 +669,7 @@
     .step2-split-right .completed-vio-section, .step2-split-right .completed-fine-section { margin-top: 0; border-top: 0; padding-top: 0; }
     .step2-split-right .completed-fine-section { margin-top: 12px; border-top: 1px solid var(--amber-border); padding-top: 10px; }
   }
-  /* v1.0.8: 즐겨찾기 · 공유 · 고드래곤 가이드형 사용법 스타일 */
+  /* v1.0.9: 즐겨찾기 · 공유 · 고드래곤 가이드형 사용법 스타일 */
   .fav-quick-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6px; margin: 0 0 8px 0; }
   .btn-fav-open { margin: 0; padding: 8px 10px; font-size: 12px; font-weight: 700; border-radius: 7px; background: #fffbeb; color: #b45309; border: 1px solid #fcd34d; display: flex; align-items: center; justify-content: space-between; min-height: 38px; }
   .btn-fav-save { margin: 0; padding: 8px 10px; font-size: 12px; font-weight: 700; border-radius: 7px; background: #f8fafc; color: #334155; border: 1px solid #cbd5e1; min-height: 38px; }
@@ -691,6 +691,27 @@
   .hm-chip.red { background: #dc2626; color: #fff; border-color: #991b1b; }
   .hm-chip.amber { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
   .hm-chip.teal { background: #0f766e; color: #fff; border-color: #0f766e; }
+  /* v1.0.9: 점검기록 목록 컴팩트 카드 & 날짜별 정리 UI */
+  .list-toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; padding: 8px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; }
+  .list-toolbar input, .list-toolbar select { margin-top: 0; font-size: 12.5px; padding: 7px 9px; }
+  .list-search-inp { flex: 1.4; min-width: 150px; }
+  .list-filter-sel { flex: 1; min-width: 115px; }
+  .list-group-btn { margin: 0; padding: 7px 10px; font-size: 12px; font-weight: 700; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; color: #334155; white-space: nowrap; }
+  .list-group-btn.is-on { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .list-date-header { display: flex; justify-content: space-between; align-items: center; background: #e2e8f0; color: #0f172a; font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 6px; margin: 12px 0 6px; }
+  .list-date-header:first-child { margin-top: 2px; }
+  .list-date-sub { font-size: 11px; font-weight: 600; color: #475569; }
+  .saved-item-compact { border: 1px solid var(--border); border-radius: 9px; padding: 10px 11px; margin: 6px 0; background: #fff; box-shadow: 0 1px 2px rgba(15,23,42,0.04); }
+  .saved-top-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .saved-co-name { font-size: 15px; font-weight: 800; color: var(--text); word-break: keep-all; }
+  .saved-date-pill { font-size: 11.5px; font-weight: 700; color: var(--primary); background: var(--primary-soft); border: 1px solid var(--primary-border); padding: 2px 7px; border-radius: 99px; white-space: nowrap; flex-shrink: 0; }
+  .saved-stat-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; align-items: center; }
+  .stat-pill { display: inline-flex; align-items: center; gap: 3px; font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+  .stat-pill.vio { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+  .stat-pill.fine { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+  .stat-pill.none { background: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; font-weight: 600; }
+  .saved-actions-row { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #e2e8f0; display: flex; flex-wrap: wrap; gap: 4px; }
+  .saved-actions-row button { margin: 0; padding: 6px 8px; font-size: 11.5px; }
   @page {
     size: A4 portrait;
     margin: 8mm;
@@ -811,7 +832,7 @@
         <button type="button" style="flex:1.4; padding:12px;" onclick="goInputStep(2)">다음: 위반사항 입력 →</button>
         <button type="button" class="gray" style="flex:1; padding:12px;" onclick="showList()">목록 보기</button>
       </div>
-      <div class="app-start-ver">현장점검 보고 앱 v1.0.8</div>
+      <div class="app-start-ver">현장점검 보고 앱 v1.0.9</div>
       <div class="app-credit-line"><span>만든사람: 부산북부 김찬호</span><span>·</span><button type="button" class="btn-ref-law-link" onclick="openRefLawModal()">📜 참조 법령 고시</button><button type="button" class="btn-ref-law-link" onclick="openFeedbackForm()">🐞 오류·피드백</button></div>
     </div>
 
@@ -1136,18 +1157,18 @@
   </div>
 </div>
 
-<!-- 앱 사용법 안내 모달 팝업 (고드래곤 가이드형 v1.0.8) -->
+<!-- 앱 사용법 안내 모달 팝업 (고드래곤 가이드형 v1.0.9) -->
 <div class="modal-backdrop" id="helpModal" onclick="if(event.target===this) closeHelpModal();">
   <div class="modal-box" style="border-color:#0f766e; max-width:650px;">
     <div class="modal-header" style="border-color:#99f6e4;">
-      <h4 style="color:#0f766e;">🐉 고드래곤과 함께 보는 앱 사용법 (v1.0.8)</h4>
+      <h4 style="color:#0f766e;">🐉 고드래곤과 함께 보는 앱 사용법 (v1.0.9)</h4>
       <button type="button" class="modal-close" onclick="closeHelpModal()">✕ 닫기</button>
     </div>
     <div style="max-height:68vh; overflow-y:auto; padding-right:2px;">
       <div class="help-hero">
         <img src="./icon-192.png" alt="고드래곤">
         <div class="help-hero-txt">
-          <b>현장점검 보고 앱 v1.0.8에 오신 걸 환영해요!</b>
+          <b>현장점검 보고 앱 v1.0.9에 오신 걸 환영해요!</b>
           인터넷이 안 터지는 현장에서도 <b>위반사항 입력 → 과태료 자동계산 → 보고서·엑셀 추출</b>까지 한 번에 끝낼 수 있습니다. 아래 항목을 눌러 하나씩 확인해 보세요.
         </div>
       </div>
@@ -1359,10 +1380,24 @@
       <div style="font-size:11.5px; color:#991b1b; background:#fef2f2; border:1px solid #fecaca; border-radius:6px; padding:8px 10px; margin-top:6px;">
         ※ 본 앱의 법령·과태료·산안비 기준은 현장 점검 및 행정업무 참고용이며, 최종 행정처분·사법처리 시 반드시 국가법령정보센터 최신 개정 조문을 확인하시기 바랍니다.
       </div>
-      <div style="text-align:right; font-size:11px; color:#64748b; margin-top:8px;">현장점검 보고 앱 v1.0.8 · 만든사람: 부산북부 김찬호</div>
+      <div style="text-align:right; font-size:11px; color:#64748b; margin-top:8px;">현장점검 보고 앱 v1.0.9 · 만든사람: 부산북부 김찬호</div>
     </div>
     <div class="modal-footer">
       <button type="button" style="flex:1; background:var(--primary);" onclick="closeRefLawModal()">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- 자체 알림 팝업 (브라우저 도메인 문구 제거) -->
+<div class="modal-backdrop" id="appAlertModal" style="z-index:11500;" onclick="if(event.target===this) closeAppAlertModal();">
+  <div class="modal-box" style="max-width:400px; margin:20vh auto 0; border-color:var(--primary); padding:14px;">
+    <div class="modal-header" style="border-color:#e2e8f0; padding-bottom:7px; margin-bottom:10px;">
+      <h4 style="color:var(--primary); font-size:15px;">🔔 알림</h4>
+      <button type="button" class="modal-close" onclick="closeAppAlertModal()">✕</button>
+    </div>
+    <div id="appAlertMsg" style="font-size:13.5px; color:#0f172a; line-height:1.6; white-space:pre-wrap; word-break:keep-all; padding:4px 2px 10px;"></div>
+    <div class="modal-footer" style="margin-top:6px;">
+      <button type="button" id="appAlertOkBtn" style="flex:1; background:var(--primary); padding:10px; font-size:13.5px;" onclick="closeAppAlertModal()">확인</button>
     </div>
   </div>
 </div>
@@ -1373,10 +1408,22 @@
 <div id="listSection" style="display:none">
   <div class="card">
     <h3>
-      <span>점검기록 목록</span>
+      <span>점검기록 목록 <span id="listTotalBadge" style="font-size:12px; color:#64748b; font-weight:600;"></span></span>
       <button type="button" class="toggle-fold" style="background:#eff6ff; color:#1d4ed8; border-color:#93c5fd; font-size:11.5px;" onclick="document.getElementById('importRecordFileInput').click()">📥 공유 기록 불러오기</button>
       <input type="file" id="importRecordFileInput" accept=".json,application/json" style="display:none;" onchange="handleImportSharedRecordFile(this)">
     </h3>
+    <div class="list-toolbar">
+      <input type="text" id="listSearchInput" class="list-search-inp" placeholder="🔍 사업자명 검색..." oninput="renderList()">
+      <select id="listMonthFilter" class="list-filter-sel" onchange="renderList()">
+        <option value="all">📅 전체 기간</option>
+      </select>
+      <select id="listSortOrder" class="list-filter-sel" onchange="renderList()">
+        <option value="date_desc">최신순 (날짜 ↓)</option>
+        <option value="date_asc">오래된순 (날짜 ↑)</option>
+        <option value="name_asc">사업자명순 (가나다)</option>
+      </select>
+      <button type="button" id="listGroupDateBtn" class="list-group-btn is-on" onclick="toggleListGroupByDate()">📅 날짜별 묶기 ON</button>
+    </div>
     <div id="savedList"></div>
     <button type="button" class="gray" style="width:100%; margin-top:10px;" onclick="startNewInput()">← 새 점검 입력 화면으로</button>
   </div>
@@ -1412,6 +1459,8 @@
     <button type="button" style="background:#334155;" onclick="window.print()">🖨️ 인쇄/PDF</button>
     <button type="button" class="excel" style="flex:1;" onclick="exportSingleExcel(currentIdx)">📊 Excel 내보내기</button>
     <button type="button" class="excel" style="flex:1; background:#0f766e;" onclick="exportSingleExcel(currentIdx, { excludeLaw: true })">📊 Excel (조항 제외)</button>
+    <button type="button" style="background:#7c3aed;" onclick="downloadRecordPhotosZip(currentIdx)">📸 사진 일괄저장</button>
+    <button type="button" style="background:#b45309;" onclick="saveRecordViosToFav(currentIdx)">⭐ 위반 일괄 즐겨찾기</button>
     <button type="button" style="background:#0284c7;" onclick="openRecordShareModal(currentIdx)">📤 공유</button>
     <button type="button" class="edit" onclick="editRecord(currentIdx)">✏ 수정</button>
     <button type="button" class="gray" onclick="showList()">← 목록</button>
@@ -1511,6 +1560,7 @@ function getItemScore(item) {
       score += Math.min(MAX_ACCUM_WEIGHT, Math.max(0, Number(kwMap[kw] || 0)));
     }
   });
+  if (item && item._isFav) score += 2;
   return score;
 }
 
@@ -1543,7 +1593,7 @@ function closeWeightModal() {
 function addManualBoost() {
   const inp = document.getElementById('boostLawInput');
   const raw = inp.value.trim();
-  if (!raw) { alert('조문 번호나 키워드를 입력하세요. (예: 제42조)'); return; }
+  if (!raw) { showAppAlert('조문 번호나 키워드를 입력하세요. (예: 제42조)'); return; }
   const w = getWeights();
   if (!w._keywords) w._keywords = {};
   raw.split(',').map(s => s.trim()).filter(Boolean).forEach(kw => {
@@ -1561,7 +1611,7 @@ function editKeywordBoost(kw) {
   const nextVal = prompt('[' + kw + '] 키워드의 가중치 점수를 입력하세요 (0 ~ ' + MAX_ACCUM_WEIGHT + '점, 0 입력 시 삭제):', w._keywords[kw]);
   if (nextVal === null) return;
   const num = parseFloat(nextVal);
-  if (isNaN(num) || num < 0) { alert('0 이상의 숫자를 입력하세요.'); return; }
+  if (isNaN(num) || num < 0) { showAppAlert('0 이상의 숫자를 입력하세요.'); return; }
   if (num === 0) {
     delete w._keywords[kw];
   } else {
@@ -1586,7 +1636,7 @@ function editLawWeight(lawKey) {
   const nextVal = prompt('[' + lawKey + '] 조항의 누적 가중치 점수를 입력하세요 (0 ~ ' + MAX_ACCUM_WEIGHT + '점, 0 입력 시 삭제):', cur);
   if (nextVal === null) return;
   const num = parseFloat(nextVal);
-  if (isNaN(num) || num < 0) { alert('0 이상의 숫자를 입력하세요.'); return; }
+  if (isNaN(num) || num < 0) { showAppAlert('0 이상의 숫자를 입력하세요.'); return; }
   if (num === 0) {
     delete w[lawKey];
   } else {
@@ -1724,7 +1774,7 @@ function importBackupFile(mode) {
   const inp = document.getElementById('backupFileInput');
   const file = inp && inp.files && inp.files[0];
   if (!file) {
-    alert('먼저 복구할 백업 파일(.json)을 선택해주세요.');
+    showAppAlert('먼저 복구할 백업 파일(.json)을 선택해주세요.');
     return;
   }
   const reader = new FileReader();
@@ -1768,11 +1818,11 @@ function importBackupFile(mode) {
         if (inFavs.length > 0) mergeFavVios(inFavs);
       }
 
-      alert('백업 파일 복구가 완료되었습니다.');
+      showAppAlert('백업 파일 복구가 완료되었습니다.');
       openBackupModal();
       refreshAllVioRows();
     } catch (err) {
-      alert('올바른 백업 JSON 파일이 아닙니다.\n' + err.message);
+      showAppAlert('올바른 백업 JSON 파일이 아닙니다.\n' + err.message);
     }
   };
   reader.readAsText(file, 'utf-8');
@@ -1921,15 +1971,22 @@ function openSelectBottomSheet(sel) {
 
 function openGlobalRuleBottomSheet(btn) {
   const vioDiv = btn.closest('.vio');
-  const allRules = sortByWeight(getAllSafetyRuleItems());
+  const baseRules = getAllSafetyRuleItems();
+  const favRules = typeof getFavAsChecklistItems === 'function' ? getFavAsChecklistItems() : [];
+  const mergedRules = baseRules.slice();
+  favRules.forEach(f => {
+    const dup = mergedRules.some(b => (b.text || '') === (f.text || '') && (b.law || '') === (f.law || '') && (b.act || '') === (f.act || ''));
+    if (!dup) mergedRules.push(f);
+  });
+  const allRules = sortByWeight(mergedRules);
   const items = allRules.map((it, idx) => ({
     value: String(idx),
     ruleItem: it,
-    mainText: it.text || '',
-    tagText: it.obj || '',
+    mainText: (it._isFav ? '⭐ ' : '') + (it.text || ''),
+    tagText: it._isFav ? ('내 문구 · ' + (it.obj || '즐겨찾기')) : (it.obj || ''),
     subText: it.law || '',
-    tagClass: 'is-law',
-    searchHay: ((it.obj || '') + ' ' + (it.law || '') + ' ' + (it.text || '') + ' ' + (it.detail || '') + ' ' + (it.via || '') + ' ' + (it.kw || '')).toLowerCase(),
+    tagClass: it._isFav ? 'is-fine' : 'is-law',
+    searchHay: ((it._favAlias || '') + ' ' + (it.obj || '') + ' ' + (it.law || '') + ' ' + (it.text || '') + ' ' + (it.detail || '') + ' ' + (it.via || '') + ' ' + (it.kw || '')).toLowerCase(),
     isSelected: false
   }));
 
@@ -1940,7 +1997,7 @@ function openGlobalRuleBottomSheet(btn) {
     items: items
   };
 
-  document.getElementById('bsTitle').textContent = '🔍 안전보건규칙 전체 검색 (812개 조항)';
+  document.getElementById('bsTitle').textContent = '🔍 안전보건규칙 전체 검색 (' + items.length + '개 항목)';
   const searchInp = document.getElementById('bsSearchInput');
   searchInp.value = (vioDiv && vioDiv.querySelector('.v-target')) ? vioDiv.querySelector('.v-target').value.trim() : '';
   renderBottomSheetList();
@@ -2024,6 +2081,11 @@ function pickBottomSheetItem(renderIdx) {
     vioDiv.querySelector('.v-law').value = item.law || '';
     const firstAct = (Array.isArray(item.acts) && item.acts.length > 0) ? item.acts[0] : (item.act || '');
     vioDiv.querySelector('.v-action').value = firstAct;
+    if (item.actionType) {
+      const hiddenAct = vioDiv.querySelector('.v-act-type');
+      if (hiddenAct) hiddenAct.value = item.actionType;
+      vioDiv.querySelectorAll('.act-pill').forEach(b => b.classList.toggle('active', b.dataset.val === item.actionType));
+    }
     syncActDropdown(vioDiv, item, firstAct);
     updateDetailGuide(vioDiv, item);
     bumpLawWeight(item.law, 1);
@@ -2130,7 +2192,7 @@ function setRecords(data) {
     }
   } catch (e) {
     if (!idbReady) {
-      alert('저장 공간이 부족합니다. 백업 후 오래된 사진 기록을 정리해주세요.');
+      showAppAlert('저장 공간이 부족합니다. 백업 후 오래된 사진 기록을 정리해주세요.');
     }
   }
 }
@@ -2565,8 +2627,10 @@ function goInputStep(step) {
   if (step === 2) {
     const company = document.getElementById('company').value.trim();
     if (!company) {
-      alert('회사명(현장명)을 먼저 입력하세요.');
-      document.getElementById('company').focus();
+      showAppAlert('회사명(현장명)을 먼저 입력하세요.', function() {
+        const el = document.getElementById('company');
+        if (el) el.focus();
+      });
       return;
     }
     document.getElementById('industryStepBox').style.display = 'block';
@@ -3125,6 +3189,28 @@ function syncPairedDropdowns(div, selectedGrp, selectedObj, selectedPairIdx) {
   if (selectedGrp) filtered = filtered.filter(x => x.grp === selectedGrp);
   if (selectedObj) filtered = filtered.filter(x => x.obj === selectedObj);
 
+  // 개인 즐겨찾기 항목을 기존 가중치 점수 체계에 함께 통합 (중복 제외)
+  const favItems = typeof getFavAsChecklistItems === 'function' ? getFavAsChecklistItems() : [];
+  if (favItems.length > 0) {
+    const matchedFavs = favItems.filter(f => {
+      if (selectedObj) {
+        const fo = String(f.obj || '').toLowerCase();
+        const so = String(selectedObj).toLowerCase();
+        return fo === so || (fo && (fo.includes(so) || so.includes(fo)));
+      }
+      if (selectedGrp) {
+        return filtered.some(b => b.obj && f.obj && (b.obj === f.obj || getLawKey(b.law) === getLawKey(f.law)));
+      }
+      return true;
+    });
+    const combined = filtered.slice();
+    matchedFavs.forEach(f => {
+      const dup = combined.some(b => (b.text || '') === (f.text || '') && (b.law || '') === (f.law || '') && (b.act || '') === (f.act || ''));
+      if (!dup) combined.push(f);
+    });
+    filtered = combined;
+  }
+
   filtered = sortByWeight(filtered);
   div._filteredItems = filtered;
 
@@ -3133,9 +3219,10 @@ function syncPairedDropdowns(div, selectedGrp, selectedObj, selectedPairIdx) {
 
   filtered.forEach((item, idx) => {
     const isSel = (String(idx) === String(selectedPairIdx)) ? ' selected' : '';
-    const prefix = selectedObj ? '' : '[' + item.obj + '] ';
-    textHtml += '<option value="' + idx + '"' + isSel + '>' + esc(prefix + item.text) + '</option>';
-    lawHtml += '<option value="' + idx + '"' + isSel + '>' + esc(prefix + item.law) + '</option>';
+    const favTag = item._isFav ? '[⭐ 내 문구] ' : '';
+    const prefix = selectedObj ? '' : '[' + (item.obj || '즐겨찾기') + '] ';
+    textHtml += '<option value="' + idx + '"' + isSel + '>' + esc(favTag + prefix + item.text) + '</option>';
+    lawHtml += '<option value="' + idx + '"' + isSel + '>' + esc(favTag + prefix + item.law) + '</option>';
   });
 
   textHtml += '<option value="__custom__">➕ 직접 입력</option>';
@@ -3162,15 +3249,42 @@ function syncActDropdown(div, pickedItem, currentActionVal) {
     div._currentActs = [];
     return;
   }
-  const acts = Array.isArray(pickedItem.acts) && pickedItem.acts.length > 0
-    ? pickedItem.acts
+  const baseActs = Array.isArray(pickedItem.acts) && pickedItem.acts.length > 0
+    ? pickedItem.acts.slice()
     : (pickedItem.act ? [pickedItem.act] : ['법정 안전보건기준 즉시 이행']);
+
+  // 동일 법조문·대상물의 개인 즐겨찾기 조치내용을 우선 목록에 함께 반영
+  const favActsSet = new Set();
+  const mergedActs = [];
+  const favList = typeof getFavVios === 'function' ? getFavVios() : [];
+  const pickedLawKey = getLawKey(pickedItem.law || '');
+  const pickedObj = String(pickedItem.obj || '').trim();
+  if (pickedItem._isFav && pickedItem.act) {
+    favActsSet.add(pickedItem.act);
+    mergedActs.push(pickedItem.act);
+  }
+  favList.forEach(f => {
+    const fa = String(f.action || '').trim();
+    if (!fa || mergedActs.includes(fa)) return;
+    const sameLaw = pickedLawKey && getLawKey(f.law || '') === pickedLawKey;
+    const sameObj = pickedObj && f.target && f.target === pickedObj && (!pickedLawKey || !f.law);
+    if (sameLaw || sameObj) {
+      favActsSet.add(fa);
+      mergedActs.push(fa);
+    }
+  });
+  baseActs.forEach(a => {
+    if (a && !mergedActs.includes(a)) mergedActs.push(a);
+  });
+
+  const acts = mergedActs.length > 0 ? mergedActs : ['법정 안전보건기준 즉시 이행'];
   div._currentActs = acts;
 
   let htmlStr = '';
   acts.forEach((a, idx) => {
     const isSel = (currentActionVal && currentActionVal === a) ? ' selected' : ((!currentActionVal && idx === 0) ? ' selected' : '');
-    htmlStr += '<option value="' + idx + '"' + isSel + '>' + (idx + 1) + '. ' + esc(a) + '</option>';
+    const favMark = favActsSet.has(a) ? '[⭐ 내 조치] ' : '';
+    htmlStr += '<option value="' + idx + '"' + isSel + '>' + (idx + 1) + '. ' + esc(favMark + a) + '</option>';
   });
   if (acts.length > 1) {
     const joinedAll = acts.map(a => a.replace(/^조치\(/, '').replace(/\)$/, '')).join(' 및 ');
@@ -3245,7 +3359,7 @@ function saveRowPhotoToDevice(btn, previewSel) {
   if (!container) return;
   const preview = container.querySelector(previewSel);
   if (!preview || !preview.src || !preview.src.startsWith('data:image')) {
-    alert('저장할 사진이 없습니다.');
+    showAppAlert('저장할 사진이 없습니다.');
     return;
   }
   const now = new Date();
@@ -3575,6 +3689,11 @@ function createVioElement(v, isCompleted = false, isCollapsed = false) {
         actInp.value = firstAct;
         actInp.dataset.autoFilled = '1';
       }
+      if (picked.actionType) {
+        const hiddenAct = div.querySelector('.v-act-type');
+        if (hiddenAct) hiddenAct.value = picked.actionType;
+        div.querySelectorAll('.act-pill').forEach(b => b.classList.toggle('active', b.dataset.val === picked.actionType));
+      }
       updateDetailGuide(div, picked);
       updateVioSummary(div);
       refreshVioWordChips(div);
@@ -3702,7 +3821,7 @@ function commitAndNewVio() {
   if (activeDiv) {
     const v = readVioRow(activeDiv);
     if (!v.loc && !v.target && !v.text && !v.law && !v.photo) {
-      alert('현재 작성 중인 위반사항 내용을 먼저 입력한 뒤 추가해주세요.');
+      showAppAlert('현재 작성 중인 위반사항 내용을 먼저 입력한 뒤 추가해주세요.');
       return;
     }
     if (v.law) bumpLawWeight(v.law, 1);
@@ -3797,7 +3916,7 @@ function syncEduCountToQty(btn) {
   const div = btn.closest('.fine-item');
   if (!div) return;
   const raw = (div.querySelector('.f-edu-names').value || '').trim();
-  if (!raw) { alert('미실시 인원 이름을 먼저 입력하세요. (예: 홍길동, 김철수)'); return; }
+  if (!raw) { showAppAlert('미실시 인원 이름을 먼저 입력하세요. (예: 홍길동, 김철수)'); return; }
   const names = raw.split(/[,\n/]+/).map(s => s.trim()).filter(Boolean);
   if (names.length > 0) {
     const qtyInp = div.querySelector('.f-sel-qty');
@@ -4073,7 +4192,7 @@ function saveFineFromModal() {
     _unit: div._lastUnit
   };
   if (!item.target && !item.text && !item.law && !item.amount && !item.photo) {
-    alert('과태료 부과 내용을 입력하세요.');
+    showAppAlert('과태료 부과 내용을 입력하세요.');
     return;
   }
   const linkChk = div.querySelector('.f-link-vio-chk');
@@ -4398,7 +4517,7 @@ function saveRecord() {
   const date = document.getElementById('date').value;
   const inspector = document.getElementById('inspector').value.trim();
 
-  if (!company) { alert('회사명을 입력하세요.'); goInputStep(1); return; }
+  if (!company) { showAppAlert('회사명을 입력하세요.'); goInputStep(1); return; }
 
   const completedVios = Array.from(document.querySelectorAll('#completedVioList .vio'))
     .map(readVioRow)
@@ -4416,7 +4535,7 @@ function saveRecord() {
   const fines = [...currentFines];
 
   if (vios.length === 0 && fines.length === 0) {
-    alert('위반사항 또는 과태료 부과 내역을 1건 이상 입력하세요.');
+    showAppAlert('위반사항 또는 과태료 부과 내역을 1건 이상 입력하세요.');
     return;
   }
 
@@ -4499,39 +4618,145 @@ function cancelEdit() {
   resetForm();
 }
 
+let listGroupByDate = true;
+
+function toggleListGroupByDate() {
+  listGroupByDate = !listGroupByDate;
+  const btn = document.getElementById('listGroupDateBtn');
+  if (btn) {
+    btn.classList.toggle('is-on', listGroupByDate);
+    btn.textContent = listGroupByDate ? '📅 날짜별 묶기 ON' : '📅 날짜별 묶기 OFF';
+  }
+  renderList();
+}
+
+function syncListMonthOptions(list) {
+  const sel = document.getElementById('listMonthFilter');
+  if (!sel) return;
+  const prevVal = sel.value || 'all';
+  const monthCounts = {};
+  list.forEach(r => {
+    const d = String(r.date || '').trim();
+    const ym = /^\d{4}-\d{2}/.test(d) ? d.slice(0, 7) : '날짜미상';
+    monthCounts[ym] = (monthCounts[ym] || 0) + 1;
+  });
+  const months = Object.keys(monthCounts).sort((a, b) => b.localeCompare(a));
+  let optHtml = '<option value="all">📅 전체 기간 (' + list.length + '건)</option>';
+  months.forEach(ym => {
+    const label = ym === '날짜미상' ? '날짜 미입력' : (ym.slice(0, 4) + '년 ' + parseInt(ym.slice(5, 7), 10) + '월');
+    optHtml += '<option value="' + esc(ym) + '">' + esc(label) + ' (' + monthCounts[ym] + '건)</option>';
+  });
+  sel.innerHTML = optHtml;
+  if (prevVal === 'all' || monthCounts[prevVal]) {
+    sel.value = prevVal;
+  } else {
+    sel.value = 'all';
+  }
+}
+
+function buildCompactRecordCardHtml(r, origIdx) {
+  const vios = r.vios || [];
+  const fines = r.fines || [];
+  const fineSum = fines.reduce((acc, f) => acc + parseManwonNumber(f.amount), 0);
+  const fineText = fines.length === 0
+    ? '과태료 0건'
+    : ('과태료 ' + fines.length + '건 · ' + (fineSum > 0 ? formatManwon(fineSum) : '0원(면제)'));
+  const wStr = (r.workers !== null && r.workers !== undefined && r.workers !== '') ? (' (' + r.workers + '명)') : '';
+  const dateDisp = r.date || '날짜 미입력';
+
+  return '<div class="saved-item-compact">' +
+    '<div class="saved-top-row">' +
+      '<div class="saved-co-name">' + esc(r.company || '사업자명 미입력') + '<span style="font-size:12px; font-weight:600; color:#64748b;">' + esc(wStr) + '</span></div>' +
+      '<span class="saved-date-pill">' + esc(dateDisp) + '</span>' +
+    '</div>' +
+    '<div class="saved-stat-row">' +
+      '<span class="stat-pill ' + (vios.length > 0 ? 'vio' : 'none') + '">⚠️ 위반 ' + vios.length + '건</span>' +
+      '<span class="stat-pill ' + (fines.length > 0 ? 'fine' : 'none') + '">💰 ' + esc(fineText) + '</span>' +
+    '</div>' +
+    '<div class="saved-actions-row">' +
+      '<button type="button" onclick="showReport(' + origIdx + ')">📄 보고서</button>' +
+      '<button type="button" class="excel" onclick="exportSingleExcel(' + origIdx + ')">📊 엑셀</button>' +
+      '<button type="button" class="excel" style="background:#0f766e;" onclick="exportSingleExcel(' + origIdx + ', { excludeLaw: true })">📊 엑셀(조항제외)</button>' +
+      '<button type="button" style="background:#7c3aed;" onclick="downloadRecordPhotosZip(' + origIdx + ')">📸 사진저장</button>' +
+      '<button type="button" style="background:#b45309;" onclick="saveRecordViosToFav(' + origIdx + ')">⭐ 즐겨찾기</button>' +
+      '<button type="button" style="background:#0284c7;" onclick="openRecordShareModal(' + origIdx + ')">📤 공유</button>' +
+      '<button type="button" class="edit" onclick="editRecord(' + origIdx + ')">✏ 수정</button>' +
+      '<button type="button" class="del" onclick="deleteRecord(' + origIdx + ')">삭제</button>' +
+    '</div>' +
+  '</div>';
+}
+
 function renderList() {
   const list = getRecords();
   const container = document.getElementById('savedList');
+  const totalBadge = document.getElementById('listTotalBadge');
+  if (totalBadge) totalBadge.textContent = '(' + list.length + '건)';
+
+  syncListMonthOptions(list);
+
   if (list.length === 0) {
-    container.innerHTML = '<p style="color:#666; text-align:center; padding:20px 0;">저장된 점검기록이 없습니다.</p>';
+    container.innerHTML = '<p style="color:#64748b; text-align:center; padding:24px 0;">저장된 점검기록이 없습니다.</p>';
     return;
   }
-  container.innerHTML = list.map((r, i) => {
-    const vios = r.vios || [];
-    const fines = r.fines || [];
-    const wStr = (r.workers !== null && r.workers !== undefined) ? ' (' + r.workers + '명)' : '';
-    const itemsHtml = vios.map(v =>
-      '<div style="margin-top:6px; font-size:13px; color:#333;">• ' + esc(v.target || '항목') + ' : ' + esc(v.text || '-') +
-      (v.photo ? '<img src="' + v.photo + '">' : '') + '</div>'
-    ).join('');
-    const finesHtml = fines.map(f =>
-      '<div style="margin-top:4px; font-size:12px; color:#b06000;">💰 [과태료] ' + esc(f.target || '-') + ' : ' + esc(f.text || '-') + ' (' + esc(f.amount || '-') + ')</div>'
-    ).join('');
 
-    return '<div class="saved-item">' +
-      '<div style="font-size:16px;"><b>' + esc(r.company) + esc(wStr) + '</b></div>' +
-      '<div style="font-size:13px; color:#555; margin-top:2px;">일자: ' + esc(r.date) + ' | 담당: ' + esc(r.inspector || '-') +
-      ' (위반 ' + vios.length + '건' + (fines.length ? ' / 과태료 ' + fines.length + '건' : '') + ')</div>' +
-      itemsHtml + finesHtml +
-      '<div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:4px;">' +
-      '<button type="button" class="excel" onclick="exportSingleExcel(' + i + ')">📊 Excel 내보내기</button>' +
-      '<button type="button" class="excel" style="background:#0f766e;" onclick="exportSingleExcel(' + i + ', { excludeLaw: true })">📊 Excel (위반조항 제외)</button>' +
-      '<button type="button" onclick="showReport(' + i + ')">📄 보고서</button>' +
-      '<button type="button" style="background:#0284c7;" onclick="openRecordShareModal(' + i + ')">📤 공유</button>' +
-      '<button type="button" class="edit" onclick="editRecord(' + i + ')">✏ 수정</button>' +
-      '<button type="button" class="del" onclick="deleteRecord(' + i + ')">삭제</button>' +
-      '</div></div>';
-  }).join('');
+  const kw = (document.getElementById('listSearchInput') ? document.getElementById('listSearchInput').value : '').trim().toLowerCase();
+  const monthFilter = document.getElementById('listMonthFilter') ? document.getElementById('listMonthFilter').value : 'all';
+  const sortOrder = document.getElementById('listSortOrder') ? document.getElementById('listSortOrder').value : 'date_desc';
+
+  const indexed = list.map((r, origIdx) => ({ r, origIdx })).filter(({ r }) => {
+    if (monthFilter !== 'all') {
+      const d = String(r.date || '').trim();
+      const ym = /^\d{4}-\d{2}/.test(d) ? d.slice(0, 7) : '날짜미상';
+      if (ym !== monthFilter) return false;
+    }
+    if (kw) {
+      const hay = ((r.company || '') + ' ' + (r.address || '') + ' ' + (r.date || '')).toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+
+  if (indexed.length === 0) {
+    container.innerHTML = '<p style="color:#64748b; text-align:center; padding:24px 0;">조건에 맞는 점검기록이 없습니다.</p>';
+    return;
+  }
+
+  indexed.sort((a, b) => {
+    const da = String(a.r.date || '');
+    const db = String(b.r.date || '');
+    if (sortOrder === 'date_asc') {
+      return da.localeCompare(db) || (a.origIdx - b.origIdx);
+    }
+    if (sortOrder === 'name_asc') {
+      return String(a.r.company || '').localeCompare(String(b.r.company || ''), 'ko') || db.localeCompare(da);
+    }
+    return db.localeCompare(da) || (a.origIdx - b.origIdx);
+  });
+
+  if (listGroupByDate && sortOrder !== 'name_asc') {
+    const groups = [];
+    const groupMap = {};
+    indexed.forEach(item => {
+      const dateKey = String(item.r.date || '').trim() || '날짜 미입력';
+      if (!groupMap[dateKey]) {
+        groupMap[dateKey] = { dateKey, items: [] };
+        groups.push(groupMap[dateKey]);
+      }
+      groupMap[dateKey].items.push(item);
+    });
+    container.innerHTML = groups.map(g => {
+      const grpVio = g.items.reduce((s, x) => s + (x.r.vios || []).length, 0);
+      const grpFineSum = g.items.reduce((s, x) => s + (x.r.fines || []).reduce((a, f) => a + parseManwonNumber(f.amount), 0), 0);
+      const subSummary = g.items.length + '개소 · 위반 ' + grpVio + '건' + (grpFineSum > 0 ? ' · 과태료 ' + formatManwon(grpFineSum) : '');
+      return '<div class="list-date-header">' +
+        '<span>📅 ' + esc(g.dateKey) + '</span>' +
+        '<span class="list-date-sub">' + esc(subSummary) + '</span>' +
+      '</div>' +
+      g.items.map(x => buildCompactRecordCardHtml(x.r, x.origIdx)).join('');
+    }).join('');
+  } else {
+    container.innerHTML = indexed.map(x => buildCompactRecordCardHtml(x.r, x.origIdx)).join('');
+  }
 }
 
 function reInspectRecord(i) {
@@ -4601,23 +4826,127 @@ function formatKoreanDateDot(dateStr) {
   return m[1] + '.   ' + Number(m[2]) + '.   ' + Number(m[3]) + '.';
 }
 
-function matchViosToPatrolItem(vios, item) {
-  const keys = item.artKeys || [];
-  const titleNorm = (item.title || '').replace(/\s+/g, '');
-  const matched = [];
-  vios.forEach((v, idx) => {
-    const vLaw = String(v.law || '');
-    const vText = String(v.text || '');
-    const vTarget = String(v.target || '');
-    let hit = false;
-    if (titleNorm && (vText.replace(/\s+/g, '').includes(titleNorm) || vTarget.replace(/\s+/g, '').includes(titleNorm))) {
-      hit = true;
+function expandArticleRange(domain, startStr, endStr) {
+  const out = [];
+  const m1 = startStr.match(/^제(\d+)조(?:의(\d+))?$/);
+  const m2 = endStr ? endStr.match(/^제(\d+)조(?:의(\d+))?$/) : null;
+  if (!m1) return out;
+  const a1 = parseInt(m1[1], 10);
+  const sub1 = m1[2] ? parseInt(m1[2], 10) : 0;
+  if (!m2) {
+    out.push(domain + ':' + startStr);
+    return out;
+  }
+  const a2 = parseInt(m2[1], 10);
+  const sub2 = m2[2] ? parseInt(m2[2], 10) : 0;
+  if (a1 === a2 && sub1 > 0 && sub2 >= sub1 && (sub2 - sub1) <= 30) {
+    for (let s = sub1; s <= sub2; s++) out.push(domain + ':제' + a1 + '조의' + s);
+  } else if (sub1 === 0 && sub2 === 0 && a2 >= a1 && (a2 - a1) <= 40) {
+    for (let a = a1; a <= a2; a++) out.push(domain + ':제' + a + '조');
+  } else {
+    out.push(domain + ':' + startStr, domain + ':' + endStr);
+  }
+  return out;
+}
+
+function extractDomainArticleKeys(lawText) {
+  const raw = String(lawText || '').trim();
+  if (!raw) return [];
+  // 괄호 안 실질 위반 조문 우선 추출 (예: "법 제175조제4항제3호 (법 제93조제1항 위반)" -> "법 제93조제1항")
+  let targetText = raw;
+  const parenViol = raw.match(/\(([^)]*(?:법|규칙)\s*제\d+조[^)]*)\)/);
+  if (parenViol && /제175조/.test(raw)) {
+    targetText = parenViol[1];
+  }
+
+  const keys = new Set();
+  // 콤마/가운뎃점으로 구분된 절별로 도메인(rule vs act) 추적
+  const clauses = targetText.split(/[,·]/);
+  let curDomain = null;
+  clauses.forEach(cl => {
+    const seg = cl.trim();
+    if (!seg) return;
+    if (/안전보건규칙|안전보건기준에\s*관한\s*규칙|기준규칙/.test(seg)) {
+      curDomain = 'rule';
+    } else if (/산업안전보건법|산안법|시행령|시행규칙|(?:^|\s)법\s*제/.test(seg)) {
+      curDomain = 'act';
     }
-    if (!hit && keys.length > 0) {
-      for (const k of keys) {
-        if (vLaw.includes(k)) { hit = true; break; }
+    const dom = curDomain || 'rule';
+    // 범위 표현 (제83조~제85조, 제38~40조 등)
+    const rangeRegex = /(제\d+조(?:의\d+)?)\s*~\s*(제?\d+조?(?:의\d+)?)/g;
+    let rm;
+    const rangeCovered = new Set();
+    while ((rm = rangeRegex.exec(seg)) !== null) {
+      const s1 = rm[1];
+      let s2 = rm[2];
+      if (!s2.startsWith('제')) s2 = '제' + s2;
+      if (!s2.includes('조')) s2 = s2 + '조';
+      expandArticleRange(dom, s1, s2).forEach(k => keys.add(k));
+      rangeCovered.add(s1);
+      rangeCovered.add(s2);
+    }
+    // 단일 조문 (제43조, 620조 등)
+    const artRegex = /(?:제)?(\d+)조(?:의(\d+))?/g;
+    let am;
+    while ((am = artRegex.exec(seg)) !== null) {
+      const artToken = '제' + am[1] + '조' + (am[2] ? ('의' + am[2]) : '');
+      if (!rangeCovered.has(artToken)) {
+        keys.add(dom + ':' + artToken);
       }
     }
+  });
+  return Array.from(keys);
+}
+
+function classifyAndFormatLawForPatrol(lawStr) {
+  const raw = String(lawStr || '').trim();
+  if (!raw) return { kind: 'other', kindLabel: '기타', shortLaw: '' };
+
+  const isRule = /안전보건규칙|안전보건기준에\s*관한\s*규칙|기준규칙/.test(raw);
+  if (isRule) {
+    // 기준규칙 위반: 규칙 조문만 간결하게 표시 (예: 안전보건규칙 제43조제1항)
+    const cleanRule = raw
+      .replace(/안전보건기준에\s*관한\s*규칙/g, '안전보건규칙')
+      .replace(/\([^)]*\)/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    return { kind: 'rule', kindLabel: '기준규칙', shortLaw: cleanRule };
+  }
+
+  // 산안법 자체 위반 (법·시행령·시행규칙)
+  let cleanAct = raw;
+  const parenViol = raw.match(/\(([^)]*(?:법|시행령|시행규칙)\s*제\d+조[^)]*)\)/);
+  if (parenViol && /제175조/.test(raw)) {
+    cleanAct = parenViol[1].replace(/\s*위반\s*$/, '').trim();
+  } else {
+    cleanAct = raw.replace(/\([^)]*\)/g, '').trim();
+  }
+  cleanAct = cleanAct
+    .replace(/^산업안전보건법\s*/, '산안법 ')
+    .replace(/^법\s+제/, '산안법 제')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return { kind: 'act', kindLabel: '산안법', shortLaw: cleanAct };
+}
+
+function getPatrolItemDomainKeys(item) {
+  const src = (item.law && item.law.trim()) ? item.law : (item.fullText || '');
+  const extracted = extractDomainArticleKeys(src);
+  if (extracted.length > 0) return extracted;
+  // fallback to item.artKeys if law text had no parseable pattern
+  const dom = /안전보건규칙|기준규칙/.test(src) ? 'rule' : 'act';
+  return (item.artKeys || []).map(k => dom + ':' + k);
+}
+
+function matchViosToPatrolItem(vios, item, alreadyMatchedSet) {
+  const itemKeys = getPatrolItemDomainKeys(item);
+  if (itemKeys.length === 0) return [];
+  const matched = [];
+  vios.forEach((v, idx) => {
+    if (alreadyMatchedSet && alreadyMatchedSet.has(idx)) return;
+    const vKeys = extractDomainArticleKeys(v.law || '');
+    if (vKeys.length === 0) return;
+    const hit = itemKeys.some(ik => vKeys.includes(ik));
     if (hit) matched.push({ idx, v });
   });
   return matched;
@@ -4679,12 +5008,36 @@ function renderReport(i) {
           curSub = it.sub;
           rowsStr += '<tr class="sub-row"><td colspan="' + (isCommonSec ? '3' : '2') + '">' + esc(curSub) + '</td></tr>';
         }
-        const matched = matchViosToPatrolItem(vios, it);
+        const matched = matchViosToPatrolItem(vios, it, usedVioIndices);
         matched.forEach(m => usedVioIndices.add(m.idx));
-        // 위반 규칙(법조문)은 중복 기재하지 않고 핵심 위반내용만 깔끔하게 표기
-        const vioCell = matched.length > 0
-          ? matched.map(m => '• ' + (m.v.loc ? '[' + m.v.loc + '] ' : '') + (m.v.text || '') + (m.v.action ? ' → ' + m.v.action : '')).join('\n')
-          : (it.dualSubject ? '(사업주)\n\n(노동자)' : '');
+
+        let vioCell = '';
+        if (matched.length > 0) {
+          const actList = [];
+          const ruleList = [];
+          const otherList = [];
+          matched.forEach(m => {
+            const info = classifyAndFormatLawForPatrol(m.v.law);
+            const tag = info.shortLaw ? ('[' + info.shortLaw + '] ') : '';
+            const line = '• ' + tag + (m.v.loc ? '(' + m.v.loc + ') ' : '') + (m.v.text || '') + (m.v.action ? ' → ' + m.v.action : '');
+            if (info.kind === 'act') actList.push(line);
+            else if (info.kind === 'rule') ruleList.push(line);
+            else otherList.push(line);
+          });
+          const blocks = [];
+          if (actList.length > 0 && ruleList.length > 0) {
+            blocks.push('【산안법 위반】\n' + actList.join('\n'));
+            blocks.push('【기준규칙 위반】\n' + ruleList.join('\n'));
+          } else {
+            if (actList.length > 0) blocks.push(actList.join('\n'));
+            if (ruleList.length > 0) blocks.push(ruleList.join('\n'));
+          }
+          if (otherList.length > 0) blocks.push(otherList.join('\n'));
+          vioCell = blocks.join('\n');
+        } else {
+          vioCell = it.dualSubject ? '(사업주)\n\n(노동자)' : '';
+        }
+
         const leftText = esc(it.title) + (it.detail ? '<br><span style="font-size:11px; color:#334155;">' + esc(it.detail) + '</span>' : '');
         if (isCommonSec) {
           rowsStr +=
@@ -4717,11 +5070,22 @@ function renderReport(i) {
     let extraVioHtml = '';
     if (extraVios.length > 0) {
       extraVioHtml =
-        '<div class="patrol-sec-heading">&lt;기타 법 위반(권고) 사항&gt;</div>' +
-        '<table class="patrol-item-tbl"><tr><th style="width:8%;">연번</th><th style="width:20%;">위반장소</th><th style="width:22%;">위반 대상물</th><th style="width:50%;">위반 및 조치내용</th></tr>' +
-        extraVios.map((v, k) =>
-          '<tr><td style="text-align:center">' + (k + 1) + '</td><td>' + esc(v.loc || '') + '</td><td>' + esc(v.target || '') + '</td><td class="vio-filled">' + esc((v.text || '') + (v.action ? ' → ' + v.action : '')) + '</td></tr>'
-        ).join('') + '</table>';
+        '<div class="patrol-sec-heading">&lt;기타 법 위반(권고) 사항 — 산안법·기준규칙 구분&gt;</div>' +
+        '<table class="patrol-item-tbl"><tr><th style="width:7%;">연번</th><th style="width:12%;">구분</th><th style="width:22%;">위반 조문</th><th style="width:19%;">장소·대상물</th><th style="width:40%;">위반 및 조치내용</th></tr>' +
+        extraVios.map((v, k) => {
+          const info = classifyAndFormatLawForPatrol(v.law);
+          const badgeStyle = info.kind === 'act'
+            ? 'color:#b45309; font-weight:800;'
+            : (info.kind === 'rule' ? 'color:#1d4ed8; font-weight:800;' : 'color:#475569; font-weight:700;');
+          const locTarget = [v.loc ? '[' + v.loc + ']' : '', v.target || ''].filter(Boolean).join(' ');
+          return '<tr>' +
+            '<td style="text-align:center">' + (k + 1) + '</td>' +
+            '<td style="text-align:center; ' + badgeStyle + '">' + esc(info.kindLabel) + '</td>' +
+            '<td style="font-weight:700;">' + esc(info.shortLaw || v.law || '-') + '</td>' +
+            '<td>' + esc(locTarget || '-') + '</td>' +
+            '<td class="vio-filled">' + esc((v.text || '') + (v.action ? ' → ' + v.action : '')) + '</td>' +
+          '</tr>';
+        }).join('') + '</table>';
     }
 
     const photoVios = vios.filter(v => v.photo);
@@ -4887,14 +5251,14 @@ function calcAutoRowHeight(vals, colWidths, minHeight = 32, lineHeightPt = 16.5,
 
 async function addFitImageToExcelCell(workbook, ws, base64Data, photoColIdx, photoColWidthChars, rowIdx1Based, minRowHeightPt) {
   const natSize = await getBase64ImageSize(base64Data);
-  // Excel column width(chars) -> approx pixels (Malgun Gothic 10pt ~ 7.2px/char)
-  const cellWpx = Math.max(120, Math.round(photoColWidthChars * 7.2));
-  const maxBoxW = cellWpx - 14;
-  const maxBoxH = 185;
+  // 사진 열 너비(34자 ≈ 245px) 안쪽에 여유를 두고 원본 비율 100% 유지(ext 사용 → 찌그러짐 방지)
+  const cellWpx = Math.max(180, Math.round(photoColWidthChars * 7.2));
+  const maxBoxW = Math.min(195, cellWpx - 24);
+  const maxBoxH = 175;
   const scale = Math.min(maxBoxW / natSize.width, maxBoxH / natSize.height, 1);
   const drawW = Math.max(48, Math.round(natSize.width * scale));
   const drawH = Math.max(48, Math.round(natSize.height * scale));
-  const imgRequiredPt = Math.ceil(drawH * 0.75 + 14);
+  const imgRequiredPt = Math.ceil(drawH * 0.75 + 16);
   const finalRowHeight = Math.max(minRowHeightPt, imgRequiredPt);
   ws.getRow(rowIdx1Based).height = finalRowHeight;
 
@@ -4902,27 +5266,26 @@ async function addFitImageToExcelCell(workbook, ws, base64Data, photoColIdx, pho
   const ext = base64Data.indexOf('image/png') !== -1 ? 'png' : 'jpeg';
   const imgId = workbook.addImage({ base64: pureBase64, extension: ext });
 
-  const cellHpx = finalRowHeight / 0.75;
-  const hPad = Math.max(0.03, Math.min(0.42, ((cellWpx - drawW) / 2) / cellWpx));
-  const vPad = Math.max(0.04, Math.min(0.42, ((cellHpx - drawH) / 2) / cellHpx));
+  const rowHeightPx = finalRowHeight / 0.75;
+  const leftPadFrac = Math.max(0.04, Math.min(0.35, ((cellWpx - drawW) / 2) / cellWpx));
+  const topPadFrac = Math.max(0.05, Math.min(0.40, ((rowHeightPx - drawH) / 2) / rowHeightPx));
 
-  // tl + br(twoCell 범위 고정)으로 사진이 셀 경계 밖으로 절대 삐져나오지 않도록 배치
   ws.addImage(imgId, {
-    tl: { col: photoColIdx + hPad, row: (rowIdx1Based - 1) + vPad },
-    br: { col: photoColIdx + 1 - hPad, row: (rowIdx1Based - 1) + 1 - vPad },
+    tl: { col: photoColIdx + leftPadFrac, row: (rowIdx1Based - 1) + topPadFrac },
+    ext: { width: drawW, height: drawH },
     editAs: 'oneCell'
   });
 }
 
 async function exportSingleExcel(idx, options = {}) {
   if (typeof ExcelJS === 'undefined') {
-    alert('엑셀 변환 도구가 아직 로드되지 않았습니다. 인터넷 연결을 확인하고 페이지를 새로고침 해주세요.');
+    showAppAlert('엑셀 변환 도구가 아직 로드되지 않았습니다. 인터넷 연결을 확인하고 페이지를 새로고침 해주세요.');
     return;
   }
 
   const excludeLaw = Boolean(options && options.excludeLaw);
   const r = getRecords()[idx];
-  if (!r) { alert('해당 보고서 데이터를 찾을 수 없습니다.'); return; }
+  if (!r) { showAppAlert('해당 보고서 데이터를 찾을 수 없습니다.'); return; }
   const vios = r.vios || [];
   const fines = r.fines || [];
   const wStr = (r.workers !== null && r.workers !== undefined) ? (r.workers + '명') : '-';
@@ -4935,7 +5298,7 @@ async function exportSingleExcel(idx, options = {}) {
     const ws = workbook.addWorksheet(safeSheetName);
 
     // 실제 표 열 개수와 1:1 일치: 조항 제외 6열(A~F), 조항 포함 7열(A~G)
-    const colWidths = excludeLaw ? [7, 15, 20, 38, 28, 30] : [7, 14, 19, 34, 26, 26, 30];
+    const colWidths = excludeLaw ? [7, 15, 20, 38, 28, 34] : [7, 14, 19, 34, 26, 26, 34];
     const lastColLetter = excludeLaw ? 'F' : 'G';
     const photoColIdx = excludeLaw ? 5 : 6;
     const photoColWidth = colWidths[photoColIdx];
@@ -5164,7 +5527,7 @@ async function exportSingleExcel(idx, options = {}) {
     }, 1000);
 
   } catch (err) {
-    alert('엑셀 파일 생성 중 오류가 발생했습니다:\n' + err.message);
+    showAppAlert('엑셀 파일 생성 중 오류가 발생했습니다:\n' + err.message);
   }
 }
 
@@ -5322,7 +5685,7 @@ async function handleHwpxUpload() {
   const inp = document.getElementById('hwpxFileInput');
   const st = document.getElementById('hwpxParseStatus');
   if (!inp || !inp.files || !inp.files[0]) {
-    alert('HWPX 점검표 파일을 먼저 선택해주세요.');
+    showAppAlert('HWPX 점검표 파일을 먼저 선택해주세요.');
     return;
   }
   const file = inp.files[0];
@@ -5809,7 +6172,7 @@ function calcOshDesignChange() {
 
 function copyOshResultToFineNote() {
   if (!lastOshSummaryLine) {
-    alert('먼저 계상 계산기 또는 설계변경 탭에서 금액을 산출해 주세요.');
+    showAppAlert('먼저 계상 계산기 또는 설계변경 탭에서 금액을 산출해 주세요.');
     return;
   }
   const noteInp = document.querySelector('#fineModalBody .f-note');
@@ -5865,7 +6228,7 @@ function openFeedbackForm() {
 
 
 // ==========================================
-// 11. ⭐ 내 자주 쓰는 지적사항(즐겨찾기) · 공유(링크/JSON) · 단건 기록 공유 모듈 (v1.0.8)
+// 11. ⭐ 내 자주 쓰는 지적사항(즐겨찾기) · 공유(링크/JSON) · 단건 기록 공유 모듈 (v1.0.9)
 // ==========================================
 const FAV_VIOS_KEY = 'patrol_fav_vios_v1';
 let _favTargetVioDiv = null;
@@ -6087,7 +6450,7 @@ function buildPresetPayload() {
   const favs = incFav ? getFavVios() : [];
   const weights = incW ? getWeights() : {};
   if (favs.length === 0 && countWeightsObj(weights) === 0) {
-    alert('공유할 즐겨찾기 또는 가중치 항목이 없습니다.');
+    showAppAlert('공유할 즐겨찾기 또는 가중치 항목이 없습니다.');
     return null;
   }
   return {
@@ -6121,7 +6484,7 @@ async function copyPresetShareLink() {
   const baseUrl = window.location.href.split('#')[0];
   const shareUrl = baseUrl + '#preset=' + encoded;
   if (shareUrl.length > 4200) {
-    alert('공유할 항목이 많아 링크가 너무 깁니다(' + shareUrl.length + '자).\n아래 [📁 프리셋 파일 저장 (.json)] 버튼을 이용해 파일로 공유해주세요.');
+    showAppAlert('공유할 항목이 많아 링크가 너무 깁니다(' + shareUrl.length + '자).\n아래 [📁 프리셋 파일 저장 (.json)] 버튼을 이용해 파일로 공유해주세요.');
     return;
   }
   const ok = await copyTextToClipboard(shareUrl);
@@ -6162,7 +6525,7 @@ async function exportPresetFile() {
 function importPresetFile(mode) {
   const inp = document.getElementById('presetFileInput');
   const file = inp && inp.files && inp.files[0];
-  if (!file) { alert('먼저 불러올 프리셋 파일(.json)을 선택해주세요.'); return; }
+  if (!file) { showAppAlert('먼저 불러올 프리셋 파일(.json)을 선택해주세요.'); return; }
   const reader = new FileReader();
   reader.onload = function(ev) {
     try {
@@ -6170,7 +6533,7 @@ function importPresetFile(mode) {
       applyIncomingPreset(parsed, mode);
       closeSharePresetModal();
     } catch (err) {
-      alert('올바른 프리셋 JSON 파일이 아닙니다.\n' + err.message);
+      showAppAlert('올바른 프리셋 JSON 파일이 아닙니다.\n' + err.message);
     }
   };
   reader.readAsText(file, 'utf-8');
@@ -6261,7 +6624,7 @@ async function copyRecordShareLink() {
   const baseUrl = window.location.href.split('#')[0];
   const shareUrl = baseUrl + '#record=' + encoded;
   if (shareUrl.length > 4800) {
-    alert('위반내용이 많아 링크 길이가 초과되었습니다.\n위의 [📁 파일로 공유] 버튼을 이용해주세요.');
+    showAppAlert('위반내용이 많아 링크 길이가 초과되었습니다.\n위의 [📁 파일로 공유] 버튼을 이용해주세요.');
     return;
   }
   const ok = await copyTextToClipboard(shareUrl);
@@ -6302,10 +6665,10 @@ function handleImportSharedRecordFile(inp) {
         renderList();
         showToast('✅ ' + added + '건의 점검기록을 불러왔습니다!');
       } else {
-        alert('지원하지 않는 공유 파일 형식입니다.');
+        showAppAlert('지원하지 않는 공유 파일 형식입니다.');
       }
     } catch (err) {
-      alert('파일을 읽을 수 없습니다: ' + err.message);
+      showAppAlert('파일을 읽을 수 없습니다: ' + err.message);
     } finally {
       inp.value = '';
     }
@@ -6375,6 +6738,249 @@ document.addEventListener('DOMContentLoaded', () => {
   refreshFavVioBadges();
   setTimeout(checkIncomingShareHash, 250);
 });
+
+
+// ==========================================
+// 12. 📸 점검 사진 일괄 저장 (Pure-JS ZIP 생성 · 오프라인 100% 지원)
+// ==========================================
+const _CRC32_TABLE = (() => {
+  const tbl = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    tbl[i] = c >>> 0;
+  }
+  return tbl;
+})();
+
+function calcCrc32(u8) {
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < u8.length; i++) {
+    crc = _CRC32_TABLE[(crc ^ u8[i]) & 0xFF] ^ (crc >>> 8);
+  }
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+
+function dataUrlToUint8(dataUrl) {
+  const parts = String(dataUrl || '').split(',');
+  if (parts.length < 2) return { bytes: new Uint8Array(0), ext: 'jpg' };
+  const ext = parts[0].includes('image/png') ? 'png' : 'jpg';
+  const bin = atob(parts[1]);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return { bytes, ext };
+}
+
+function buildStoreZipBlob(entries) {
+  const enc = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+
+  const now = new Date();
+  const dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xFFFF;
+  const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+
+  entries.forEach(ent => {
+    const nameBytes = enc.encode(ent.name);
+    const data = ent.bytes;
+    const crc = calcCrc32(data);
+    const size = data.length;
+
+    const lfh = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(lfh.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true); // UTF-8 filename flag
+    lv.setUint16(8, 0, true);      // STORE (no compression)
+    lv.setUint16(10, dosTime, true);
+    lv.setUint16(12, dosDate, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, size, true);
+    lv.setUint32(22, size, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);
+    lfh.set(nameBytes, 30);
+
+    localParts.push(lfh, data);
+
+    const cdh = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(cdh.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, dosTime, true);
+    cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, size, true);
+    cv.setUint32(24, size, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    cdh.set(nameBytes, 46);
+
+    centralParts.push(cdh);
+    offset += lfh.length + size;
+  });
+
+  const cdStart = offset;
+  let cdSize = 0;
+  centralParts.forEach(p => { cdSize += p.length; });
+
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, cdStart, true);
+  ev.setUint16(20, 0, true);
+
+  return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+}
+
+function sanitizeFilePart(s) {
+  return String(s || '').replace(/[^가-힣a-zA-Z0-9._-]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 24);
+}
+
+function downloadRecordPhotosZip(idx) {
+  const r = getRecords()[idx];
+  if (!r) { showAppAlert('점검기록을 찾을 수 없습니다.'); return; }
+  const entries = [];
+  const usedNames = new Set();
+  let seq = 1;
+
+  const pushPhoto = (prefix, label, dataUrl) => {
+    if (!dataUrl || String(dataUrl).indexOf('base64,') === -1) return;
+    const { bytes, ext } = dataUrlToUint8(dataUrl);
+    if (!bytes.length) return;
+    const numStr = String(seq++).padStart(2, '0');
+    const cleanLabel = sanitizeFilePart(label) || '현장사진';
+    let baseName = numStr + '_' + prefix + '_' + cleanLabel;
+    let fileName = baseName + '.' + ext;
+    let dupIdx = 2;
+    while (usedNames.has(fileName)) {
+      fileName = baseName + '_' + dupIdx + '.' + ext;
+      dupIdx++;
+    }
+    usedNames.add(fileName);
+    entries.push({ name: fileName, bytes });
+  };
+
+  (r.vios || []).forEach(v => {
+    const lbl = [v.target, v.loc].filter(Boolean).join('_') || v.text || '위반사항';
+    pushPhoto('위반', lbl, v.photo);
+  });
+  (r.fines || []).forEach(f => {
+    const lbl = f.target || f.text || '과태료';
+    pushPhoto('과태료', lbl, f.photo);
+  });
+
+  if (entries.length === 0) {
+    showToast('⚠️ 저장할 첨부 사진이 없습니다.');
+    return;
+  }
+
+  const zipBlob = buildStoreZipBlob(entries);
+  const coName = sanitizeFilePart(r.company) || '점검현장';
+  const dStr = (r.date || new Date().toISOString().slice(0, 10)).replace(/-/g, '');
+  const zipName = coName + '_점검사진_' + dStr + '.zip';
+
+  const url = URL.createObjectURL(zipBlob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = zipName;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }, 1200);
+  showToast('📸 사진 ' + entries.length + '장을 ZIP 파일로 일괄 저장했습니다!');
+}
+
+
+// ==========================================
+// 13. 🔔 자체 알림 모달 · 리포트 일괄 즐겨찾기 · 가중치 연동 어댑터 (v1.0.9)
+// ==========================================
+let _appAlertOnClose = null;
+
+function showAppAlert(msg, onClose) {
+  _appAlertOnClose = (typeof onClose === 'function') ? onClose : null;
+  const msgEl = document.getElementById('appAlertMsg');
+  const modal = document.getElementById('appAlertModal');
+  if (!msgEl || !modal) return;
+  msgEl.textContent = String(msg || '');
+  modal.style.display = 'block';
+  const okBtn = document.getElementById('appAlertOkBtn');
+  if (okBtn) setTimeout(function() { okBtn.focus(); }, 30);
+}
+
+function closeAppAlertModal() {
+  const modal = document.getElementById('appAlertModal');
+  if (modal) modal.style.display = 'none';
+  const cb = _appAlertOnClose;
+  _appAlertOnClose = null;
+  if (typeof cb === 'function') cb();
+}
+
+document.addEventListener('keydown', function(ev) {
+  const modal = document.getElementById('appAlertModal');
+  if (modal && modal.style.display === 'block' && (ev.key === 'Escape' || ev.key === 'Enter')) {
+    ev.preventDefault();
+    closeAppAlertModal();
+  }
+});
+
+function getFavAsChecklistItems() {
+  return getFavVios().map(f => ({
+    grp: '',
+    obj: f.target || '',
+    law: f.law || '',
+    text: f.text || '',
+    detail: f.alias ? ('⭐ 내 즐겨찾기: ' + f.alias) : '⭐ 내 즐겨찾기 항목',
+    act: f.action || '',
+    acts: f.action ? [f.action] : [],
+    actionType: f.actionType || '시정지시',
+    w: 5,
+    _isFav: true,
+    _favAlias: f.alias || ''
+  }));
+}
+
+function saveRecordViosToFav(idx) {
+  const r = getRecords()[idx];
+  if (!r) { showAppAlert('점검기록을 찾을 수 없습니다.'); return; }
+  const vios = (r.vios || []).filter(v => v && (v.target || v.text || v.law));
+  if (vios.length === 0) {
+    showAppAlert('이 보고서에 저장할 위반사항이 없습니다.');
+    return;
+  }
+  const incoming = vios.map(v => ({
+    alias: ((v.target ? v.target + ' - ' : '') + (v.text || v.law || '즐겨찾기')).slice(0, 36),
+    target: v.target || '',
+    text: v.text || '',
+    law: v.law || '',
+    actionType: v.actionType || '시정지시',
+    action: v.action || ''
+  }));
+  const added = mergeFavVios(incoming);
+  const skipped = incoming.length - added;
+  const total = getFavVios().length;
+  if (added > 0) {
+    showToast('⭐ 리포트 위반 ' + added + '건 즐겨찾기 일괄 저장!' + (skipped > 0 ? ' (중복 ' + skipped + '건 제외)' : '') + ' · 총 ' + total + '건');
+  } else {
+    showToast('ℹ️ 이 리포트의 위반사항(' + incoming.length + '건)은 이미 모두 즐겨찾기에 등록되어 있습니다.');
+  }
+}
 
 </script>
 </body>
