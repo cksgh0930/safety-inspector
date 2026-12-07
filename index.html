@@ -710,6 +710,7 @@
           <button type="button" class="top-menu-item" onclick="closeTopMenu(); openWeightModal()">⭐ 가중치(우선순위)</button>
           <button type="button" class="top-menu-item" onclick="closeTopMenu(); openBackupModal()">💾 데이터 백업·복구</button>
           <button type="button" class="top-menu-item" onclick="closeTopMenu(); openRefLawModal()">📜 참조 법령 고시</button>
+          <button type="button" class="top-menu-item" onclick="closeTopMenu(); openFeedbackForm()">🐞 오류 제보·피드백</button>
         </div>
       </div>
     </h3>
@@ -788,7 +789,7 @@
         <button type="button" class="gray" style="flex:1; padding:12px;" onclick="showList()">목록 보기</button>
       </div>
       <div class="app-start-ver">현장점검 보고 앱 v1.0.7</div>
-      <div class="app-credit-line"><span>만든사람: 부산북부 김찬호</span><span>·</span><button type="button" class="btn-ref-law-link" onclick="openRefLawModal()">📜 참조 법령 고시</button></div>
+      <div class="app-credit-line"><span>만든사람: 부산북부 김찬호</span><span>·</span><button type="button" class="btn-ref-law-link" onclick="openRefLawModal()">📜 참조 법령 고시</button><button type="button" class="btn-ref-law-link" onclick="openFeedbackForm()">🐞 오류·피드백</button></div>
     </div>
 
     <!-- [2단계 화면] 위반사항 및 과태료 입력 (Easy 모드 기본 적용, 토글 제거) -->
@@ -2026,30 +2027,88 @@ function onConstructionCostInput() {
 }
 
 // 상시근로자 수 및 건설업 공사금액(억원)에 따른 과태료 감경·적용제외(면제) 판정
+function getSelectedIndustryContext() {
+  const list = (Array.isArray(selectedIndustries) && selectedIndustries.length > 0)
+    ? selectedIndustries
+    : (() => {
+        const m = document.getElementById('indMajor') ? document.getElementById('indMajor').value : '';
+        const s = document.getElementById('indSub') ? document.getElementById('indSub').value : '';
+        return m ? [{ major: m, sub: s }] : [];
+      })();
+  const majors = list.map(x => String(x.major || ''));
+  const subs = list.map(x => String(x.sub || ''));
+  const allText = list.map(x => (x.major || '') + ' ' + (x.sub || '')).join(' | ');
+
+  const isConst = majors.includes('건설업');
+  const isMfg = majors.includes('제조업');
+  const isCivil = subs.some(s => s.includes('토목공사업'));
+  const isTotalResp50 = subs.some(s =>
+    s.includes('조선·선박') || s.includes('제철·제강') || s.includes('주조업') || s.includes('토사석') || s.includes('광업')
+  );
+  const isSafetyOfficerTarget = isMfg || subs.some(s =>
+    s.includes('폐기물') || s.includes('재활용') || s.includes('하수') || s.includes('임업') || s.includes('환경 정화')
+  );
+  const isCommittee50 = isMfg && subs.some(s =>
+    s.includes('소재·금속') || s.includes('제철') || s.includes('주조') || s.includes('단조') || s.includes('금속제품') ||
+    s.includes('표면처리') || s.includes('조선·선박') || s.includes('화학') || s.includes('고무') || s.includes('플라스틱') ||
+    s.includes('기계·장비') || s.includes('자동차') || s.includes('철도·항공') || s.includes('목재') || s.includes('가구') ||
+    s.includes('펄프') || s.includes('비금속광물') || s.includes('유리·세라믹')
+  );
+  const isRestVulnerable = !isConst && subs.some(s =>
+    s.includes('청소·환경미화') || s.includes('건물·시설관리') || s.includes('택배·퀵·배송') || s.includes('요양·사회복지')
+  );
+  const isService100 = !isConst && !isMfg && subs.length > 0 && subs.every(s =>
+    s.includes('도매·유통') || s.includes('대형마트') || s.includes('숙박') || s.includes('음식점') ||
+    s.includes('단체급식') || s.includes('병원·의료') || s.includes('요양·사회복지') ||
+    s.includes('건물·시설관리') || s.includes('청소·환경미화')
+  );
+  return { list, allText, isConst, isCivil, isMfg, isTotalResp50, isSafetyOfficerTarget, isCommittee50, isRestVulnerable, isService100 };
+}
+
+// 상시근로자 수 · 업종 · 건설업 공사금액(억원)에 따른 과태료 감경·적용제외(면제) 판정
 function evaluateFineByWorkers(workers, lawStr, textStr, baseUnitAmt) {
   const l = String(lawStr || '');
   const t = String(textStr || '');
-  const isConst = isConstructionSelected();
+  const ctx = getSelectedIndustryContext();
+  const isConst = ctx.isConst;
   const cost = isConst ? getConstructionCost() : null;
-  const constCostLaws = ['제15조', '제17조', '제18조', '제24조', '제62조', '제72조', '제75조', '제128조의2'];
+
+  // 0) 건설업 전용 조항(제31조·제67조·제68조·제70조·제72조·제73조)은 비건설업 선택 시 제외
+  const isConstOnlyLaw =
+    l.includes('제31조') || l.includes('제67조') || l.includes('제68조') ||
+    l.includes('제70조') || l.includes('제72조') || l.includes('제73조');
+  if (!isConst && ctx.list.length > 0 && isConstOnlyLaw) {
+    return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (건설업 전용 조항 · 비건설업 제외)' };
+  }
+
+  // 안전보건관리담당자(제19조): 대상 5개 업종(제조업·임업·하수폐수분뇨·폐기물·환경정화) 외 제외
+  if (l.includes('제19조') && ctx.list.length > 0 && !ctx.isSafetyOfficerTarget) {
+    return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (안전보건관리담당자 대상 5개 업종 외 제외)' };
+  }
+
+  // 1) 건설업 공사금액(억원) 기준 법적 적용제외 판정 (안전보건관리규정 제25·26조는 상시근로자 100인 기준 적용)
+  const constCostLaws = ['제15조', '제17조', '제18조', '제22조', '제24조', '제62조', '제67조', '제68조', '제72조', '제73조', '제75조', '제128조의2'];
   const isConstCostControlled = isConst && cost !== null && constCostLaws.some(k => l.includes(k));
 
-  // 0) 건설업 공사금액(억원) 기준 법적 적용제외 판정 (안전보건관리규정 제25·26조는 상시근로자 100인 기준 적용)
   if (isConst && cost !== null) {
     if (cost < 0.2 && (l.includes('제72조') || t.includes('산업안전보건관리비') || t.includes('안전관리비'))) {
       return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (공사금액 ' + cost.toFixed(2) + '억 · 2천만원 미만 산안비 제외)' };
     }
+    const techMax = ctx.isCivil ? 150 : 120;
+    if (l.includes('제73조') && (cost < 1 || cost >= techMax)) {
+      return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (공사금액 ' + cost.toFixed(2) + '억 · 기술지도 1억~' + techMax + '억 미만 대상 외)' };
+    }
     if (cost < 20 && (l.includes('제15조') || l.includes('제62조') || l.includes('제128조의2'))) {
       return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (공사금액 ' + cost.toFixed(2) + '억 · 20억원 미만 건설업 적용제외)' };
     }
-    if (cost < 50 && l.includes('제17조')) {
-      return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (공사금액 ' + cost.toFixed(2) + '억 · 50억원 미만 안전관리자 제외)' };
+    if (cost < 50 && (l.includes('제17조') || l.includes('제67조') || l.includes('제68조'))) {
+      return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (공사금액 ' + cost.toFixed(2) + '억 · 50억원 미만 건설업 적용제외)' };
     }
     if (cost < 120 && (l.includes('제24조') || l.includes('제75조'))) {
       return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (공사금액 ' + cost.toFixed(2) + '억 · 120억원 미만 산보위·노사협의체 제외)' };
     }
-    if (cost < 800 && l.includes('제18조')) {
-      return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (공사금액 ' + cost.toFixed(2) + '억 · 800억원 미만 보건관리자 제외)' };
+    if (cost < 800 && (l.includes('제18조') || l.includes('제22조'))) {
+      return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (공사금액 ' + cost.toFixed(2) + '억 · 800억원 미만 보건관리자·보건의 제외)' };
     }
   }
 
@@ -2065,29 +2124,77 @@ function evaluateFineByWorkers(workers, lawStr, textStr, baseUnitAmt) {
     };
   }
 
-  // 1) 상시근로자 수 기준 법적 적용제외(면제) 조항 판정 (건설업 공사금액 기준 적용 항목은 중복 면제 방지)
+  // 2) 상시근로자 수 + 업종 기준 법적 적용제외(면제) 조항 판정 (건설업 공사금액 기준 제어 항목은 중복 면제 방지)
   if (!isConstCostControlled) {
     if (workers < 5) {
       const exemptUnder5 = [
         '제15조', '제16조', '제17조', '제18조', '제19조', '제22조', '제24조', '제25조', '제26조',
-        '제29조제1항', '제29조제2항', '제34조', '제37조'
+        '제29조제1항', '제29조제2항', '제34조', '제37조', '제62조'
       ];
       if (exemptUnder5.some(k => l.includes(k))) {
         return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (상시 ' + workers + '명 · 5인 미만 법 적용제외 조항)' };
       }
     }
-    if (workers < 20 && (l.includes('제19조') || l.includes('제128조의2'))) {
-      return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (상시 ' + workers + '명 · 20인 미만 적용제외 조항)' };
+
+    // 제19조 안전보건관리담당자: 20인 이상 50인 미만만 적용
+    if (l.includes('제19조') && (workers < 20 || workers >= 50)) {
+      return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (상시 ' + workers + '명 · 담당자는 20~49인 대상)' };
     }
-    if (workers < 50 && (l.includes('제15조') || l.includes('제17조') || l.includes('제18조') || l.includes('제22조'))) {
+
+    // 제128조의2 휴게시설 과태료: 일반 20인 이상 / 취약직종 업종 10인 이상(취약직종 2명↑)
+    if (l.includes('제128조의2')) {
+      const restMin = ctx.isRestVulnerable ? 10 : 20;
+      if (workers < restMin) {
+        return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (상시 ' + workers + '명 · 휴게시설 과태료 ' + restMin + '인 미만 제외)' };
+      }
+    }
+
+    // 제15조 안전보건관리책임자: 일반 50인 이상 / 도소매·음식·숙박·보건·시설관리 등 서비스업 100인 이상
+    if (l.includes('제15조')) {
+      const respMin = ctx.isService100 ? 100 : 50;
+      if (workers < respMin) {
+        return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (상시 ' + workers + '명 · 관리책임자 ' + respMin + '인 미만 제외)' };
+      }
+    }
+
+    // 제17조(안전관리자) · 제18조(보건관리자) · 제22조(산업보건의): 50인 이상
+    if (workers < 50 && (l.includes('제17조') || l.includes('제18조') || l.includes('제22조'))) {
       return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (상시 ' + workers + '명 · 50인 미만 적용제외 조항)' };
     }
-    if (workers < 100 && (l.includes('제24조') || l.includes('제25조') || l.includes('제26조'))) {
-      return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (상시 ' + workers + '명 · 100인 미만 적용제외 조항)' };
+
+    // 제62조 안전보건총괄책임자 (시행령 제52조): 조선·1차금속·토사석광업 50인 이상 / 그 외 100인 이상 (관계수급인 포함)
+    if (l.includes('제62조')) {
+      const totalRespMin = ctx.isTotalResp50 ? 50 : 100;
+      if (workers < totalRespMin) {
+        return {
+          exempt: true,
+          ratio: 0,
+          appliedUnitAmt: 0,
+          label: '면제 (상시 ' + workers + '명 · 총괄책임자 ' + totalRespMin + '인 미만 제외 · 수급인 합산 기준)'
+        };
+      }
+    }
+
+    // 제24조 산업안전보건위원회 (시행령 별표 9): 유해 제조업 50인 이상 / 그 외 100인 이상
+    if (l.includes('제24조')) {
+      const commMin = ctx.isCommittee50 ? 50 : 100;
+      if (workers < commMin) {
+        return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (상시 ' + workers + '명 · 산보위 ' + commMin + '인 미만 제외)' };
+      }
+    }
+
+    // 제25·26조 안전보건관리규정: 전 업종 100인 이상
+    if (workers < 100 && (l.includes('제25조') || l.includes('제26조'))) {
+      return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (상시 ' + workers + '명 · 안전보건관리규정 100인 미만 제외)' };
+    }
+
+    // 제14조 대표이사 이사회 보고·승인: 일반업종 500인 이상 (건설업은 시공능력 1,000위 이내 기준)
+    if (!isConst && workers < 500 && l.includes('제14조')) {
+      return { exempt: true, ratio: 0, appliedUnitAmt: 0, label: '면제 (상시 ' + workers + '명 · 이사회 보고 500인 미만 제외)' };
     }
   }
 
-  // 2) 중대재해 발생 시 규모 감경 배제 (100% 부과)
+  // 3) 중대재해 발생 시 규모 감경 배제 (100% 부과)
   if (seriousAccidentMode) {
     return {
       exempt: false,
@@ -2097,7 +2204,7 @@ function evaluateFineByWorkers(workers, lawStr, textStr, baseUnitAmt) {
     };
   }
 
-  // 3) 시행령 별표 35 제3호 라목: 상시근로자 수에 따른 과태료 감경
+  // 4) 시행령 별표 35 제3호 라목: 상시근로자 수에 따른 과태료 감경
   let ratio = 1;
   let tierName = '100인 이상(감경 미적용)';
   if (workers < 10) {
@@ -2142,15 +2249,18 @@ function updateWorkerTierBadge() {
   const badge = document.getElementById('workerTierBadge');
   if (!badge) return;
   const w = getWorkersCount();
-  const isConst = isConstructionSelected();
+  const ctx = getSelectedIndustryContext();
+  const isConst = ctx.isConst;
   const cost = isConst ? getConstructionCost() : null;
   if (isConst && cost !== null) {
     const exemptNotes = [];
     if (cost < 0.2) exemptNotes.push('산안비(0.2억 미만)');
+    const techMax = ctx.isCivil ? 150 : 120;
+    if (cost < 1 || cost >= techMax) exemptNotes.push('기술지도(1~' + techMax + '억 미만 외)');
     if (cost < 20) exemptNotes.push('책임자·총괄책임자·휴게시설(20억 미만)');
-    if (cost < 50) exemptNotes.push('안전관리자(50억 미만)');
+    if (cost < 50) exemptNotes.push('안전관리자·대장·조정자(50억 미만)');
     if (cost < 120) exemptNotes.push('산보위·노사협의체(120억 미만)');
-    if (cost < 800) exemptNotes.push('보건관리자(800억 미만)');
+    if (cost < 800) exemptNotes.push('보건관리자·보건의(800억 미만)');
     badge.className = 'worker-tier-badge is-reduced';
     badge.innerHTML = '🏗️ <b>건설업 공사금액 ' + cost.toFixed(2) + '억원</b>' + (w !== null ? ' · 상시 ' + w + '명' : '') + '<br>' +
       (exemptNotes.length > 0 ? '미부과 자동 숨김: <b>' + exemptNotes.join(', ') + '</b>' : '전 항목 법정 적용 대상 (800억원 이상)');
@@ -2160,24 +2270,25 @@ function updateWorkerTierBadge() {
     badge.className = 'worker-tier-badge';
     badge.innerHTML = isConst
       ? '🏗️ 건설업은 <b>공사금액(억원)</b>과 근로자수를 입력하면 적용제외 과태료 자동 숨김 및 산안비 계상이 연동됩니다.'
-      : '👷 근로자수를 입력하면 상시근로자 규모에 따른 <b>과태료 감경(70~90%) 및 법적 적용제외(면제)</b> 기준이 자동 반영됩니다.';
+      : '👷 상시근로자 수(도급사업은 <b>관계수급인 포함</b>)를 입력하면 업종별 <b>과태료 감경 및 적용제외(면제)</b>가 자동 반영됩니다.';
     return;
   }
+  const totalRespRule = ctx.isTotalResp50 ? '총괄책임자 50인↑(조선·1차금속·광업)' : '총괄책임자 100인↑(수급인 포함)';
   if (w < 5) {
     badge.className = 'worker-tier-badge is-exempt';
-    badge.innerHTML = '🛡️ <b>상시 ' + w + '명 (5인 미만 사업장):</b> 관리체제·일반교육 등 법 적용제외 조항은 <b>과태료 면제(0원)</b>, 그 외 부과 대상은 <b>30% 감경(70% 부과)</b>이 자동 적용됩니다.';
+    badge.innerHTML = '🛡️ <b>상시 ' + w + '명 (5인 미만):</b> 관리체제·총괄책임자·일반교육 등 법 적용제외 조항 <b>자동 숨김(면제)</b>, 부과 대상은 <b>30% 감경(70% 부과)</b> 적용.';
   } else if (w < 10) {
     badge.className = 'worker-tier-badge is-reduced';
-    badge.innerHTML = '📉 <b>상시 ' + w + '명 (10인 미만):</b> 과태료 부과 시 <b>30% 감경(70% 부과)</b> 및 20인·50인 미만 적용제외 조항 <b>면제</b>가 자동 적용됩니다.';
+    badge.innerHTML = '📉 <b>상시 ' + w + '명 (10인 미만):</b> <b>30% 감경(70% 부과)</b> · 10/20/50/100인 미만 조항 자동 숨김 (' + totalRespRule + ').';
   } else if (w < 50) {
     badge.className = 'worker-tier-badge is-reduced';
-    badge.innerHTML = '📉 <b>상시 ' + w + '명 (10~49인):</b> 과태료 부과 시 <b>20% 감경(80% 부과)</b> 및 50인 미만 적용제외 조항 <b>면제</b>가 자동 적용됩니다.';
+    badge.innerHTML = '📉 <b>상시 ' + w + '명 (10~49인):</b> <b>20% 감경(80% 부과)</b> · 50인·100인 미만 조항 자동 숨김 (' + totalRespRule + ').';
   } else if (w < 100) {
     badge.className = 'worker-tier-badge is-reduced';
-    badge.innerHTML = '📉 <b>상시 ' + w + '명 (50~99인):</b> 과태료 부과 시 <b>10% 감경(90% 부과)</b>이 자동 적용됩니다.';
+    badge.innerHTML = '📉 <b>상시 ' + w + '명 (50~99인):</b> <b>10% 감경(90% 부과)</b> · 100인 미만 조항 자동 숨김 (' + totalRespRule + ').';
   } else {
     badge.className = 'worker-tier-badge';
-    badge.innerHTML = '🏢 <b>상시 ' + w + '명 (100인 이상):</b> 규모 감경 미적용(<b>100% 부과</b>) 기준이 적용됩니다.';
+    badge.innerHTML = '🏢 <b>상시 ' + w + '명 (100인 이상):</b> 규모 감경 미적용(100% 부과) · ' + (w < 500 ? '이사회 보고(500인 미만) 자동 숨김.' : '전 항목 적용.');
   }
 }
 
@@ -4592,6 +4703,35 @@ function calcAutoRowHeight(vals, colWidths, minHeight = 32, lineHeightPt = 16.5,
   return Math.max(minHeight, Math.ceil(maxLines * lineHeightPt + padPt));
 }
 
+async function addFitImageToExcelCell(workbook, ws, base64Data, photoColIdx, photoColWidthChars, rowIdx1Based, minRowHeightPt) {
+  const natSize = await getBase64ImageSize(base64Data);
+  // Excel column width(chars) -> approx pixels (Malgun Gothic 10pt ~ 7.2px/char)
+  const cellWpx = Math.max(120, Math.round(photoColWidthChars * 7.2));
+  const maxBoxW = cellWpx - 14;
+  const maxBoxH = 185;
+  const scale = Math.min(maxBoxW / natSize.width, maxBoxH / natSize.height, 1);
+  const drawW = Math.max(48, Math.round(natSize.width * scale));
+  const drawH = Math.max(48, Math.round(natSize.height * scale));
+  const imgRequiredPt = Math.ceil(drawH * 0.75 + 14);
+  const finalRowHeight = Math.max(minRowHeightPt, imgRequiredPt);
+  ws.getRow(rowIdx1Based).height = finalRowHeight;
+
+  const pureBase64 = base64Data.split('base64,')[1];
+  const ext = base64Data.indexOf('image/png') !== -1 ? 'png' : 'jpeg';
+  const imgId = workbook.addImage({ base64: pureBase64, extension: ext });
+
+  const cellHpx = finalRowHeight / 0.75;
+  const hPad = Math.max(0.03, Math.min(0.42, ((cellWpx - drawW) / 2) / cellWpx));
+  const vPad = Math.max(0.04, Math.min(0.42, ((cellHpx - drawH) / 2) / cellHpx));
+
+  // tl + br(twoCell 범위 고정)으로 사진이 셀 경계 밖으로 절대 삐져나오지 않도록 배치
+  ws.addImage(imgId, {
+    tl: { col: photoColIdx + hPad, row: (rowIdx1Based - 1) + vPad },
+    br: { col: photoColIdx + 1 - hPad, row: (rowIdx1Based - 1) + 1 - vPad },
+    editAs: 'oneCell'
+  });
+}
+
 async function exportSingleExcel(idx, options = {}) {
   if (typeof ExcelJS === 'undefined') {
     alert('엑셀 변환 도구가 아직 로드되지 않았습니다. 인터넷 연결을 확인하고 페이지를 새로고침 해주세요.');
@@ -4612,10 +4752,11 @@ async function exportSingleExcel(idx, options = {}) {
     const safeSheetName = (r.company || '점검결과').replace(/[\\\/\?\*\[\]:]/g, ' ').trim().slice(0, 30) || '점검결과';
     const ws = workbook.addWorksheet(safeSheetName);
 
-    const colWidths = excludeLaw ? [7, 11, 16, 22, 40, 26, 30] : [7, 11, 16, 22, 36, 28, 24, 30];
-    const lastColLetter = excludeLaw ? 'G' : 'H';
-    const colCount = colWidths.length;
-    const photoColTl = excludeLaw ? 6.08 : 7.08;
+    // 실제 표 열 개수와 1:1 일치: 조항 제외 6열(A~F), 조항 포함 7열(A~G)
+    const colWidths = excludeLaw ? [7, 15, 20, 38, 28, 30] : [7, 14, 19, 34, 26, 26, 30];
+    const lastColLetter = excludeLaw ? 'F' : 'G';
+    const photoColIdx = excludeLaw ? 5 : 6;
+    const photoColWidth = colWidths[photoColIdx];
     ws.columns = colWidths.map(w => ({ width: w }));
 
     ws.mergeCells('A1:' + lastColLetter + '1');
@@ -4695,9 +4836,6 @@ async function exportSingleExcel(idx, options = {}) {
     });
     headerRow.height = 24;
 
-    const maxImgBoxW = 195;
-    const maxImgBoxH = 240;
-
     if (vios.length === 0) {
       const emptyRow = ws.getRow(vioStartRowIdx);
       ws.mergeCells('A' + vioStartRowIdx + ':' + lastColLetter + vioStartRowIdx);
@@ -4728,24 +4866,7 @@ async function exportSingleExcel(idx, options = {}) {
 
         if (v.photo && v.photo.indexOf('base64,') !== -1) {
           try {
-            const natSize = await getBase64ImageSize(v.photo);
-            const scale = Math.min(maxImgBoxW / natSize.width, maxImgBoxH / natSize.height, 1);
-            const drawW = Math.max(60, Math.round(natSize.width * scale));
-            const drawH = Math.max(60, Math.round(natSize.height * scale));
-            const imgRequiredPt = Math.ceil(drawH * 0.75 + 14);
-            const finalRowHeight = Math.max(textAutoHeight, imgRequiredPt);
-            row.height = finalRowHeight;
-
-            const pureBase64 = v.photo.split('base64,')[1];
-            const ext = v.photo.indexOf('image/png') !== -1 ? 'png' : 'jpeg';
-            const imgId = workbook.addImage({ base64: pureBase64, extension: ext });
-            const rowHeightPx = finalRowHeight / 0.75;
-            const topPadFrac = Math.max(0.04, Math.min(0.45, ((rowHeightPx - drawH) / 2) / rowHeightPx));
-            ws.addImage(imgId, {
-              tl: { col: photoColTl, row: (curR - 1) + topPadFrac },
-              ext: { width: drawW, height: drawH },
-              editAs: 'oneCell'
-            });
+            await addFitImageToExcelCell(workbook, ws, v.photo, photoColIdx, photoColWidth, curR, textAutoHeight);
           } catch (imgErr) {
             console.warn('이미지 삽입 오류:', imgErr);
             row.height = textAutoHeight;
@@ -4768,7 +4889,6 @@ async function exportSingleExcel(idx, options = {}) {
       const fHeaders = excludeLaw
         ? ['연번', '부과대상', '위반내용(부과사유)', '부과금액', '비고', '사진']
         : ['연번', '부과대상', '위반내용(부과사유)', '근거 법조문', '부과금액', '비고', '사진'];
-      const fPhotoColTl = excludeLaw ? 5.08 : 6.08;
       fHeaders.forEach((h, c) => {
         const cell = fHeaderRow.getCell(c + 1);
         cell.value = h;
@@ -4805,24 +4925,7 @@ async function exportSingleExcel(idx, options = {}) {
 
         if (f.photo && f.photo.indexOf('base64,') !== -1) {
           try {
-            const natSize = await getBase64ImageSize(f.photo);
-            const scale = Math.min(maxImgBoxW / natSize.width, maxImgBoxH / natSize.height, 1);
-            const drawW = Math.max(60, Math.round(natSize.width * scale));
-            const drawH = Math.max(60, Math.round(natSize.height * scale));
-            const imgRequiredPt = Math.ceil(drawH * 0.75 + 14);
-            const finalRowHeight = Math.max(fineTextHeight, imgRequiredPt);
-            fRow.height = finalRowHeight;
-
-            const pureBase64 = f.photo.split('base64,')[1];
-            const ext = f.photo.indexOf('image/png') !== -1 ? 'png' : 'jpeg';
-            const imgId = workbook.addImage({ base64: pureBase64, extension: ext });
-            const rowHeightPx = finalRowHeight / 0.75;
-            const topPadFrac = Math.max(0.04, Math.min(0.45, ((rowHeightPx - drawH) / 2) / rowHeightPx));
-            ws.addImage(imgId, {
-              tl: { col: fPhotoColTl, row: (curR - 1) + topPadFrac },
-              ext: { width: drawW, height: drawH },
-              editAs: 'oneCell'
-            });
+            await addFitImageToExcelCell(workbook, ws, f.photo, photoColIdx, photoColWidth, curR, fineTextHeight);
           } catch (imgErr) {
             console.warn('과태료 이미지 삽입 오류:', imgErr);
             fRow.height = fineTextHeight;
@@ -5572,6 +5675,10 @@ function openRefLawModal() {
 function closeRefLawModal() {
   const m = document.getElementById('refLawModal');
   if (m) m.style.display = 'none';
+}
+
+function openFeedbackForm() {
+  window.open('https://docs.google.com/forms/d/e/1FAIpQLSeNSc5J3zFF1JjusKgtxxMVma7r3beE4G2qmjPw_ZEBkTkinA/viewform', '_blank', 'noopener,noreferrer');
 }
 
 </script>

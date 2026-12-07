@@ -1,4 +1,4 @@
-const CACHE_NAME = 'patrol-report-v1.0.7-r3';
+const CACHE_NAME = 'patrol-report-v1.0.7-r4';
 const ASSETS = [
   './',
   './index.html',
