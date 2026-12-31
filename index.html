@@ -738,7 +738,7 @@
     .patrol-page-break { display: none !important; }
   }
 
-  /* ===== v1.0.10 UI/UX 전면 업그레이드 스타일 ===== */
+  /* ===== v1.0.13 UI/UX 전면 업그레이드 스타일 ===== */
   :root {
     --bg: #eef2f7;
     --surface: #ffffff;
@@ -1249,6 +1249,408 @@
     font-weight: 700;
   }
 
+
+  /* ===== v1.0.13 사진 그리드(2지선다) · 장소유지 · 부서일정 허브 스타일 ===== */
+  .loc-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    margin-top: 8px;
+  }
+  .pin-loc-btn {
+    margin: 0;
+    padding: 2px 7px;
+    font-size: 10.5px;
+    font-weight: 700;
+    border-radius: 99px;
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid #cbd5e1;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+  .pin-loc-btn.is-on {
+    background: #0f766e;
+    color: #ffffff;
+    border-color: #0f766e;
+  }
+  .btn-photo-grid {
+    margin: 0;
+    padding: 4px 9px;
+    font-size: 11.5px;
+    font-weight: 800;
+    border-radius: 99px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #93c5fd;
+    white-space: nowrap;
+  }
+  .btn-photo-grid.has-photos {
+    background: #1d4ed8;
+    color: #fff;
+    border-color: #1e40af;
+  }
+  .pg-section {
+    background: #f8fafc;
+    border: 1.5px solid #93c5fd;
+    border-radius: 10px;
+    padding: 8px 9px;
+    margin-bottom: 8px;
+  }
+  .pg-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+  }
+  .pg-head-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #1e3a8a;
+  }
+  .pg-head-btns {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+  }
+  .pg-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  @media (max-width: 420px) {
+    .pg-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  .pg-card {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid #cbd5e1;
+    background: #0f172a;
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+    transition: transform 0.1s, border-color 0.15s;
+  }
+  .pg-card:active { transform: scale(0.97); }
+  .pg-card.is-used { border-color: #10b981; }
+  .pg-card.is-active { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37,99,235,0.3); }
+  .pg-card.is-skipped { opacity: 0.42; border-style: dashed; }
+  .pg-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .pg-num {
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    background: rgba(15, 23, 42, 0.8);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 99px;
+  }
+  .pg-badges {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    bottom: 3px;
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .pg-b {
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 1px 5px;
+    border-radius: 4px;
+    color: #fff;
+    line-height: 1.25;
+  }
+  .pg-b.is-vio { background: #1d4ed8; }
+  .pg-b.is-fine { background: #d97706; }
+  .pg-b.is-skip { background: #475569; }
+  .pg-choice-preview {
+    width: 100%;
+    max-height: 44vh;
+    object-fit: contain;
+    background: #0f172a;
+    border-radius: 8px;
+    display: block;
+    margin-bottom: 10px;
+  }
+  .pg-choice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .pg-choice-btn {
+    margin: 0;
+    padding: 13px 8px;
+    font-size: 13.5px;
+    font-weight: 800;
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .pg-choice-btn span.sub {
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.9;
+  }
+  .pg-choice-subrow {
+    display: flex;
+    gap: 6px;
+  }
+  .pg-choice-subrow button {
+    flex: 1;
+    margin: 0;
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+
+  /* 부서 점검일정 & 공용 예비물량 허브 */
+  .dept-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+    color: #f8fafc;
+    border-radius: 10px;
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+  }
+  .dept-banner-txt b { color: #fde68a; }
+  .dept-banner-btn {
+    margin: 0;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    background: #38bdf8;
+    color: #0f172a;
+    border-radius: 7px;
+    white-space: nowrap;
+  }
+  .dept-tab-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+    background: #e2e8f0;
+    padding: 3px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+  }
+  .dept-tab-btn {
+    margin: 0;
+    padding: 7px 4px;
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: 6px;
+    background: transparent;
+    color: #475569;
+  }
+  .dept-tab-btn.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+  }
+  .dept-guide-box {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 8px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    color: #78350f;
+    line-height: 1.5;
+  }
+  .dept-card {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 10px 11px;
+    margin-bottom: 7px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .dept-card.is-done { background: #f0fdf4; border-color: #86efac; }
+  .dept-card.is-closed { background: #fef2f2; border-color: #fecaca; opacity: 0.85; }
+  .dept-card.is-reserve { background: #f0f9ff; border-color: #7dd3fc; }
+  .dept-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .dept-co-name {
+    font-size: 14px;
+    font-weight: 800;
+    color: #0f172a;
+    word-break: keep-all;
+  }
+  .dept-status-pill {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 99px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .dept-status-pill.is-pending { background: #dbeafe; color: #1e40af; }
+  .dept-status-pill.is-done { background: #dcfce7; color: #166534; }
+  .dept-status-pill.is-closed { background: #fee2e2; color: #991b1b; }
+  .dept-status-pill.is-reserve { background: #e0f2fe; color: #0369a1; }
+  .dept-meta {
+    font-size: 11.5px;
+    color: #475569;
+    margin-top: 4px;
+    line-height: 1.45;
+  }
+  .dept-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px dashed #e2e8f0;
+  }
+  .dept-actions button {
+    margin: 0;
+    padding: 6px 9px;
+    font-size: 11.5px;
+  }
+
+
+  /* ===== v1.0.13 부서일정 엑셀 일괄 업로드 · 수정/삭제 · 현황 내려받기 · 캘린더 동기화 ===== */
+  .dept-excel-toolbar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin-bottom: 7px;
+  }
+  .dept-excel-btn {
+    margin: 0;
+    padding: 7px 5px;
+    font-size: 11.5px;
+    font-weight: 800;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+  .dept-excel-btn.is-upload {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #93c5fd;
+  }
+  .dept-excel-btn.is-export {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #6ee7b7;
+  }
+  .dept-cal-sync-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #fff7ed;
+    border: 1px solid #fdba74;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin-bottom: 7px;
+    font-size: 11.5px;
+    color: #9a3412;
+  }
+  .dept-cal-sync-bar button {
+    margin: 0;
+    padding: 5px 9px;
+    font-size: 11px;
+    background: #ea580c;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .dept-preview-box {
+    display: none;
+    background: #f8fafc;
+    border: 1px solid #93c5fd;
+    border-radius: 8px;
+    padding: 8px 9px;
+    margin-top: 8px;
+    font-size: 11.5px;
+    color: #1e293b;
+  }
+  .dept-preview-tbl-wrap {
+    overflow-x: auto;
+    margin-top: 6px;
+    max-height: 180px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #fff;
+  }
+  .dept-preview-tbl {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    min-width: 420px;
+  }
+  .dept-preview-tbl th, .dept-preview-tbl td {
+    border: 1px solid #e2e8f0;
+    padding: 4px 6px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .dept-preview-tbl th {
+    background: #e2e8f0;
+    font-weight: 700;
+    color: #0f172a;
+    position: sticky;
+    top: 0;
+  }
+  .dept-progress-wrap {
+    display: none;
+    margin-top: 8px;
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .dept-progress-track {
+    width: 100%;
+    height: 8px;
+    background: #dbeafe;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 5px;
+  }
+  .dept-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #1d4ed8, #0f766e);
+    transition: width 0.2s ease;
+  }
+  .dept-card-util-btns {
+    display: inline-flex;
+    gap: 4px;
+    margin-left: auto;
+  }
+  .dept-card-util-btns button {
+    margin: 0;
+    padding: 5px 8px;
+    font-size: 11px;
+  }
+
 </style>
 </head>
 <body>
@@ -1261,7 +1663,7 @@
         <div class="brand-titles">
           <div class="brand-title-row">
             <span class="brand-title-main">점검결과 보고</span>
-            <span class="app-ver-tag">v1.0.10</span>
+            <span class="app-ver-tag">v1.0.13</span>
           </div>
           <span class="brand-sub">산업안전보건 현장점검 · 과태료 자동계산</span>
         </div>
@@ -1269,6 +1671,8 @@
       <div class="top-menu-wrap" id="topMenuWrap">
         <button type="button" class="top-menu-btn" onclick="toggleTopMenu(event)">☰ 메뉴</button>
         <div class="top-menu-pop" id="topMenuPop">
+          <button type="button" class="top-menu-item" onclick="closeTopMenu(); openDeptScheduleModal()">📅 부서 점검일정·예비물량</button>
+          <button type="button" class="top-menu-item" onclick="closeTopMenu(); openDeptHubSettingsModal()">⚙️ 부서 일정 허브 설정</button>
           <button type="button" class="top-menu-item" onclick="closeTopMenu(); openHelpModal()">❓ 사용법 안내</button>
           <button type="button" class="top-menu-item" onclick="closeTopMenu(); openChecklistUploadModal()">📋 HWPX 점검표 추가</button>
           <button type="button" class="top-menu-item" onclick="closeTopMenu(); openWeightModal()">⭐ 가중치(우선순위)</button>
@@ -1292,6 +1696,10 @@
 
     <!-- [1단계 화면] 산업분류(최상단·다중선택) → 회사명·근로자수·공사금액(건설업) → 소재지(GPS) -->
     <div id="step1Panel">
+      <div class="dept-banner" id="deptScheduleBanner">
+        <div class="dept-banner-txt" id="deptBannerText">📅 부서 점검일정 연동됨</div>
+        <button type="button" class="dept-banner-btn" onclick="openDeptScheduleModal()">일정 보기 →</button>
+      </div>
       <div class="easy-box" id="industryStepBox" style="display:block; margin-top:0; margin-bottom:10px;">
         <div class="easy-box-title">
           <span>📋 점검 대상 산업 · 세부 공종/업종 (다중 선택 가능)</span>
@@ -1359,7 +1767,7 @@
         <button type="button" style="flex:1.4; padding:12px;" onclick="goInputStep(2)">다음: 위반사항 입력 →</button>
         <button type="button" class="gray" style="flex:1; padding:12px;" onclick="showList()">목록 보기</button>
       </div>
-      <div class="app-start-ver">현장점검 보고 앱 v1.0.10</div>
+      <div class="app-start-ver">현장점검 보고 앱 v1.0.13</div>
       <div class="app-credit-line"><span>만든사람: 부산북부 김찬호</span><span>·</span><button type="button" class="btn-ref-law-link" onclick="openRefLawModal()">📜 참조 법령 고시</button><button type="button" class="btn-ref-law-link" onclick="openFeedbackForm()">🐞 오류·피드백</button></div>
     </div>
 
@@ -1390,10 +1798,13 @@
           <div class="active-vio-wrap">
             <div class="active-vio-header">
               <span>✏️ 현재 작성 중인 위반사항</span>
-              <div style="display:flex; align-items:center; gap:6px;">
+              <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+                <button type="button" id="btnPhotoGridTrigger" class="btn-photo-grid" onclick="document.getElementById('photoGridInput').click()">📸 사진 일괄</button>
+                <input type="file" id="photoGridInput" accept="image/*" multiple style="display:none;" onchange="handlePhotoGridUpload(this)">
                 <button type="button" id="easyModeToggleBtn" class="easy-toggle-btn is-on" onclick="toggleEasyMode()">⚡ 이지모드 ON</button>
               </div>
             </div>
+            <div id="photoGridPanel" class="pg-section" style="display:none;"></div>
             <div id="activeVioSlot"></div>
             <button type="button" class="add" onclick="commitAndNewVio()">+ 위반사항 추가</button>
           </div>
@@ -1695,39 +2106,44 @@
   </div>
 </div>
 
-<!-- 앱 사용법 안내 모달 팝업 (고드래곤 가이드형 v1.0.9) -->
+<!-- 앱 사용법 안내 모달 팝업 (고드래곤 친절 가이드 v1.0.13) -->
 <div class="modal-backdrop" id="helpModal" onclick="if(event.target===this) closeHelpModal();">
-  <div class="modal-box" style="border-color:#0f766e; max-width:650px;">
+  <div class="modal-box" style="border-color:#0f766e; max-width:660px;">
     <div class="modal-header" style="border-color:#99f6e4;">
-      <h4 style="color:#0f766e;">🐉 고드래곤과 함께 보는 앱 사용법 (v1.0.10)</h4>
+      <h4 style="color:#0f766e;">🐉 고드래곤의 현장점검 보고 앱 친절 사용법 (v1.0.13)</h4>
       <button type="button" class="modal-close" onclick="closeHelpModal()">✕ 닫기</button>
     </div>
-    <div style="max-height:68vh; overflow-y:auto; padding-right:2px;">
+    <div style="max-height:70vh; overflow-y:auto; padding-right:2px;">
       <div class="help-hero">
         <img src="./icon-192.png" alt="고드래곤">
         <div class="help-hero-txt">
-          <b>현장점검 보고 앱 v1.0.10에 오신 걸 환영해요!</b>
-          인터넷이 안 터지는 현장에서도 <b>위반사항 입력 → 과태료 자동계산 → 보고서·엑셀 추출</b>까지 한 번에 끝낼 수 있습니다. 아래 항목을 눌러 하나씩 확인해 보세요.
+          <b>처음 오셨나요? 딱 3단계만 기억하세요!</b>
+          ① <b>1단계</b>에서 사업장·업종을 고르고 → ② <b>2단계</b>에서 사진과 위반사항·과태료를 넣은 뒤 → ③ <b>최종 저장</b>을 누르면 보고서·엑셀이 자동 완성됩니다.<br>
+          인터넷이 약하거나 끊기는 지하·현장에서도 그대로 동작합니다.
         </div>
       </div>
 
       <details class="help-sec" open>
-        <summary>1. 사업장 정보 입력 &amp; 공종 다중 선택 <span>▾</span></summary>
+        <summary>1. 1단계 · 사업장 정보 &amp; 업종(공종) 선택하기 <span>▾</span></summary>
         <div class="help-sec-body">
-          • <b>1단계 상단(산업·공종):</b> <code>1. 산업 대분류</code>를 고르면 <code>2. 세부 공종/업종</code> 선택창이 자동으로 열립니다. 여러 공종을 고르면 초록 태그로 누적되고, 2단계에서 중복 설비·조항이 자동 통합됩니다.<br>
-          • <b>사업장 규모 입력:</b> 상시근로자 수(건설업은 <b>공사금액 억원·소수점 2자리</b>까지)를 입력하면 과태료 감경 및 법적 적용제외(미부과)가 자동 계산됩니다.
+          • <b>산업 대분류 &amp; 세부 공종:</b> <code>1. 산업 대분류</code>를 고르면 <code>2. 세부 공종/업종</code> 선택창이 바로 열립니다. 건설·제조 복합 현장처럼 공종이 여러 개면 차례대로 고르세요. 초록색 태그로 누적되며 2단계에서 중복 조항은 자동으로 합쳐집니다.<br>
+          • <b>필수 입력은 '회사명' 하나뿐!</b> 처음엔 회사명(현장명)만 넣어도 2단계로 넘어갈 수 있고, 빠진 정보는 나중에 수정할 수 있습니다.<br>
+          • <b>근로자수 &amp; 공사금액(건설업):</b> 상시근로자 수와(건설업이라면) 공사금액(억원·소수점 2자리)을 입력해 두면, 과태료 감경 비율과 법령상 적용제외(미부과) 기준이 자동으로 계산됩니다.
           <div class="help-tip">
             <img src="./icon-192.png" alt="팁">
-            <span><b>고드래곤 꿀팁:</b> 건설업 현장은 <b>공사금액</b>을 꼭 넣어주세요! 산안비(2천만원↑), 책임자·총괄책임자·휴게시설(20억↑), 안전관리자(50억↑), 산보위(120억↑)가 자동으로 걸러집니다.</span>
+            <span><b>고드래곤 꿀팁:</b> 건설업은 <b>공사금액</b>을 꼭 넣어주세요! 산안비(2천만원↑), 책임자·총괄책임자·휴게시설(20억↑), 안전관리자(50억↑), 산보위(120억↑) 대상 여부가 자동으로 걸러집니다.</span>
           </div>
         </div>
       </details>
 
       <details class="help-sec">
-        <summary>2. 위반사항 선택 &amp; 단어 칩 빠른 정리 <span>▾</span></summary>
+        <summary>2. 2단계 · 위반사항 빠르게 입력하기 (이지모드 · 단어 칩 · 장소 유지) <span>▾</span></summary>
         <div class="help-sec-body">
-          • <b>연속 자동 선택:</b> <code>① 설비·위험군 → ② 장비 → ③ 위반유형</code>을 고를 때마다 다음 선택창이 자동으로 열립니다. 업종 목록에 없는 특수 조항은 상단 <b>[🔍 안전보건규칙 전체 검색]</b>(853개 항목)에서 바로 찾을 수 있습니다.<br>
-          • <b>단어 토글 칩 (기본 단독선택):</b> 대상물이나 위반내용에 <code>·</code>, <code>,</code>, <code>/</code>로 여러 단어가 묶여 있으면 입력칸 아래에 알약 칩이 뜹니다. <b>현장에 해당하는 단어 1개만 톡 누르면</b> 나머지가 자동 삭제되고 <b>조치내용까지 함께 정리</b>됩니다.
+          • <b>연속 자동 선택(이지모드):</b> <code>① 설비·위험군 → ② 세부 장비 → ③ 위반유형</code>을 고르면 다음 창이 자동으로 열리며 위반내용·법조문·조치내용이 한 번에 채워집니다.<br>
+          • <b>전체 규칙 검색:</b> 업종 목록에 없는 특수 조항은 상단 <b>[🔍 안전보건규칙 전체 검색]</b>에서 키워드나 조문 번호(예: <code>43조</code>, <code>분전반</code>)로 바로 찾을 수 있습니다.<br>
+          • <b>단어 토글 칩 (기본 단독선택):</b> 대상물이나 위반내용에 <code>·</code>, <code>,</code>, <code>/</code>로 여러 단어가 묶여 있으면 아래에 알약 칩이 뜹니다. 현장에 해당하는 단어 1개만 톡 누르면 나머지가 자동 정리되고 조치내용도 함께 바뀝니다.<br>
+          • <b>📌 위반장소 유지:</b> 같은 층이나 같은 구역을 연달아 점검할 때 <code>위반장소</code> 오른쪽의 <b>[📌 유지]</b> 버튼을 켜두세요. 다음 건을 추가할 때도 직전 장소가 그대로 남습니다.<br>
+          • <b>직접 타이핑이 편할 때:</b> 상단 <b>[⚡ 이지모드 ON]</b>을 끄면 선택 패널이 접혀 타이핑 칸만 넓게 쓸 수 있습니다.
           <div class="help-mock">
             <div style="font-weight:700; color:#1e40af;">✂️ 단어 칩 정리 예시 (단독선택 ON)</div>
             <div class="help-mock-row">
@@ -1737,58 +2153,73 @@
               <span style="color:#475569;">→ 위반내용·조치내용에 <b>개구부</b>만 자동 유지!</span>
             </div>
           </div>
-          <div class="help-tip">
-            <img src="./icon-192.png" alt="팁">
-            <span><b>고드래곤 꿀팁:</b> 여러 단어를 남기고 싶을 땐 우측 <b>[단독선택]</b> 버튼을 눌러 끄면 개별 토글로 바뀝니다. 실수했다면 <b>[복원]</b>을 누르세요.</span>
-          </div>
         </div>
       </details>
 
       <details class="help-sec">
-        <summary>3. 현장 사진 마킹 &amp; ⚡ 이지모드 활용 <span>▾</span></summary>
+        <summary>3. 📸 사진 여러 장 일괄 올리기 (그리드 → 위반/과태료 2지선다) <span>▾</span></summary>
         <div class="help-sec-body">
-          • <b>사진 촬영 &amp; 마킹:</b> <b>[📷 촬영]</b> 또는 <b>[🖼️ 사진첩]</b>으로 사진을 넣은 뒤 <b>[✏️ 마킹]</b>을 누르면 사진 위에 <b>⭕ 빨간 원 · ↗️ 화살표 · ✏️ 자유펜</b>으로 위험 부위를 바로 표시할 수 있습니다.<br>
-          • <b>⚡ 이지모드 ON/OFF:</b> 드롭다운 선택 없이 직접 타이핑만 빠르게 입력하고 싶을 때는 2단계 우측 상단의 <b>[⚡ 이지모드]</b>를 꺼서 선택 패널을 접어둘 수 있습니다.<br>
-          • <b>하단 고정 액션바:</b> 스크롤을 끝까지 내리지 않아도 화면 아래 고정 바에서 <b>[+ 위반 추가]</b>와 <b>[✓ 최종 저장]</b>을 한 손으로 바로 누를 수 있습니다.
+          • <b>사진 왕창 올리기:</b> 현장에서 사진을 먼저 쭉 찍어두고, 2단계 상단의 <b>[📸 사진 일괄]</b> 버튼을 눌러 사진첩에서 여러 장을 한꺼번에 선택하세요.<br>
+          • <b>작성 화면이 좁아지지 않는 그리드 방식:</b> 올린 사진들이 깔끔한 썸네일 판(그리드)으로 정리됩니다. 입력할 때는 접어두거나 원하는 사진만 눌러서 쓸 수 있습니다.<br>
+          • <b>사진 1장 터치 → 2지선다:</b> 사진을 누르면 큰 미리보기와 함께 두 버튼이 뜹니다.<br>
+          &nbsp;&nbsp;1) <b>[✏️ 위반사항에 넣기]:</b> 기존 위반 입력칸에 그 사진이 자동 첨부됩니다. 내용을 채우고 [+ 위반사항 추가]를 누르면 사진 모서리에 <code>위반 1</code> 뱃지가 붙습니다.<br>
+          &nbsp;&nbsp;2) <b>[💰 과태료에 넣기]:</b> 기존 과태료 부과 창에 증빙 사진으로 자동 첨부됩니다. 반영하면 사진 모서리에 <code>과태료 1</code> 뱃지가 붙습니다.<br>
+          • <b>같은 사진으로 여러 건:</b> 이미 뱃지가 붙은 사진이라도 다시 눌러 위반사항이나 과태료를 몇 건이든 추가할 수 있습니다. 참고용 사진은 <b>[⏭️ 건너뛰기]</b>로 흐리게 표시해 두세요.<br>
+          • <b>사진 마킹:</b> 사진 위 <b>[✏️ 마킹]</b>을 누르면 <b>⭕ 빨간 원 · ↗️ 화살표 · ✏️ 자유펜</b>으로 위험 부위를 표시할 수 있으며, 그리드와 보고서에 즉시 반영됩니다.
         </div>
       </details>
 
       <details class="help-sec">
-        <summary>4. 💰 과태료 · 산안비 계산 · 시정지시 동시 연계 <span>▾</span></summary>
+        <summary>4. 💰 과태료 바로검색 · 연속 추가 · 산안비 계산기 <span>▾</span></summary>
         <div class="help-sec-body">
-          • <b>업종·인원·공사금액별 자동 필터:</b> 법령상 적용제외(미부과)되는 항목(예: 5인 미만, 담당자 선임·직무교육 20~49인 외, 총괄책임자 50/100인 미만 등)은 목록에서 자동 숨김 처리됩니다. *(필요 시 팝업 상단 <code>제외 항목도 보기</code> 체크)*<br>
-          • <b>인원수(`명당`) 근로자명 입력:</b> 교육·건강진단·측정·보호구 등 <code>명당</code> 과태료를 고르면 <b>근로자 성명 입력칸</b>이 뜨며, 쉼표(<code>,</code>)로 입력 후 <b>[인원수 반영]</b>을 누르면 금액이 자동 곱셈됩니다.<br>
-          • <b>시정지시 동시 추가 &amp; 중대재해 전체 3차:</b> 과태료 팝업 하단 <b>[✅ 위반사항(시정지시)에도 함께 자동 추가]</b>를 체크하면 시정조치 문구까지 한 번에 등록됩니다.
+          • <b>과태료 바로검색:</b> 2단계 상단 다크 바의 <b>[🔍 과태료 바로검색]</b>을 누르면 단계별로 고르지 않고 키워드(예: <code>교육</code>, <code>건강진단</code>, <code>MSDS</code>)로 바로 찾을 수 있습니다.<br>
+          • <b>창 닫힘 없는 연속 추가:</b> 과태료가 여러 건일 때는 <b>[+ 반영 후 계속 추가]</b>를 누르면 창이 닫히지 않고 다음 과태료를 이어서 넣을 수 있습니다. 마지막 건만 <b>[✓ 반영 후 닫기]</b>를 누르세요.<br>
+          • <b>인원수(명당) 자동 계산:</b> 교육·건강진단 등 <code>명당</code> 항목은 근로자 성명을 쉼표(<code>,</code>)로 적고 <b>[인원수 반영]</b>을 누르면 금액이 자동 곱셈됩니다.<br>
+          • <b>시정지시 동시 추가 &amp; 중대재해 전체 3차:</b> 하단 <code>위반사항(시정지시)에도 함께 자동 추가</code>를 체크하면 시정 문구까지 한 번에 등록됩니다. <b>[🚨 중대재해 발생]</b>을 켜면 모든 과태료가 3차·감경 배제(100%)로 즉시 재계산됩니다.
           <div class="help-mock">
             <div class="help-mock-row">
+              <span class="hm-chip amber">🔍 과태료 바로검색</span>
               <span class="hm-chip red">🚨 중대재해 발생 (전체 3차)</span>
               <span class="hm-chip teal">🏗️ 산안비 계상 계산기</span>
               <span class="hm-chip teal">📘 별표·기준 참고</span>
             </div>
-            <div style="margin-top:4px; color:#475569;">중대재해 버튼을 켜면 모든 과태료가 <b>3차 기준 + 규모 감경 배제(100%)</b>로 즉시 재계산됩니다.</div>
           </div>
         </div>
       </details>
 
       <details class="help-sec">
-        <summary>5. ⭐ 내 즐겨찾기 · 가중치 · 동료와 공유하기 <span>▾</span></summary>
+        <summary>5. 📅 부서 점검일정 · 엑셀 일괄 업로드 · 공용 예비물량 &amp; 자동 알람 <span>▾</span></summary>
         <div class="help-sec-body">
-          • <b>⭐ 내 자주 쓰는 지적사항:</b> 2단계 입력칸에 내가 자주 쓰는 문구 세트를 다듬은 뒤 <b>[⭐ 즐겨찾기 저장]</b>을 누르면 내 폰에 저장됩니다. 다음 현장에서는 <b>[⭐ 내 즐겨찾기]</b>에서 터치 한 번으로 바로 불러옵니다.<br>
-          • <b>📤 지적사항·가중치 동료 공유:</b> 우측 상단 <b>[☰ 메뉴 → 📤 지적사항·가중치 공유]</b>에서 <b>카톡 공유 링크</b> 또는 <b>프리셋 파일(.json)</b>로 동료에게 보낼 수 있습니다. *(현장 기록·사진은 제외)*<br>
-          • <b>📤 개별 점검기록 공유:</b> 점검기록 목록이나 보고서 상단의 <b>[📤 공유]</b>로 사업장 1건(사진 포함)을 카톡으로 보내고, 받은 동료는 목록 상단 <b>[📥 공유 기록 불러오기]</b>로 기존 기록을 유지한 채 추가할 수 있습니다.
-          <div class="help-tip">
-            <img src="./icon-192.png" alt="팁">
-            <span><b>고드래곤 꿀팁:</b> 동료가 보낸 카톡 공유 링크를 누르면 앱이 열리면서 <b>[기존 목록에 합치기(병합)]</b> 팝업이 자동으로 뜹니다. 내 즐겨찾기는 날아가지 않으니 안심하세요!</span>
-          </div>
+          • <b>부서 전용 허브 연결 (최초 1회):</b> 부서 담당자가 구글 시트(Apps Script)를 연결해 단톡방에 <b>[🔗 우리 부서 초대 링크]</b>를 공유하면, 부서원은 링크를 1번만 눌러 우리 부서 일정과 자동 연동됩니다. (타 부서 일정과 완전히 분리됩니다.)<br>
+          • <b>외부망 시트 차단 대응 (앱 내 엑셀 관리):</b> PC에서 구글 시트 화면이 차단되어 있어도, 앱 상단의 <b>[📥 양식 받기] → [📤 엑셀 업로드]</b>로 2주 치 테마·본물량·공용 예비물량을 한꺼번에 올리고 <b>[📊 현황 엑셀]</b>로 담당자별 진척 현황을 내려받을 수 있습니다. 각 사업장 카드에서 <b>[✏️ 수정]·[🗑️ 삭제]</b>도 바로 가능합니다.<br>
+          • <b>테마·세부 지시사항 &amp; 지난 일정 조회:</b> 2주마다 나오는 점검 테마(제목)와 <b>📌 세부 지시사항</b>이 상단에 표시되며, 드롭다운에서 지난달·이전 차수 일정도 언제든 다시 조회할 수 있습니다.<br>
+          • <b>원터치 점검 시작 &amp; 종이 작성 완료 처리:</b><br>
+          &nbsp;&nbsp;- <b>[▶ 점검 시작]:</b> 사업장명·주소·업종·인원·공사금액이 1단계에 자동 입력됩니다. 최종 저장 시 시트에 자동 완료 반영!<br>
+          &nbsp;&nbsp;- <b>[✓ 바로 완료(종이)]:</b> 앱 대신 <b>종이 점검표</b>로 작성했을 때 한 줄 메모와 함께 바로 완료 처리할 수 있습니다.<br>
+          • <b>휴폐업 처리 &amp; 📦 공용 예비물량 선점:</b> 배정된 현장이 휴폐업이면 <b>[휴폐업·불가]</b>를 누른 뒤 <b>[📦 공용 예비물량]</b> 탭에서 사업장을 검색해 <b>[내 배정으로 가져오기]</b>를 누르세요. 동시 잠금이 걸려 부서원 간 중복 선택을 막아줍니다.<br>
+          • <b>자동 캘린더 알람 &amp; 미등록 일괄 동기화:</b> 설정의 <b>[🔔 자동 알람용 캘린더 구독]</b>을 1회만 등록해 두면 엑셀 업로드·단건 등록 시 전날 17:00·당일 08:30 알람이 자동 생성됩니다. 시트에 직접 붙여넣어 캘린더가 누락된 건은 상단 <b>[📅 지금 동기화]</b> 버튼으로 한 번에 보정할 수 있습니다.
         </div>
       </details>
 
       <details class="help-sec">
-        <summary>6. 📋 보고서 양식 · 엑셀 · HWPX 점검표 · 백업·오류제보 <span>▾</span></summary>
+        <summary>6. 📋 보고서 수정 · 인쇄/PDF · 엑셀 · 즐겨찾기 · 백업 <span>▾</span></summary>
         <div class="help-sec-body">
-          • <b>결과보고서 출력:</b> <b>[📋 상시 패트롤 양식]</b>과 <b>[📄 간단 요약표]</b> 전환, 표 안 글자 직접 수정, 상단 <b>[🖨️ 인쇄/PDF]</b>(A4 꽉 참), <b>[📊 Excel 내보내기]</b>(사진 셀 자동 맞춤 · 조항 포함/제외 선택)를 지원합니다.<br>
-          • <b>📋 본부 HWPX 점검표 연동:</b> <b>[☰ 메뉴 → HWPX 점검표 추가]</b>로 본부 한글 점검표를 올리면 법조문 가중치(+8점)가 자동 상향되고 보고서 양식에도 추가됩니다.<br>
-          • <b>💾 백업 &amp; 🐞 오류 제보:</b> <b>[☰ 메뉴 → 데이터 백업·복구]</b>로 전체 기록·사진·즐겨찾기·가중치를 <code>.json</code> 파일로 보관할 수 있으며, 개선 요청은 <b>[🐞 오류 제보·피드백]</b>으로 바로 보내실 수 있습니다.
+          • <b>결과보고서 직접 수정:</b> 저장 후 보고서 화면에서 표 안의 글자를 터치해 문구를 바로 고칠 수 있습니다. 상단 <b>[🖨️ 인쇄/PDF]</b>(A4 꽉 참)와 <b>[📊 Excel]</b>(사진 셀 자동 맞춤 · 더보기 메뉴에서 조항 제외 옵션 제공)을 지원합니다.<br>
+          • <b>⭐ 즐겨찾기 &amp; 동료 공유:</b> 자주 쓰는 지적 문구는 <b>[⭐ 즐겨찾기 저장]</b>으로 보관하고, <b>[☰ 메뉴 → 📤 지적사항·가중치 공유]</b>로 현장 기록·사진 없이 기준만 동료에게 보낼 수 있습니다.<br>
+          • <b>📱 홈 화면 설치(PWA):</b> 크롬/삼성인터넷 메뉴(⋮)에서 <b>[앱 설치 / 홈 화면에 추가]</b>를 해두면 오프라인 현장에서도 아이콘으로 바로 실행됩니다.<br>
+          • <b>💾 백업 &amp; 복구:</b> 기기를 바꾸거나 브라우저 데이터를 지우기 전에는 반드시 <b>[☰ 메뉴 → 💾 데이터 백업·복구]</b>로 <code>.json</code> 백업 파일을 따로 저장해 두세요.
+        </div>
+      </details>
+
+      <details class="help-sec">
+        <summary>7. ❓ 처음 쓸 때 자주 묻는 질문 (Q&amp;A) <span>▾</span></summary>
+        <div class="help-sec-body">
+          • <b>Q. 입력하다가 중간에 다른 화면으로 나가면 내용이 날아가나요?</b><br>
+          &nbsp;&nbsp;최종 저장 전까지는 화면 전환 시 초기화될 수 있으므로, 한 현장 점검이 끝나면 가급적 바로 하단 <b>[✓ 최종 저장]</b>을 눌러 두시는 것이 안전합니다.<br>
+          • <b>Q. 부서 일정 기능을 안 쓰는 타 부서에서도 이 앱을 쓸 수 있나요?</b><br>
+          &nbsp;&nbsp;네! 일정 허브를 연결하지 않으면 부서 일정 배너 자체가 보이지 않고, 기존 단독 현장점검 앱 그대로 깔끔하게 사용할 수 있습니다.<br>
+          • <b>Q. 인사이동으로 부서가 바뀌면 어떻게 하나요?</b><br>
+          &nbsp;&nbsp;<b>[☰ 메뉴 → ⚙️ 부서 일정 허브 설정]</b>에서 <b>[연결 해제]</b>를 누른 뒤, 새 부서 단톡방의 초대 링크를 한 번만 누르면 즉시 전환됩니다.
         </div>
       </details>
     </div>
@@ -1918,10 +2349,314 @@
       <div style="font-size:11.5px; color:#991b1b; background:#fef2f2; border:1px solid #fecaca; border-radius:6px; padding:8px 10px; margin-top:6px;">
         ※ 본 앱의 법령·과태료·산안비 기준은 현장 점검 및 행정업무 참고용이며, 최종 행정처분·사법처리 시 반드시 국가법령정보센터 최신 개정 조문을 확인하시기 바랍니다.
       </div>
-      <div style="text-align:right; font-size:11px; color:#64748b; margin-top:8px;">현장점검 보고 앱 v1.0.10 · 만든사람: 부산북부 김찬호</div>
+      <div style="text-align:right; font-size:11px; color:#64748b; margin-top:8px;">현장점검 보고 앱 v1.0.13 · 만든사람: 부산북부 김찬호</div>
     </div>
     <div class="modal-footer">
       <button type="button" style="flex:1; background:var(--primary);" onclick="closeRefLawModal()">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- 📸 사진 1장 선택 시 2지선다 (위반사항 / 과태료) 팝업 -->
+<div class="modal-backdrop" id="photoChoiceModal" style="z-index:10080;" onclick="if(event.target===this) closePhotoChoiceModal();">
+  <div class="modal-box" style="border-color:#1d4ed8; max-width:460px;">
+    <div class="modal-header" style="border-color:#bfdbfe;">
+      <h4 id="photoChoiceTitle" style="color:#1e3a8a;">📸 사진 #1 어디에 넣을까요?</h4>
+      <button type="button" class="modal-close" onclick="closePhotoChoiceModal()">✕ 닫기</button>
+    </div>
+    <img id="photoChoiceImg" class="pg-choice-preview" src="" alt="선택 사진">
+    <div id="photoChoiceStatus" style="font-size:11.5px; color:#475569; margin-bottom:8px; text-align:center;"></div>
+    <div class="pg-choice-grid">
+      <button type="button" class="pg-choice-btn" style="background:#1d4ed8; color:#fff;" onclick="useGridPhotoForVio()">
+        <span>✏️ 위반사항에 넣기</span>
+        <span class="sub">기존 위반 입력창에 첨부</span>
+      </button>
+      <button type="button" class="pg-choice-btn" style="background:#d97706; color:#fff;" onclick="useGridPhotoForFine()">
+        <span>💰 과태료에 넣기</span>
+        <span class="sub">기존 과태료 창에 증빙 첨부</span>
+      </button>
+    </div>
+    <div class="pg-choice-subrow">
+      <button type="button" style="background:#eff6ff; color:#1d4ed8; border:1px solid #93c5fd;" onclick="markGridPhotoDirectly()">✏️ 바로 마킹</button>
+      <button type="button" id="btnToggleSkipGridPhoto" style="background:#f1f5f9; color:#334155; border:1px solid #cbd5e1;" onclick="toggleSkipGridPhoto()">⏭️ 건너뛰기</button>
+      <button type="button" style="background:#fef2f2; color:#dc2626; border:1px solid #fecaca;" onclick="deleteGridPhoto()">🗑️ 제거</button>
+    </div>
+  </div>
+</div>
+
+<!-- 📅 부서 점검일정 · 테마/지시사항 · 공용 예비물량 모달 (v1.0.13) -->
+<div class="modal-backdrop" id="deptScheduleModal" style="z-index:10090;" onclick="if(event.target===this) closeDeptScheduleModal();">
+  <div class="modal-box" style="border-color:#16325c; max-width:660px;">
+    <div class="modal-header" style="border-color:#bfdbfe;">
+      <h4 id="deptScheduleModalTitle" style="color:#16325c;">📅 부서 점검일정 · 공용 예비물량</h4>
+      <div style="display:flex; gap:5px; align-items:center;">
+        <button type="button" class="toggle-fold" style="color:#1d4ed8; border-color:#93c5fd; background:#eff6ff;" onclick="syncDeptHubData(true)">🔄 새로고침</button>
+        <button type="button" class="modal-close" onclick="closeDeptScheduleModal()">✕</button>
+      </div>
+    </div>
+
+    <div id="deptNotConnectedBox" style="display:none; text-align:center; padding:18px 10px;">
+      <div style="font-size:13.5px; font-weight:700; color:#0f172a; margin-bottom:6px;">아직 부서 일정 허브가 연결되지 않았습니다.</div>
+      <div style="font-size:12px; color:#475569; line-height:1.55; margin-bottom:12px;">
+        • 부서 담당자가 공유한 <b>초대 링크</b>를 누르거나, 아래 설정 버튼에서 구글 시트 웹앱 URL을 연결해 주세요.<br>
+        • 연결하지 않아도 단독 현장점검 앱으로 모든 기능을 그대로 쓸 수 있습니다.
+      </div>
+      <button type="button" style="background:#16325c; padding:10px 16px;" onclick="closeDeptScheduleModal(); openDeptHubSettingsModal();">⚙️ 부서 일정 허브 설정하기</button>
+    </div>
+
+    <div id="deptConnectedBody" style="display:none;">
+      <!-- 테마(차수) 선택 + 단건/테마 등록 + 설정 -->
+      <div style="display:flex; gap:6px; align-items:center; margin-bottom:7px;">
+        <select id="deptThemeSelect" style="margin-top:0; flex:1; font-weight:700; font-size:12.5px; border-color:#93c5fd;" onchange="renderDeptScheduleList()"></select>
+        <button type="button" style="margin:0; background:#0f766e; padding:8px 10px; font-size:11.5px; white-space:nowrap;" onclick="openDeptAddModal('sch')">+ 일정·테마</button>
+        <button type="button" class="toggle-fold" style="padding:8px 9px;" onclick="closeDeptScheduleModal(); openDeptHubSettingsModal();">⚙️</button>
+      </div>
+
+      <!-- 엑셀 관리 툴바 (시트 접속 없이 양식받기·일괄업로드·현황내려받기) -->
+      <div class="dept-excel-toolbar">
+        <button type="button" class="dept-excel-btn" onclick="downloadDeptExcelTemplate()">📥 양식 받기</button>
+        <button type="button" class="dept-excel-btn is-upload" onclick="openDeptAddModal('excel')">📤 엑셀 업로드</button>
+        <button type="button" class="dept-excel-btn is-export" onclick="exportDeptStatusExcel()">📊 현황 엑셀</button>
+      </div>
+
+      <!-- 캘린더 미등록 건 알림 바 (시트 직접 붙여넣기 보정용) -->
+      <div id="deptCalSyncBar" class="dept-cal-sync-bar">
+        <span id="deptCalSyncText">📅 캘린더 미등록 일정 0건</span>
+        <button type="button" id="deptCalSyncBtn" onclick="syncMissingDeptCalendarEvents()">📅 지금 동기화</button>
+      </div>
+
+      <details id="deptGuideDetails" class="dept-guide-box" open style="display:none;">
+        <summary style="font-weight:800; cursor:pointer; list-style:none;">📌 이번 점검 세부 지시사항 <span style="font-weight:600; font-size:11px; color:#92400e;">(접기/펼치기 ▾)</span></summary>
+        <div id="deptGuideText" style="margin-top:5px; white-space:pre-wrap;"></div>
+      </details>
+
+      <!-- 3개 탭: 내 배정 / 부서 전체 / 공용 예비물량 -->
+      <div class="dept-tab-row">
+        <button type="button" class="dept-tab-btn active" id="deptTabMine" onclick="switchDeptTab('mine')">👤 내 배정 (<span id="deptCntMine">0</span>)</button>
+        <button type="button" class="dept-tab-btn" id="deptTabAll" onclick="switchDeptTab('all')">🏢 부서 전체 (<span id="deptCntAll">0</span>)</button>
+        <button type="button" class="dept-tab-btn" id="deptTabReserve" onclick="switchDeptTab('reserve')">📦 공용 예비 (<span id="deptCntReserve">0</span>)</button>
+      </div>
+
+      <!-- 검색 & 전체 기간 토글 -->
+      <div style="display:flex; gap:6px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
+        <input type="text" id="deptSearchInput" style="margin-top:0; flex:1; min-width:160px; font-size:12.5px; padding:7px 9px;" placeholder="🔍 사업장명·주소·업종·담당자 검색..." oninput="renderDeptScheduleList()">
+        <label style="display:inline-flex; align-items:center; gap:4px; margin:0; font-size:11.5px; color:#334155; white-space:nowrap; cursor:pointer;">
+          <input type="checkbox" id="deptAllThemesChk" style="width:auto; margin:0; min-height:auto;" onchange="renderDeptScheduleList()">
+          전체 기간(지난달 포함)
+        </label>
+      </div>
+
+      <div id="deptLastSyncLine" style="font-size:11px; color:#64748b; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;"></div>
+      <div id="deptScheduleList" style="max-height:48vh; overflow-y:auto; padding-right:2px;"></div>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="gray" style="flex:1;" onclick="closeDeptScheduleModal()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ⚙️ 부서 일정 허브 설정 모달 -->
+<div class="modal-backdrop" id="deptHubSettingsModal" style="z-index:10110;" onclick="if(event.target===this) closeDeptHubSettingsModal();">
+  <div class="modal-box" style="border-color:#16325c; max-width:560px;">
+    <div class="modal-header" style="border-color:#bfdbfe;">
+      <h4 style="color:#16325c;">⚙️ 부서 일정 · 공용 예비물량 허브 설정</h4>
+      <button type="button" class="modal-close" onclick="closeDeptHubSettingsModal()">✕ 닫기</button>
+    </div>
+    <div style="font-size:12px; color:#334155; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:8px 10px; margin-bottom:10px; line-height:1.55;">
+      • <b>부서별 독립 운영:</b> 타 부서 일정과 섞이지 않도록 우리 부서 구글 시트(Apps Script) 웹앱 URL만 연결합니다.<br>
+      • 담당자가 아래 정보를 입력하고 <b>[🔗 우리 부서 초대 링크 복사]</b>를 단톡방에 공유하면, 부서원들은 클릭 1번으로 자동 연동됩니다.<br>
+      • <b>외부망 시트 차단 시:</b> 시트 화면 없이도 앱에서 엑셀 양식 받기·일괄 업로드·일정 수정/삭제·현황 내려받기가 모두 가능합니다.
+    </div>
+    <div class="form-row-equal">
+      <div>
+        <label style="margin-top:0;">1. 부서명</label>
+        <input type="text" id="deptNameInput" placeholder="예: 부산북부 산재예방지도과">
+      </div>
+      <div>
+        <label style="margin-top:0;">2. 내 이름 (배정 필터·예비 선점용)</label>
+        <input type="text" id="deptMyNameInput" placeholder="예: 홍길동">
+      </div>
+    </div>
+    <label>3. 구글 Apps Script 웹앱 URL</label>
+    <input type="text" id="deptScriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+    <div class="form-row-equal">
+      <div>
+        <label>4. 부서 보안 토큰</label>
+        <input type="text" id="deptTokenInput" placeholder="예: dept-2026">
+      </div>
+      <div>
+        <label>5. 공용 캘린더 구독 URL (선택)</label>
+        <input type="text" id="deptCalUrlInput" placeholder="https://calendar.google.com/...">
+      </div>
+    </div>
+    <div id="deptTestBox" style="display:none; font-size:12px; border-radius:7px; padding:8px 10px; margin-top:8px;"></div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:10px;">
+      <button type="button" style="margin:0; background:#0284c7; padding:9px 6px; font-size:12px;" onclick="copyDeptInviteLink()">🔗 우리 부서 초대 링크 복사</button>
+      <button type="button" style="margin:0; background:#0f766e; padding:9px 6px; font-size:12px;" onclick="openDeptCalendarSubscribe()">🔔 자동 알람용 캘린더 구독</button>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" style="background:#475569; flex:0.8;" onclick="testDeptHubConnection()">🔌 연결 테스트</button>
+      <button type="button" style="background:#16325c; flex:1.2;" onclick="saveDeptHubSettings()">✓ 저장 및 동기화</button>
+      <button type="button" class="del" style="padding:9px 10px; font-size:12px;" onclick="disconnectDeptHub()">연결 해제</button>
+    </div>
+  </div>
+</div>
+
+<!-- ➕ 부서 일정 추가·수정 / 점검 테마 / 엑셀 일괄 업로드 모달 (v1.0.13) -->
+<div class="modal-backdrop" id="deptAddModal" style="z-index:10120;" onclick="if(event.target===this) closeDeptAddModal();">
+  <div class="modal-box" style="border-color:#0f766e; max-width:580px;">
+    <div class="modal-header" style="border-color:#99f6e4;">
+      <h4 id="deptAddModalTitle" style="color:#0f766e;">➕ 부서 일정 · 테마 · 엑셀 업로드</h4>
+      <button type="button" class="modal-close" onclick="closeDeptAddModal()">✕ 닫기</button>
+    </div>
+    <div class="dept-tab-row" id="deptAddTabRow" style="grid-template-columns:repeat(3, 1fr);">
+      <button type="button" class="dept-tab-btn active" id="deptAddTabSch" onclick="switchDeptAddTab('sch')">📋 일정 추가/수정</button>
+      <button type="button" class="dept-tab-btn" id="deptAddTabTheme" onclick="switchDeptAddTab('theme')">🏷️ 테마·지시사항</button>
+      <button type="button" class="dept-tab-btn" id="deptAddTabExcel" onclick="switchDeptAddTab('excel')">📊 엑셀 일괄</button>
+    </div>
+
+    <!-- [탭 1] 사업장 일정 추가 / 수정 -->
+    <div id="deptAddSchPanel">
+      <input type="hidden" id="deptEditSchId" value="">
+      <div class="form-row-equal">
+        <div>
+          <label style="margin-top:0;">점검 테마</label>
+          <select id="deptAddThemeSel"></select>
+        </div>
+        <div>
+          <label style="margin-top:0;">물량 구분</label>
+          <select id="deptAddTypeSel" onchange="onDeptAddTypeChange()">
+            <option value="본물량">본물량 (담당자·일정 지정)</option>
+            <option value="예비물량">예비물량 (부서 공용 풀)</option>
+            <option value="대체배정">대체배정 (예비 대체)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div>
+          <label>사업장명 (필수)</label>
+          <input type="text" id="deptAddCompany" placeholder="예: (주)대한건설 사상현장">
+        </div>
+        <div id="deptAddStatusWrap">
+          <label>진행 상태</label>
+          <select id="deptAddStatusSel">
+            <option value="예정">예정</option>
+            <option value="완료">완료</option>
+            <option value="휴폐업">휴폐업</option>
+            <option value="예비대기">예비대기</option>
+          </select>
+        </div>
+      </div>
+      <label>소재지 (주소)</label>
+      <input type="text" id="deptAddAddress" placeholder="예: 부산 사상구 ○○로 123">
+      <div class="form-row-equal">
+        <div>
+          <label>산업 대분류 (선택)</label>
+          <select id="deptAddMajorSel" onchange="onDeptAddMajorChange()">
+            <option value="">(선택 안 함)</option>
+          </select>
+        </div>
+        <div>
+          <label>세부 공종 / 업종 (선택)</label>
+          <select id="deptAddSubSel">
+            <option value="">(선택 안 함)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row-equal" id="deptAddAssignRow">
+        <div>
+          <label>담당자</label>
+          <input type="text" id="deptAddInspector" placeholder="예: 홍길동">
+        </div>
+        <div>
+          <label>점검 예정일</label>
+          <input type="date" id="deptAddDate">
+        </div>
+      </div>
+      <div class="form-row-equal">
+        <div>
+          <label>근로자수 (명)</label>
+          <input type="number" id="deptAddWorkers" min="0" placeholder="예: 20">
+        </div>
+        <div>
+          <label>공사금액 (건설업·억원)</label>
+          <input type="number" id="deptAddCost" min="0" step="0.01" placeholder="예: 25.5">
+        </div>
+      </div>
+      <label>비고 (선택)</label>
+      <input type="text" id="deptAddNote" placeholder="현장 특이사항 또는 참고 메모">
+      <div class="modal-footer">
+        <button type="button" id="deptAddSchSubmitBtn" style="flex:1.3; background:#0f766e;" onclick="submitDeptAddSchedule()">✓ 시트·캘린더에 등록</button>
+        <button type="button" id="deptEditSchDeleteBtn" class="del" style="display:none; padding:9px 11px; font-size:12px;" onclick="deleteCurrentEditingSchedule()">🗑️ 삭제</button>
+        <button type="button" class="gray" style="flex:0.6;" onclick="closeDeptAddModal()">취소</button>
+      </div>
+    </div>
+
+    <!-- [탭 2] 점검 테마 및 세부 지시사항 등록 / 수정 -->
+    <div id="deptAddThemePanel" style="display:none;">
+      <label style="margin-top:0;">기존 테마 불러와 수정하기 (선택)</label>
+      <select id="deptEditThemePresetSel" onchange="onDeptEditThemePresetChange()">
+        <option value="">+ 새 점검 테마 작성</option>
+      </select>
+      <div class="form-row-equal">
+        <div>
+          <label>테마 코드 (예: 2027-01-1)</label>
+          <input type="text" id="deptNewThemeId" placeholder="2027-01-1">
+        </div>
+        <div>
+          <label>점검 기간</label>
+          <input type="text" id="deptNewThemePeriod" placeholder="2027.01.04 ~ 01.17">
+        </div>
+      </div>
+      <label>점검 테마 제목 (필수)</label>
+      <input type="text" id="deptNewThemeTitle" placeholder="예: 1월 1차 동절기 취약사업장 집중점검">
+      <label>세부 지시사항 (현장 전달사항)</label>
+      <textarea id="deptNewThemeGuide" style="width:100%; min-height:95px; padding:8px 10px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:12.5px; font-family:inherit; margin-top:3px;" placeholder="중점 점검 항목, 필수 사진, 보고 유의사항 등 입력"></textarea>
+      <div class="modal-footer">
+        <button type="button" style="flex:1.3; background:#16325c;" onclick="submitDeptAddTheme()">✓ 테마 저장 (동일 코드는 수정)</button>
+        <button type="button" class="gray" style="flex:0.7;" onclick="closeDeptAddModal()">취소</button>
+      </div>
+    </div>
+
+    <!-- [탭 3] 엑셀(.xlsx) 일괄 업로드 -->
+    <div id="deptAddExcelPanel" style="display:none;">
+      <div style="font-size:12px; color:#334155; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:8px 10px; margin-bottom:9px; line-height:1.55;">
+        • 구글 시트 화면을 열지 않고 PC·폰의 <b>엑셀(.xlsx)</b>에서 글자 데이터만 추출해 부서 허브 시트 맨 아래에 일괄 추가합니다.<br>
+        • 본물량·대체배정 건은 <b>부서 공용 캘린더와 알람(전날 17:00·당일 08:30)</b>까지 자동 등록됩니다.
+      </div>
+      <div style="display:flex; gap:6px; margin-bottom:8px;">
+        <button type="button" style="margin:0; flex:1; background:#16325c; padding:9px 8px; font-size:12px;" onclick="downloadDeptExcelTemplate()">📥 표준 엑셀 양식 내려받기 (.xlsx)</button>
+      </div>
+      <label style="margin-top:0;">업로드할 엑셀 파일 선택 (.xlsx)</label>
+      <input type="file" id="deptExcelFileInput" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="margin-top:4px; background:#f8fafc;" onchange="previewDeptExcelUpload(this)">
+
+      <div style="display:flex; flex-direction:column; gap:5px; margin-top:8px; font-size:12px; color:#334155;">
+        <label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer; font-weight:600;">
+          <input type="checkbox" id="deptExcelSkipDupChk" checked style="width:auto; margin:0; min-height:auto;" onchange="refreshDeptExcelPreviewSummary()">
+          기존 일정과 중복(같은 테마·사업장명·예정일) 시 자동 건너뛰기
+        </label>
+        <label style="display:inline-flex; align-items:center; gap:6px; margin:0; cursor:pointer; font-weight:600;">
+          <input type="checkbox" id="deptExcelSyncCalChk" checked style="width:auto; margin:0; min-height:auto;">
+          본물량·대체배정 캘린더 일정 및 알람 자동 등록
+        </label>
+      </div>
+
+      <div id="deptExcelPreviewBox" class="dept-preview-box"></div>
+
+      <div id="deptExcelProgressWrap" class="dept-progress-wrap">
+        <div id="deptExcelProgressText" style="font-size:12px; font-weight:700; color:#1e40af;">업로드 준비 중...</div>
+        <div class="dept-progress-track">
+          <div id="deptExcelProgressFill" class="dept-progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="deptExcelUploadBtn" style="flex:1.4; background:#1d4ed8;" onclick="submitDeptExcelBulkUpload()" disabled>📤 허브에 일괄 업로드</button>
+        <button type="button" class="gray" style="flex:0.6;" onclick="closeDeptAddModal()">취소</button>
+      </div>
     </div>
   </div>
 </div>
@@ -3567,6 +4302,8 @@ function resetForm() {
   currentFines = [];
   editingFineIdx = null;
   seriousAccidentMode = false;
+  if (typeof resetPhotoGridState === 'function') resetPhotoGridState();
+  if (typeof activeDeptScheduleId !== 'undefined') activeDeptScheduleId = null;
   syncSeriousAccidentButtons();
   document.getElementById('editBanner').style.display = 'none';
   document.getElementById('company').value = '';
@@ -4222,10 +4959,29 @@ function initPhotoMarkCanvasEvents() {
 function applyPhotoMark() {
   if (!markTargetPreview) { closePhotoMarkModal(); return; }
   const canvas = document.getElementById('photoMarkCanvas');
-  markTargetPreview.src = canvas.toDataURL('image/jpeg', 0.82);
+  const markedUrl = canvas.toDataURL('image/jpeg', 0.82);
+  if (markTargetPreview._isDirectGridMark && markTargetPreview._gridIdx >= 0 && _photoGrid[markTargetPreview._gridIdx]) {
+    _photoGrid[markTargetPreview._gridIdx].dataUrl = markedUrl;
+    renderPhotoGridPanel();
+    const chImg = document.getElementById('photoChoiceImg');
+    if (chImg) chImg.src = markedUrl;
+    closePhotoMarkModal();
+    showToast('✏️ 사진 마킹이 반영되었습니다.');
+    return;
+  }
+  markTargetPreview.src = markedUrl;
   markTargetPreview.style.display = 'block';
   const vioDiv = markTargetPreview.closest('.vio');
-  if (vioDiv) updateVioSummary(vioDiv);
+  if (vioDiv) {
+    updateVioSummary(vioDiv);
+    if (_activeGridPhotoIdx >= 0 && vioDiv.parentElement && vioDiv.parentElement.id === 'activeVioSlot' && _photoGrid[_activeGridPhotoIdx]) {
+      _photoGrid[_activeGridPhotoIdx].dataUrl = markedUrl;
+      renderPhotoGridPanel();
+    }
+  } else if (markTargetPreview.classList && markTargetPreview.classList.contains('f-preview') && _activeGridFinePhotoIdx >= 0 && _photoGrid[_activeGridFinePhotoIdx]) {
+    _photoGrid[_activeGridFinePhotoIdx].dataUrl = markedUrl;
+    renderPhotoGridPanel();
+  }
   closePhotoMarkModal();
 }
 
@@ -4335,7 +5091,7 @@ function createVioElement(v, isCompleted = false, isCollapsed = false) {
     '<div class="vio-body">' +
       easyPanelHtml +
       '<div class="form-row-equal">' +
-        '<div><label>위반장소</label><input type="text" class="v-loc" placeholder="예: A동 2층 / 토공구간" value="' + esc(v.loc) + '"></div>' +
+        '<div><div class="loc-label-row"><label style="margin-top:0;">위반장소</label><button type="button" class="pin-loc-btn' + (pinLocationMode ? ' is-on' : '') + '" onclick="togglePinLocation(this)">📌 유지</button></div><input type="text" class="v-loc" placeholder="예: A동 2층 / 토공구간" value="' + esc(v.loc) + '"></div>' +
         '<div><label>위반 대상물 (키워드 검색)</label>' +
           '<div class="kw-search-row" style="margin-top:3px;">' +
             '<input type="text" class="v-target" placeholder="예: 사다리, 분전반" value="' + esc(v.target) + '">' +
@@ -4522,18 +5278,26 @@ function createVioElement(v, isCompleted = false, isCollapsed = false) {
 function commitAndNewVio() {
   const activeSlot = document.getElementById('activeVioSlot');
   const activeDiv = activeSlot.querySelector('.vio');
+  let carriedLoc = '';
   if (activeDiv) {
     const v = readVioRow(activeDiv);
     if (!v.loc && !v.target && !v.text && !v.law && !v.photo) {
       showAppAlert('현재 작성 중인 위반사항 내용을 먼저 입력한 뒤 추가해주세요.');
       return;
     }
+    if (pinLocationMode) carriedLoc = v.loc || '';
     if (v.law) bumpLawWeight(v.law, 1);
     const completedEl = createVioElement(v, true, true);
     document.getElementById('completedVioList').appendChild(completedEl);
+    if (_activeGridPhotoIdx >= 0 && _photoGrid[_activeGridPhotoIdx]) {
+      _photoGrid[_activeGridPhotoIdx].vioCount = (_photoGrid[_activeGridPhotoIdx].vioCount || 0) + 1;
+      _photoGrid[_activeGridPhotoIdx].skipped = false;
+      _activeGridPhotoIdx = -1;
+      renderPhotoGridPanel();
+    }
   }
   activeSlot.innerHTML = '';
-  activeSlot.appendChild(createVioElement({}, false, false));
+  activeSlot.appendChild(createVioElement(carriedLoc ? { loc: carriedLoc } : {}, false, false));
   renumber();
   showToast('✅ 위반사항이 추가되었습니다.');
 }
@@ -4978,6 +5742,16 @@ function saveFineFromModal(keepOpen = false) {
   }
   renderCompletedFines();
 
+  if (_activeGridFinePhotoIdx >= 0 && _photoGrid[_activeGridFinePhotoIdx]) {
+    _photoGrid[_activeGridFinePhotoIdx].fineCount = (_photoGrid[_activeGridFinePhotoIdx].fineCount || 0) + 1;
+    if (shouldLinkVio) {
+      _photoGrid[_activeGridFinePhotoIdx].vioCount = (_photoGrid[_activeGridFinePhotoIdx].vioCount || 0) + 1;
+    }
+    _photoGrid[_activeGridFinePhotoIdx].skipped = false;
+    if (!keepOpen) _activeGridFinePhotoIdx = -1;
+    renderPhotoGridPanel();
+  }
+
   if (shouldLinkVio) {
     const extraDetail = [];
     if (item.eduNames) extraDetail.push('대상 근로자: ' + item.eduNames);
@@ -5376,8 +6150,13 @@ function saveRecord() {
     list[editingIdx] = recordObj;
   }
   setRecords(list);
+  const completedSchId = activeDeptScheduleId;
   resetForm();
   showToast('💾 저장 완료! (위반 ' + vios.length + '건' + (fines.length ? ', 과태료 ' + fines.length + '건' : '') + ')');
+  if (completedSchId && typeof syncDeptScheduleStatus === 'function') {
+    const memo = '앱 완료 (위반 ' + vios.length + '건' + (fines.length ? ', 과태료 ' + fines.length + '건' : '') + ')';
+    syncDeptScheduleStatus(completedSchId, '완료', memo, true);
+  }
   showList();
 }
 
@@ -6358,6 +7137,7 @@ window.addEventListener('DOMContentLoaded', async function() {
   try { initIndustrySelectors(); } catch (e) { console.warn(e); }
   try { initPhotoMarkCanvasEvents(); } catch (e) { console.warn(e); }
   try { resetForm(); } catch (e) { console.warn(e); }
+  try { if (typeof initDeptHubOnLoad === 'function') initDeptHubOnLoad(); } catch (e) { console.warn(e); }
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     navigator.serviceWorker.register('./sw.js').catch(e => console.warn('SW 등록 생략:', e));
   }
@@ -7813,6 +8593,1760 @@ function saveRecordViosToFav(idx) {
     showToast('⭐ 리포트 위반 ' + added + '건 즐겨찾기 일괄 저장!' + (skipped > 0 ? ' (중복 ' + skipped + '건 제외)' : '') + ' · 총 ' + total + '건');
   } else {
     showToast('ℹ️ 이 리포트의 위반사항(' + incoming.length + '건)은 이미 모두 즐겨찾기에 등록되어 있습니다.');
+  }
+}
+
+
+// ==========================================
+// v1.0.13 (1) 다중사진 그리드 · 2지선다(위반/과태료) · 위반장소 유지(📌)
+// ==========================================
+let pinLocationMode = false;
+let _photoGrid = []; // [{ id, dataUrl, vioCount, fineCount, skipped }]
+let _photoGridCollapsed = false;
+let _choicePhotoIdx = -1;
+let _activeGridPhotoIdx = -1;
+let _activeGridFinePhotoIdx = -1;
+
+function togglePinLocation(btn) {
+  pinLocationMode = !pinLocationMode;
+  document.querySelectorAll('.pin-loc-btn').forEach(b => b.classList.toggle('is-on', pinLocationMode));
+  showToast(pinLocationMode ? '📌 위반장소 유지 ON (다음 건에도 장소 자동 입력)' : '📌 위반장소 유지 OFF');
+}
+
+function resetPhotoGridState() {
+  _photoGrid = [];
+  _photoGridCollapsed = false;
+  _choicePhotoIdx = -1;
+  _activeGridPhotoIdx = -1;
+  _activeGridFinePhotoIdx = -1;
+  renderPhotoGridPanel();
+}
+
+function compressGridImageFile(file, maxDim = 1000, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.onerror = reject;
+      img.src = ev.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function handlePhotoGridUpload(inp) {
+  const files = Array.from((inp && inp.files) || []);
+  if (files.length === 0) return;
+  const total = files.length;
+  let added = 0;
+  for (let i = 0; i < total; i++) {
+    showToast('📸 사진 압축 중... (' + (i + 1) + ' / ' + total + '장)');
+    try {
+      const dataUrl = await compressGridImageFile(files[i], 1000, 0.78);
+      _photoGrid.push({
+        id: 'PG-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        dataUrl,
+        vioCount: 0,
+        fineCount: 0,
+        skipped: false
+      });
+      added++;
+    } catch (e) {}
+  }
+  inp.value = '';
+  _photoGridCollapsed = false;
+  renderPhotoGridPanel();
+  if (added > 0) {
+    showToast('📸 사진 ' + added + '장 업로드 완료! 사진을 눌러 위반/과태료를 선택하세요.');
+  }
+}
+
+function togglePhotoGridCollapse() {
+  _photoGridCollapsed = !_photoGridCollapsed;
+  renderPhotoGridPanel();
+}
+
+function clearPhotoGridAll() {
+  if (_photoGrid.length === 0) return;
+  if (!confirm('올린 사진 대기열(' + _photoGrid.length + '장)을 비울까요?\n(이미 추가된 위반사항·과태료의 사진은 유지됩니다.)')) return;
+  resetPhotoGridState();
+}
+
+function renderPhotoGridPanel() {
+  const panel = document.getElementById('photoGridPanel');
+  const trigBtn = document.getElementById('btnPhotoGridTrigger');
+  if (trigBtn) {
+    if (_photoGrid.length > 0) {
+      const remain = _photoGrid.filter(p => !p.skipped && p.vioCount === 0 && p.fineCount === 0).length;
+      trigBtn.textContent = '📸 사진 추가 (' + _photoGrid.length + '장' + (remain > 0 ? '·미입력 ' + remain : '') + ')';
+      trigBtn.classList.add('has-photos');
+    } else {
+      trigBtn.textContent = '📸 사진 일괄';
+      trigBtn.classList.remove('has-photos');
+    }
+  }
+  if (!panel) return;
+  if (_photoGrid.length === 0) {
+    panel.style.display = 'none';
+    panel.innerHTML = '';
+    return;
+  }
+  panel.style.display = 'block';
+  const remainCnt = _photoGrid.filter(p => !p.skipped && p.vioCount === 0 && p.fineCount === 0).length;
+
+  let htmlStr =
+    '<div class="pg-head">' +
+      '<span class="pg-head-title">📸 올린 사진 (' + _photoGrid.length + '장 · 미입력 ' + remainCnt + '장)</span>' +
+      '<div class="pg-head-btns">' +
+        '<button type="button" class="toggle-fold" style="font-size:11px; padding:3px 7px;" onclick="togglePhotoGridCollapse()">' + (_photoGridCollapsed ? '펼치기 ▾' : '접기 ▴') + '</button>' +
+        '<button type="button" class="toggle-fold" style="font-size:11px; padding:3px 7px; color:#dc2626;" onclick="clearPhotoGridAll()">비우기</button>' +
+      '</div>' +
+    '</div>';
+
+  if (!_photoGridCollapsed) {
+    htmlStr += '<div class="pg-grid">' + _photoGrid.map((p, idx) => {
+      const used = (p.vioCount > 0 || p.fineCount > 0);
+      const isActive = (idx === _activeGridPhotoIdx);
+      const cls = 'pg-card' + (used ? ' is-used' : '') + (isActive ? ' is-active' : '') + (p.skipped ? ' is-skipped' : '');
+      const badges = [];
+      if (p.vioCount > 0) badges.push('<span class="pg-b is-vio">위반 ' + p.vioCount + '</span>');
+      if (p.fineCount > 0) badges.push('<span class="pg-b is-fine">과태료 ' + p.fineCount + '</span>');
+      if (p.skipped) badges.push('<span class="pg-b is-skip">제외</span>');
+      return (
+        '<div class="' + cls + '" onclick="openPhotoChoiceModal(' + idx + ')">' +
+          '<img src="' + p.dataUrl + '" alt="사진' + (idx + 1) + '">' +
+          '<span class="pg-num">#' + (idx + 1) + '</span>' +
+          '<div class="pg-badges">' + badges.join('') + '</div>' +
+        '</div>'
+      );
+    }).join('') + '</div>' +
+    '<div style="font-size:11px; color:#475569; margin-top:5px;">※ 사진을 누르면 <b>위반사항 / 과태료</b> 중 선택해 기존 입력창으로 바로 연결됩니다.</div>';
+  }
+  panel.innerHTML = htmlStr;
+}
+
+function openPhotoChoiceModal(idx) {
+  const p = _photoGrid[idx];
+  if (!p) return;
+  _choicePhotoIdx = idx;
+  document.getElementById('photoChoiceTitle').textContent = '📸 사진 #' + (idx + 1) + ' 어디에 넣을까요?';
+  document.getElementById('photoChoiceImg').src = p.dataUrl;
+  const stParts = [];
+  if (p.vioCount > 0) stParts.push('위반사항 ' + p.vioCount + '건 등록됨');
+  if (p.fineCount > 0) stParts.push('과태료 ' + p.fineCount + '건 등록됨');
+  if (p.skipped) stParts.push('건너뛰기(제외) 상태');
+  document.getElementById('photoChoiceStatus').textContent = stParts.length ? ('현재 상태: ' + stParts.join(' · ')) : '아직 등록된 항목이 없습니다. 아래에서 선택하세요.';
+  const skipBtn = document.getElementById('btnToggleSkipGridPhoto');
+  if (skipBtn) skipBtn.textContent = p.skipped ? '↩ 제외 해제' : '⏭️ 건너뛰기';
+  document.getElementById('photoChoiceModal').style.display = 'block';
+}
+
+function closePhotoChoiceModal() {
+  document.getElementById('photoChoiceModal').style.display = 'none';
+}
+
+function useGridPhotoForVio() {
+  const idx = _choicePhotoIdx;
+  const p = _photoGrid[idx];
+  if (!p) return;
+  const activeDiv = document.querySelector('#activeVioSlot .vio');
+  if (activeDiv) {
+    const preview = activeDiv.querySelector('.v-preview');
+    if (preview) {
+      preview.src = p.dataUrl;
+      preview.style.display = 'block';
+      togglePhotoActionButtons(activeDiv, true);
+      updateVioSummary(activeDiv);
+    }
+  }
+  _activeGridPhotoIdx = idx;
+  closePhotoChoiceModal();
+  renderPhotoGridPanel();
+  const slot = document.getElementById('activeVioSlot');
+  if (slot && slot.scrollIntoView) slot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  showToast('✏️ 사진 #' + (idx + 1) + '이 위반사항 칸에 첨부되었습니다.');
+}
+
+function useGridPhotoForFine() {
+  const idx = _choicePhotoIdx;
+  const p = _photoGrid[idx];
+  if (!p) return;
+  _activeGridFinePhotoIdx = idx;
+  closePhotoChoiceModal();
+  openFineModal(null, null, null, false);
+  setTimeout(() => {
+    const fineDiv = document.querySelector('#fineModalBody .fine-item');
+    if (!fineDiv) return;
+    const preview = fineDiv.querySelector('.f-preview');
+    if (preview) {
+      preview.src = p.dataUrl;
+      preview.style.display = 'block';
+      const wrap = preview.closest('.photo-card-wrap');
+      if (wrap) wrap.classList.add('has-photo');
+    }
+  }, 30);
+  showToast('💰 사진 #' + (idx + 1) + '이 과태료 증빙 사진으로 첨부되었습니다.');
+}
+
+function markGridPhotoDirectly() {
+  const idx = _choicePhotoIdx;
+  const p = _photoGrid[idx];
+  if (!p) return;
+  // Use existing photoMarkModal directly on a virtual target object
+  const fakePreview = { src: p.dataUrl, style: {}, _isDirectGridMark: true, _gridIdx: idx };
+  markTargetPreview = fakePreview;
+  markStrokes = [];
+  const img = new Image();
+  img.onload = function() {
+    markBaseImg = img;
+    const canvas = document.getElementById('photoMarkCanvas');
+    canvas.width = img.width;
+    canvas.height = img.height;
+    redrawPhotoMark();
+    setMarkTool('circle');
+    document.getElementById('photoMarkModal').style.display = 'block';
+  };
+  img.src = p.dataUrl;
+}
+
+function toggleSkipGridPhoto() {
+  const idx = _choicePhotoIdx;
+  if (!_photoGrid[idx]) return;
+  _photoGrid[idx].skipped = !_photoGrid[idx].skipped;
+  closePhotoChoiceModal();
+  renderPhotoGridPanel();
+  showToast(_photoGrid[idx].skipped ? '⏭️ 사진 #' + (idx + 1) + '을 건너뛰기 처리했습니다.' : '↩ 사진 #' + (idx + 1) + ' 제외를 해제했습니다.');
+}
+
+function deleteGridPhoto() {
+  const idx = _choicePhotoIdx;
+  if (!_photoGrid[idx]) return;
+  _photoGrid.splice(idx, 1);
+  if (_activeGridPhotoIdx === idx) _activeGridPhotoIdx = -1;
+  else if (_activeGridPhotoIdx > idx) _activeGridPhotoIdx--;
+  if (_activeGridFinePhotoIdx === idx) _activeGridFinePhotoIdx = -1;
+  else if (_activeGridFinePhotoIdx > idx) _activeGridFinePhotoIdx--;
+  closePhotoChoiceModal();
+  renderPhotoGridPanel();
+  showToast('🗑️ 사진이 대기열에서 제거되었습니다.');
+}
+
+// ==========================================
+// v1.0.13 (2) 부서 점검일정 · 엑셀 일괄 업로드 · 수정/삭제 · 현황 내려받기 · 공용 예비물량 허브
+// ==========================================
+const DEPT_HUB_KEY = 'patrol_dept_hub_v1';
+const DEPT_CACHE_KEY = 'patrol_dept_cache_v1';
+let _deptData = { themes: [], schedules: [], lastSync: '' };
+let _deptTab = 'mine';
+let activeDeptScheduleId = null;
+let _pendingExcelBulk = null; // { fileName, themes: [], schedules: [] }
+let _deptBulkBusy = false;
+
+function getLocalDateStr(d = new Date()) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + day;
+}
+
+function getDeptHubConfig() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(DEPT_HUB_KEY) || 'null');
+    if (raw && typeof raw === 'object') return raw;
+  } catch (e) {}
+  return { deptName: '', myName: '', scriptUrl: '', token: '', calUrl: '' };
+}
+
+function setDeptHubConfig(cfg) {
+  try { localStorage.setItem(DEPT_HUB_KEY, JSON.stringify(cfg)); } catch (e) {}
+}
+
+function loadDeptCache() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(DEPT_CACHE_KEY) || 'null');
+    if (raw && Array.isArray(raw.schedules)) {
+      _deptData = raw;
+      return;
+    }
+  } catch (e) {}
+  _deptData = { themes: [], schedules: [], lastSync: '' };
+}
+
+function saveDeptCache(data) {
+  _deptData = {
+    themes: Array.isArray(data.themes) ? data.themes : [],
+    schedules: Array.isArray(data.schedules) ? data.schedules : [],
+    lastSync: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
+  };
+  try { localStorage.setItem(DEPT_CACHE_KEY, JSON.stringify(_deptData)); } catch (e) {}
+}
+
+function initDeptHubOnLoad() {
+  loadDeptCache();
+  checkIncomingDeptHubHash();
+  const cfg = getDeptHubConfig();
+  if (cfg.scriptUrl) {
+    renderDeptBanner();
+    syncDeptHubData(false);
+  } else {
+    renderDeptBanner();
+  }
+}
+
+function checkIncomingDeptHubHash() {
+  const hash = window.location.hash || '';
+  if (!hash.startsWith('#deptHub=')) return;
+  try {
+    const raw = hash.slice(9);
+    const payload = decodeShareObj(raw);
+    if (!payload || !payload.scriptUrl) return;
+    try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+
+    const titleEl = document.getElementById('importShareTitle');
+    const descEl = document.getElementById('importShareDesc');
+    const actEl = document.getElementById('importShareActions');
+    titleEl.textContent = '📅 부서 점검일정 허브 초대 도착';
+    descEl.innerHTML =
+      '<b>' + esc(payload.deptName || '우리 부서') + '</b> 일정 허브 초대 링크입니다.<br>' +
+      '연결하면 부서 점검 일정, 테마·세부 지시사항, 공용 예비물량이 자동으로 동기화됩니다.<br><br>' +
+      '<label style="margin-top:0;">내 이름 (담당자 필터·예비물량 선점용)</label>' +
+      '<input type="text" id="inviteMyNameInput" placeholder="예: 홍길동" value="' + esc(getDeptHubConfig().myName || (document.getElementById('inspector') ? document.getElementById('inspector').value : '')) + '">';
+
+    window._pendingDeptInvite = payload;
+    actEl.innerHTML =
+      '<button type="button" style="flex:1.3; background:#16325c;" onclick="acceptDeptHubInvite()">✓ 부서 일정 연결하기</button>' +
+      '<button type="button" class="gray" style="flex:0.7;" onclick="closeImportShareModal()">닫기</button>';
+    document.getElementById('importShareModal').style.display = 'block';
+  } catch (e) {
+    console.warn('deptHub hash parse err:', e);
+  }
+}
+
+function acceptDeptHubInvite() {
+  const p = window._pendingDeptInvite;
+  if (!p) return;
+  const myNameInp = document.getElementById('inviteMyNameInput');
+  const myName = myNameInp ? myNameInp.value.trim() : '';
+  setDeptHubConfig({
+    deptName: p.deptName || '',
+    myName: myName,
+    scriptUrl: p.scriptUrl || '',
+    token: p.token || '',
+    calUrl: p.calUrl || ''
+  });
+  if (myName && document.getElementById('inspector') && !document.getElementById('inspector').value) {
+    document.getElementById('inspector').value = myName;
+  }
+  closeImportShareModal();
+  showToast('📅 ' + (p.deptName || '부서') + ' 일정 허브가 연결되었습니다!');
+  syncDeptHubData(true);
+  if (p.calUrl) {
+    setTimeout(() => {
+      if (confirm('자동 알람을 받으려면 부서 공용 캘린더를 구독해 두세요.\n지금 바로 캘린더 구독 화면을 열까요?')) {
+        window.open(p.calUrl, '_blank');
+      }
+    }, 500);
+  }
+}
+
+async function deptHubGet(action, cfgOverride = null) {
+  const cfg = cfgOverride || getDeptHubConfig();
+  if (!cfg.scriptUrl) throw new Error('Apps Script 웹앱 URL이 설정되지 않았습니다.');
+  const sep = cfg.scriptUrl.includes('?') ? '&' : '?';
+  const url = cfg.scriptUrl.trim() + sep + 'action=' + encodeURIComponent(action) + '&token=' + encodeURIComponent(cfg.token || '');
+  const resp = await fetch(url, { method: 'GET' });
+  const data = await resp.json();
+  if (!data || data.ok === false) throw new Error((data && data.error) || '서버 응답 오류');
+  return data;
+}
+
+async function deptHubPost(action, bodyObj = {}) {
+  const cfg = getDeptHubConfig();
+  if (!cfg.scriptUrl) throw new Error('Apps Script 웹앱 URL이 설정되지 않았습니다.');
+  const payload = Object.assign({}, bodyObj, { action, token: cfg.token || '' });
+  const resp = await fetch(cfg.scriptUrl.trim(), {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+  const data = await resp.json();
+  if (!data) throw new Error('응답이 비어 있습니다.');
+  return data;
+}
+
+async function syncDeptHubData(showMsg = false) {
+  const cfg = getDeptHubConfig();
+  if (!cfg.scriptUrl) {
+    renderDeptBanner();
+    return;
+  }
+  if (showMsg) showToast('🔄 부서 최신 일정 불러오는 중...');
+  try {
+    const data = await deptHubGet('getAll');
+    saveDeptCache(data);
+    renderDeptBanner();
+    if (document.getElementById('deptScheduleModal').style.display === 'block') {
+      populateDeptThemeSelect();
+      renderDeptScheduleList();
+    }
+    if (showMsg) showToast('✅ 부서 일정 동기화 완료! (' + _deptData.schedules.length + '건)');
+  } catch (err) {
+    renderDeptBanner();
+    if (showMsg) showAppAlert('부서 일정 동기화 실패:\n' + (err && err.message ? err.message : String(err)) + '\n\n(오프라인 상태라면 마지막으로 불러온 일정이 유지됩니다.)');
+  }
+}
+
+function renderDeptBanner() {
+  const banner = document.getElementById('deptScheduleBanner');
+  const txtEl = document.getElementById('deptBannerText');
+  if (!banner || !txtEl) return;
+  const cfg = getDeptHubConfig();
+  if (!cfg.scriptUrl) {
+    banner.style.display = 'none';
+    return;
+  }
+  banner.style.display = 'flex';
+  const today = getLocalDateStr();
+  const myName = (cfg.myName || '').trim();
+  const pendingAll = (_deptData.schedules || []).filter(s => s.status === '예정');
+  const myPending = myName ? pendingAll.filter(s => (s.inspector || '').includes(myName)) : pendingAll;
+  const todayCnt = myPending.filter(s => s.date === today).length;
+  const reserveCnt = (_deptData.schedules || []).filter(s => s.status === '예비대기' || s.type === '예비물량').length;
+  txtEl.innerHTML =
+    '📅 <b>' + esc(cfg.deptName || '우리 부서') + '</b> · ' +
+    (todayCnt > 0 ? ('오늘 예정 <b>' + todayCnt + '건</b> · ') : '') +
+    (myName ? (esc(myName) + '님 예정 <b>' + myPending.length + '건</b>') : ('예정 <b>' + pendingAll.length + '건</b>')) +
+    ' · 예비 <b>' + reserveCnt + '건</b>';
+}
+
+function openDeptHubSettingsModal() {
+  const cfg = getDeptHubConfig();
+  document.getElementById('deptNameInput').value = cfg.deptName || '';
+  document.getElementById('deptMyNameInput').value = cfg.myName || (document.getElementById('inspector') ? document.getElementById('inspector').value : '');
+  document.getElementById('deptScriptUrlInput').value = cfg.scriptUrl || '';
+  document.getElementById('deptTokenInput').value = cfg.token || 'dept-2026';
+  document.getElementById('deptCalUrlInput').value = cfg.calUrl || '';
+  const box = document.getElementById('deptTestBox');
+  if (box) box.style.display = 'none';
+  document.getElementById('deptHubSettingsModal').style.display = 'block';
+}
+
+function closeDeptHubSettingsModal() {
+  document.getElementById('deptHubSettingsModal').style.display = 'none';
+}
+
+async function testDeptHubConnection() {
+  const cfg = {
+    scriptUrl: document.getElementById('deptScriptUrlInput').value.trim(),
+    token: document.getElementById('deptTokenInput').value.trim()
+  };
+  const box = document.getElementById('deptTestBox');
+  box.style.display = 'block';
+  box.style.background = '#eff6ff';
+  box.style.color = '#1e40af';
+  box.style.border = '1px solid #bfdbfe';
+  box.textContent = '🔌 구글 시트 허브 연결 확인 중...';
+  try {
+    const res = await deptHubGet('ping', cfg);
+    box.style.background = '#ecfdf5';
+    box.style.color = '#065f46';
+    box.style.border = '1px solid #6ee7b7';
+    box.textContent = '✅ 연결 성공! (' + (res.message || '정상') + ')';
+  } catch (err) {
+    box.style.background = '#fef2f2';
+    box.style.color = '#991b1b';
+    box.style.border = '1px solid #fca5a5';
+    box.textContent = '❌ 연결 실패: ' + (err && err.message ? err.message : String(err));
+  }
+}
+
+function saveDeptHubSettings() {
+  const cfg = {
+    deptName: document.getElementById('deptNameInput').value.trim(),
+    myName: document.getElementById('deptMyNameInput').value.trim(),
+    scriptUrl: document.getElementById('deptScriptUrlInput').value.trim(),
+    token: document.getElementById('deptTokenInput').value.trim(),
+    calUrl: document.getElementById('deptCalUrlInput').value.trim()
+  };
+  setDeptHubConfig(cfg);
+  if (cfg.myName && document.getElementById('inspector') && !document.getElementById('inspector').value) {
+    document.getElementById('inspector').value = cfg.myName;
+  }
+  closeDeptHubSettingsModal();
+  renderDeptBanner();
+  if (cfg.scriptUrl) {
+    syncDeptHubData(true);
+  } else {
+    showToast('⚙️ 부서 설정이 저장되었습니다.');
+  }
+}
+
+function disconnectDeptHub() {
+  if (!confirm('현재 연결된 부서 일정 허브를 해제할까요?\n(내 스마트폰에 저장된 점검기록은 유지됩니다.)')) return;
+  setDeptHubConfig({ deptName: '', myName: '', scriptUrl: '', token: '', calUrl: '' });
+  _deptData = { themes: [], schedules: [], lastSync: '' };
+  try { localStorage.removeItem(DEPT_CACHE_KEY); } catch (e) {}
+  closeDeptHubSettingsModal();
+  renderDeptBanner();
+  showToast('🔌 부서 일정 허브 연결이 해제되었습니다.');
+}
+
+async function copyDeptInviteLink() {
+  const deptName = document.getElementById('deptNameInput').value.trim() || '우리 부서';
+  const scriptUrl = document.getElementById('deptScriptUrlInput').value.trim();
+  const token = document.getElementById('deptTokenInput').value.trim();
+  const calUrl = document.getElementById('deptCalUrlInput').value.trim();
+  if (!scriptUrl) {
+    showAppAlert('먼저 3번 구글 Apps Script 웹앱 URL을 입력해 주세요.');
+    return;
+  }
+  const encoded = encodeShareObj({ deptName, scriptUrl, token, calUrl });
+  const base = window.location.origin + window.location.pathname;
+  const link = base + '#deptHub=' + encoded;
+  await copyTextToClipboard(link);
+  showToast('🔗 [' + deptName + '] 초대 링크가 복사되었습니다! 부서 단톡방에 붙여넣으세요.');
+}
+
+function openDeptCalendarSubscribe() {
+  const calUrl = document.getElementById('deptCalUrlInput').value.trim() || getDeptHubConfig().calUrl;
+  if (!calUrl) {
+    showAppAlert('5번 공용 캘린더 구독 URL이 입력되어 있지 않습니다.\n구글 캘린더 설정에서 [통합 → 공개 URL 또는 공유 링크]를 입력해 주세요.');
+    return;
+  }
+  window.open(calUrl, '_blank');
+}
+
+function openDeptScheduleModal() {
+  const cfg = getDeptHubConfig();
+  document.getElementById('deptScheduleModalTitle').textContent = '📅 ' + (cfg.deptName ? (cfg.deptName + ' 점검일정') : '부서 점검일정 · 공용 예비물량');
+  const hasUrl = !!(cfg.scriptUrl && cfg.scriptUrl.trim());
+  document.getElementById('deptNotConnectedBox').style.display = hasUrl ? 'none' : 'block';
+  document.getElementById('deptConnectedBody').style.display = hasUrl ? 'block' : 'none';
+  document.getElementById('deptScheduleModal').style.display = 'block';
+  if (hasUrl) {
+    populateDeptThemeSelect();
+    renderDeptScheduleList();
+    syncDeptHubData(false);
+  }
+}
+
+function closeDeptScheduleModal() {
+  document.getElementById('deptScheduleModal').style.display = 'none';
+}
+
+function populateDeptThemeSelect() {
+  const sel = document.getElementById('deptThemeSelect');
+  if (!sel) return;
+  const prevVal = sel.value;
+  const themes = [...(_deptData.themes || [])].reverse(); // 최신 차수가 맨 위
+  if (themes.length === 0) {
+    sel.innerHTML = '<option value="ALL">전체 일정 (등록된 테마 없음)</option>';
+    return;
+  }
+  sel.innerHTML =
+    themes.map(t => '<option value="' + esc(t.themeId) + '">[' + esc(t.themeId) + '] ' + esc(t.title) + (t.period ? ' (' + esc(t.period) + ')' : '') + '</option>').join('') +
+    '<option value="ALL">📁 전체 차수 모두 보기</option>';
+  if (prevVal && Array.from(sel.options).some(o => o.value === prevVal)) {
+    sel.value = prevVal;
+  }
+}
+
+function switchDeptTab(tab) {
+  _deptTab = tab;
+  document.getElementById('deptTabMine').classList.toggle('active', tab === 'mine');
+  document.getElementById('deptTabAll').classList.toggle('active', tab === 'all');
+  document.getElementById('deptTabReserve').classList.toggle('active', tab === 'reserve');
+  renderDeptScheduleList();
+}
+
+function getUnsyncedCalendarSchedules() {
+  return (_deptData.schedules || []).filter(s =>
+    s.type !== '예비물량' &&
+    s.status !== '예비대기' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(String(s.date || '').trim()) &&
+    !String(s.calEventId || '').trim()
+  );
+}
+
+function renderDeptScheduleList() {
+  const cfg = getDeptHubConfig();
+  const myName = (cfg.myName || '').trim();
+  const selTheme = document.getElementById('deptThemeSelect') ? document.getElementById('deptThemeSelect').value : 'ALL';
+  const allThemesChk = document.getElementById('deptAllThemesChk') && document.getElementById('deptAllThemesChk').checked;
+  const q = (document.getElementById('deptSearchInput') ? document.getElementById('deptSearchInput').value : '').trim().toLowerCase();
+
+  // 캘린더 미등록 건 배너 갱신
+  const unsynced = getUnsyncedCalendarSchedules();
+  const calBar = document.getElementById('deptCalSyncBar');
+  const calTxt = document.getElementById('deptCalSyncText');
+  if (calBar && calTxt) {
+    if (unsynced.length > 0) {
+      calBar.style.display = 'flex';
+      calTxt.innerHTML = '📅 캘린더 미등록 일정 <b>' + unsynced.length + '건</b> (시트 직접 입력분 등)';
+    } else {
+      calBar.style.display = 'none';
+    }
+  }
+
+  // 세부 지시사항 배너 갱신
+  const guideBox = document.getElementById('deptGuideDetails');
+  const guideTxt = document.getElementById('deptGuideText');
+  const activeThemeObj = (_deptData.themes || []).find(t => t.themeId === selTheme);
+  if (guideBox && guideTxt) {
+    if (activeThemeObj && activeThemeObj.guide && !allThemesChk) {
+      guideBox.style.display = 'block';
+      guideTxt.textContent = activeThemeObj.guide;
+    } else {
+      guideBox.style.display = 'none';
+    }
+  }
+
+  // 테마 필터링
+  const baseList = (_deptData.schedules || []).filter(s => {
+    if (allThemesChk || selTheme === 'ALL' || !selTheme) return true;
+    return (s.themeId || '') === selTheme;
+  });
+
+  const reserveList = baseList.filter(s => s.status === '예비대기' || s.type === '예비물량');
+  const assignedList = baseList.filter(s => s.status !== '예비대기' && s.type !== '예비물량');
+  const mineList = myName ? assignedList.filter(s => (s.inspector || '').includes(myName)) : assignedList;
+
+  document.getElementById('deptCntMine').textContent = mineList.length;
+  document.getElementById('deptCntAll').textContent = assignedList.length;
+  document.getElementById('deptCntReserve').textContent = reserveList.length;
+
+  const syncLine = document.getElementById('deptLastSyncLine');
+  if (syncLine) {
+    const doneCnt = assignedList.filter(s => s.status === '완료').length;
+    const closedCnt = assignedList.filter(s => s.status === '휴폐업').length;
+    syncLine.innerHTML =
+      '<span>진척: 완료 <b>' + doneCnt + '</b> / 전체 ' + assignedList.length + (closedCnt ? ' (휴폐업 ' + closedCnt + ')' : '') + '</span>' +
+      '<span>' + (_deptData.lastSync ? ('마지막 동기화 ' + _deptData.lastSync) : '') + '</span>';
+  }
+
+  let targetList = _deptTab === 'mine' ? mineList : (_deptTab === 'reserve' ? reserveList : assignedList);
+  if (q) {
+    targetList = targetList.filter(s => {
+      const hay = [s.company, s.address, s.major, s.sub, s.inspector, s.note, s.themeId, s.date].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  // 상태 정렬: 예정 -> 완료 -> 휴폐업
+  const rank = { '예정': 0, '예비대기': 0, '완료': 1, '휴폐업': 2 };
+  targetList.sort((a, b) => (rank[a.status] ?? 9) - (rank[b.status] ?? 9) || String(a.date || '').localeCompare(String(b.date || '')));
+
+  const listEl = document.getElementById('deptScheduleList');
+  if (!listEl) return;
+  if (targetList.length === 0) {
+    listEl.innerHTML = '<div class="bs-empty">표시할 사업장이 없습니다.' + (_deptTab === 'mine' && !myName ? '<br>(⚙️ 설정에서 내 이름을 입력하면 내 배정만 모아볼 수 있습니다.)' : '') + '</div>';
+    return;
+  }
+
+  listEl.innerHTML = targetList.map(s => {
+    const isRes = (s.status === '예비대기' || s.type === '예비물량');
+    const isDone = (s.status === '완료');
+    const isClosed = (s.status === '휴폐업');
+    const cardCls = 'dept-card' + (isDone ? ' is-done' : '') + (isClosed ? ' is-closed' : '') + (isRes ? ' is-reserve' : '');
+    const stCls = 'dept-status-pill ' + (isDone ? 'is-done' : (isClosed ? 'is-closed' : (isRes ? 'is-reserve' : 'is-pending')));
+    const indStr = [s.major, s.sub].filter(Boolean).join(' · ');
+    const sizeStr = [s.workers !== '' && s.workers != null ? (s.workers + '명') : '', s.cost !== '' && s.cost != null ? (s.cost + '억') : ''].filter(Boolean).join(' / ');
+    const safeIdAttr = esc(s.id).replace(/'/g, '&#39;');
+
+    const utilBtns =
+      '<div class="dept-card-util-btns">' +
+        '<button type="button" class="toggle-fold" onclick="openDeptEditModal(\'' + safeIdAttr + '\')">✏️ 수정</button>' +
+        '<button type="button" class="del" onclick="deleteDeptSchedule(\'' + safeIdAttr + '\')">🗑️</button>' +
+      '</div>';
+
+    let actionBtns = '';
+    if (isRes) {
+      actionBtns =
+        '<button type="button" style="background:#0284c7; flex:1;" onclick="claimReserveWorkplace(\'' + safeIdAttr + '\')">📥 내 배정으로 가져오기 (선점)</button>' +
+        utilBtns;
+    } else if (isDone || isClosed) {
+      actionBtns =
+        '<button type="button" style="background:#16325c;" onclick="startInspectionFromSchedule(\'' + safeIdAttr + '\')">▶ 점검 열기</button>' +
+        '<button type="button" class="toggle-fold" onclick="revertScheduleToPending(\'' + safeIdAttr + '\')">↩ 예정으로</button>' +
+        utilBtns;
+    } else {
+      actionBtns =
+        '<button type="button" style="background:#1d4ed8;" onclick="startInspectionFromSchedule(\'' + safeIdAttr + '\')">▶ 점검 시작</button>' +
+        '<button type="button" style="background:#0f766e;" onclick="markSchedulePaperDone(\'' + safeIdAttr + '\')">✓ 종이 완료</button>' +
+        '<button type="button" class="del" style="padding:6px 8px; font-size:11.5px;" onclick="markScheduleClosed(\'' + safeIdAttr + '\')">휴폐업</button>' +
+        utilBtns;
+    }
+
+    return (
+      '<div class="' + cardCls + '">' +
+        '<div class="dept-card-top">' +
+          '<div class="dept-co-name">' + esc(s.company) + (s.type === '대체배정' ? ' <span style="font-size:10.5px; color:#0369a1;">[대체]</span>' : '') + '</div>' +
+          '<span class="' + stCls + '">' + esc(s.status || '예정') + '</span>' +
+        '</div>' +
+        '<div class="dept-meta">' +
+          (s.date ? ('📅 ' + esc(s.date) + ' · ') : '') +
+          (s.inspector ? ('👤 ' + esc(s.inspector) + ' · ') : '') +
+          (s.themeId ? ('🏷️ ' + esc(s.themeId)) : '') +
+          (s.address ? ('<br>📍 ' + esc(s.address)) : '') +
+          (indStr || sizeStr ? ('<br>🏭 ' + esc(indStr || '-') + (sizeStr ? (' (' + esc(sizeStr) + ')') : '')) : '') +
+          (s.note ? ('<br>📝 ' + esc(s.note)) : '') +
+        '</div>' +
+        '<div class="dept-actions">' + actionBtns + '</div>' +
+      '</div>'
+    );
+  }).join('');
+}
+
+function startInspectionFromSchedule(schId) {
+  const s = (_deptData.schedules || []).find(x => x.id === schId);
+  if (!s) return;
+  resetForm();
+  activeDeptScheduleId = s.id;
+  document.getElementById('company').value = s.company || '';
+  if (document.getElementById('address')) document.getElementById('address').value = s.address || '';
+  if (s.workers !== '' && s.workers != null) document.getElementById('workers').value = s.workers;
+  const myName = getDeptHubConfig().myName || s.inspector || '';
+  document.getElementById('inspector').value = myName;
+  document.getElementById('date').value = s.date || getLocalDateStr();
+
+  // 업종·공종 자동 매칭
+  if (s.major && CHECKLIST_DB[s.major]) {
+    const subs = Object.keys(CHECKLIST_DB[s.major]);
+    const matchedSub =
+      subs.find(sub => sub === s.sub) ||
+      subs.find(sub => s.sub && (sub.includes(s.sub) || s.sub.includes(sub))) ||
+      subs[0];
+    if (matchedSub) {
+      selectedIndustries = [{ major: s.major, sub: matchedSub }];
+      renderSelectedIndustryChips();
+      syncConstructionCostUI();
+    }
+  }
+  if (s.cost !== '' && s.cost != null && document.getElementById('constructionCost')) {
+    document.getElementById('constructionCost').value = s.cost;
+  }
+  onWorkersInput();
+  closeDeptScheduleModal();
+  goInputStep(2);
+  showToast('▶ [' + s.company + '] 기본정보 자동 입력 완료! 바로 점검하세요.');
+}
+
+async function syncDeptScheduleStatus(schId, status, note, silent = false) {
+  try {
+    const res = await deptHubPost('updateStatus', { id: schId, status, note });
+    if (!res.ok) throw new Error(res.error || '상태 변경 실패');
+    saveDeptCache(res);
+    renderDeptBanner();
+    if (document.getElementById('deptScheduleModal').style.display === 'block') {
+      renderDeptScheduleList();
+    }
+    if (!silent) showToast('✅ 상태가 [' + status + ']로 반영되었습니다.');
+  } catch (err) {
+    if (!silent) showAppAlert('상태 반영 실패:\n' + (err && err.message ? err.message : String(err)));
+  }
+}
+
+function markSchedulePaperDone(schId) {
+  const s = (_deptData.schedules || []).find(x => x.id === schId);
+  if (!s) return;
+  const memo = prompt('[' + s.company + '] 종이 점검표 등 바로 완료 처리\n한 줄 메모를 입력하세요 (비워두면 "서면 완료"):', '종이 작성 완료');
+  if (memo === null) return;
+  syncDeptScheduleStatus(schId, '완료', memo.trim() || '서면 완료', false);
+}
+
+function revertScheduleToPending(schId) {
+  if (!confirm('이 사업장을 다시 [예정] 상태로 되돌릴까요?')) return;
+  syncDeptScheduleStatus(schId, '예정', '', false);
+}
+
+async function markScheduleClosed(schId) {
+  const s = (_deptData.schedules || []).find(x => x.id === schId);
+  if (!s) return;
+  const reason = prompt('[' + s.company + '] 휴폐업·점검불가 사유를 입력하세요:\n(예: 폐업, 휴업, 공정종료, 소재불명)', '휴폐업 확인');
+  if (reason === null) return;
+  await syncDeptScheduleStatus(schId, '휴폐업', reason.trim() || '휴폐업', false);
+  const resCnt = (_deptData.schedules || []).filter(x => x.status === '예비대기' || x.type === '예비물량').length;
+  if (resCnt > 0 && confirm('휴폐업 처리되었습니다.\n📦 공용 예비물량(' + resCnt + '건)에서 대체 사업장을 바로 가져올까요?')) {
+    switchDeptTab('reserve');
+  }
+}
+
+async function claimReserveWorkplace(schId) {
+  const s = (_deptData.schedules || []).find(x => x.id === schId);
+  if (!s) return;
+  const cfg = getDeptHubConfig();
+  let myName = (cfg.myName || '').trim();
+  if (!myName) {
+    myName = prompt('배정받을 본인 성명을 입력하세요:', document.getElementById('inspector') ? document.getElementById('inspector').value : '');
+    if (!myName || !myName.trim()) return;
+    cfg.myName = myName.trim();
+    setDeptHubConfig(cfg);
+  }
+  const today = getLocalDateStr();
+  if (!confirm('[' + s.company + ']을(를) ' + myName + '님 배정(' + today + ')으로 가져올까요?')) return;
+
+  showToast('🔒 공용 예비물량 선점 요청 중...');
+  try {
+    const res = await deptHubPost('claimReserve', {
+      id: schId,
+      inspector: myName,
+      date: today,
+      note: '공용 예비물량 대체배정'
+    });
+    if (res.themes || res.schedules) {
+      saveDeptCache(res);
+      renderDeptBanner();
+      renderDeptScheduleList();
+    }
+    if (!res.ok) {
+      showAppAlert('⚠️ ' + (res.error || '예비물량 선점에 실패했습니다.'));
+      return;
+    }
+    switchDeptTab('mine');
+    showToast('✅ [' + s.company + ']이 내 배정으로 선점되었습니다!');
+  } catch (err) {
+    showAppAlert('예비물량 선점 오류:\n' + (err && err.message ? err.message : String(err)));
+  }
+}
+
+// ==========================================
+// 일정 추가 · 수정 · 삭제 · 테마 편집
+// ==========================================
+function populateDeptAddIndustrySelects(selectedMajor = '', selectedSub = '') {
+  const majSel = document.getElementById('deptAddMajorSel');
+  if (!majSel) return;
+  const majors = Object.keys(CHECKLIST_DB || {});
+  let mOpts = '<option value="">(선택 안 함)</option>' +
+    majors.map(m => '<option value="' + esc(m) + '">' + esc(m) + '</option>').join('');
+  if (selectedMajor && !majors.includes(selectedMajor)) {
+    mOpts += '<option value="' + esc(selectedMajor) + '">' + esc(selectedMajor) + '</option>';
+  }
+  majSel.innerHTML = mOpts;
+  majSel.value = selectedMajor || '';
+  onDeptAddMajorChange(selectedSub);
+}
+
+function onDeptAddMajorChange(selectedSub = '') {
+  const maj = document.getElementById('deptAddMajorSel') ? document.getElementById('deptAddMajorSel').value : '';
+  const subSel = document.getElementById('deptAddSubSel');
+  if (!subSel) return;
+  const subs = (maj && CHECKLIST_DB[maj]) ? Object.keys(CHECKLIST_DB[maj]) : [];
+  let sOpts = '<option value="">(선택 안 함)</option>' +
+    subs.map(s => '<option value="' + esc(s) + '">' + esc(s) + '</option>').join('');
+  if (selectedSub && !subs.includes(selectedSub)) {
+    sOpts += '<option value="' + esc(selectedSub) + '">' + esc(selectedSub) + '</option>';
+  }
+  subSel.innerHTML = sOpts;
+  subSel.value = selectedSub || '';
+}
+
+function populateDeptAddThemePresets() {
+  const themes = [...(_deptData.themes || [])].reverse();
+  const sel = document.getElementById('deptAddThemeSel');
+  if (sel) {
+    sel.innerHTML = themes.length
+      ? themes.map(t => '<option value="' + esc(t.themeId) + '">[' + esc(t.themeId) + '] ' + esc(t.title) + '</option>').join('') + '<option value="">(테마 미지정)</option>'
+      : '<option value="">(등록된 테마 없음)</option>';
+    const curTheme = document.getElementById('deptThemeSelect') ? document.getElementById('deptThemeSelect').value : '';
+    if (curTheme && curTheme !== 'ALL' && Array.from(sel.options).some(o => o.value === curTheme)) {
+      sel.value = curTheme;
+    }
+  }
+  const presetSel = document.getElementById('deptEditThemePresetSel');
+  if (presetSel) {
+    presetSel.innerHTML = '<option value="">+ 새 점검 테마 작성</option>' +
+      themes.map(t => '<option value="' + esc(t.themeId) + '">✏️ [' + esc(t.themeId) + '] ' + esc(t.title) + '</option>').join('');
+    presetSel.value = '';
+    onDeptEditThemePresetChange();
+  }
+}
+
+function onDeptEditThemePresetChange() {
+  const val = document.getElementById('deptEditThemePresetSel') ? document.getElementById('deptEditThemePresetSel').value : '';
+  const t = (_deptData.themes || []).find(x => x.themeId === val);
+  if (t) {
+    document.getElementById('deptNewThemeId').value = t.themeId || '';
+    document.getElementById('deptNewThemePeriod').value = t.period || '';
+    document.getElementById('deptNewThemeTitle').value = t.title || '';
+    document.getElementById('deptNewThemeGuide').value = t.guide || '';
+  } else {
+    document.getElementById('deptNewThemeId').value = '';
+    document.getElementById('deptNewThemePeriod').value = '';
+    document.getElementById('deptNewThemeTitle').value = '';
+    document.getElementById('deptNewThemeGuide').value = '';
+  }
+}
+
+function openDeptAddModal(initialTab = 'sch') {
+  populateDeptAddThemePresets();
+  populateDeptAddIndustrySelects('', '');
+
+  document.getElementById('deptEditSchId').value = '';
+  document.getElementById('deptAddModalTitle').textContent = '➕ 부서 일정 · 테마 · 엑셀 업로드';
+  document.getElementById('deptAddTabRow').style.display = 'grid';
+  document.getElementById('deptAddSchSubmitBtn').textContent = '✓ 시트·캘린더에 등록';
+  document.getElementById('deptEditSchDeleteBtn').style.display = 'none';
+
+  document.getElementById('deptAddCompany').value = '';
+  document.getElementById('deptAddAddress').value = '';
+  document.getElementById('deptAddInspector').value = getDeptHubConfig().myName || '';
+  document.getElementById('deptAddDate').value = getLocalDateStr();
+  document.getElementById('deptAddWorkers').value = '';
+  document.getElementById('deptAddCost').value = '';
+  document.getElementById('deptAddNote').value = '';
+  document.getElementById('deptAddTypeSel').value = '본물량';
+  document.getElementById('deptAddStatusSel').value = '예정';
+  onDeptAddTypeChange();
+
+  // 엑셀 탭 초기화
+  resetDeptExcelUploadUI();
+
+  switchDeptAddTab(initialTab || 'sch');
+  document.getElementById('deptAddModal').style.display = 'block';
+}
+
+function openDeptEditModal(schId) {
+  const s = (_deptData.schedules || []).find(x => x.id === schId);
+  if (!s) return;
+  populateDeptAddThemePresets();
+  populateDeptAddIndustrySelects(s.major || '', s.sub || '');
+
+  document.getElementById('deptEditSchId').value = s.id;
+  document.getElementById('deptAddModalTitle').textContent = '✏️ 사업장 일정 수정';
+  document.getElementById('deptAddTabRow').style.display = 'none';
+  document.getElementById('deptAddSchSubmitBtn').textContent = '✓ 수정 내용 저장';
+  document.getElementById('deptEditSchDeleteBtn').style.display = 'inline-block';
+
+  const tSel = document.getElementById('deptAddThemeSel');
+  if (s.themeId && !Array.from(tSel.options).some(o => o.value === s.themeId)) {
+    const opt = document.createElement('option');
+    opt.value = s.themeId;
+    opt.textContent = '[' + s.themeId + ']';
+    tSel.appendChild(opt);
+  }
+  tSel.value = s.themeId || '';
+  document.getElementById('deptAddTypeSel').value = s.type || '본물량';
+  document.getElementById('deptAddStatusSel').value = s.status || '예정';
+  document.getElementById('deptAddCompany').value = s.company || '';
+  document.getElementById('deptAddAddress').value = s.address || '';
+  document.getElementById('deptAddInspector').value = s.inspector || '';
+  document.getElementById('deptAddDate').value = s.date || '';
+  document.getElementById('deptAddWorkers').value = (s.workers !== '' && s.workers != null) ? s.workers : '';
+  document.getElementById('deptAddCost').value = (s.cost !== '' && s.cost != null) ? s.cost : '';
+  document.getElementById('deptAddNote').value = s.note || '';
+  onDeptAddTypeChange();
+
+  switchDeptAddTab('sch');
+  document.getElementById('deptAddModal').style.display = 'block';
+}
+
+function closeDeptAddModal() {
+  if (_deptBulkBusy) {
+    showToast('⏳ 엑셀 업로드가 진행 중입니다. 잠시만 기다려 주세요.');
+    return;
+  }
+  document.getElementById('deptAddModal').style.display = 'none';
+}
+
+function switchDeptAddTab(tab) {
+  document.getElementById('deptAddSchPanel').style.display = (tab === 'sch') ? 'block' : 'none';
+  document.getElementById('deptAddThemePanel').style.display = (tab === 'theme') ? 'block' : 'none';
+  document.getElementById('deptAddExcelPanel').style.display = (tab === 'excel') ? 'block' : 'none';
+  document.getElementById('deptAddTabSch').classList.toggle('active', tab === 'sch');
+  document.getElementById('deptAddTabTheme').classList.toggle('active', tab === 'theme');
+  document.getElementById('deptAddTabExcel').classList.toggle('active', tab === 'excel');
+}
+
+function onDeptAddTypeChange() {
+  const isRes = document.getElementById('deptAddTypeSel').value === '예비물량';
+  document.getElementById('deptAddAssignRow').style.display = isRes ? 'none' : 'grid';
+  const stSel = document.getElementById('deptAddStatusSel');
+  if (stSel) {
+    if (isRes) stSel.value = '예비대기';
+    else if (stSel.value === '예비대기') stSel.value = '예정';
+  }
+}
+
+async function submitDeptAddSchedule() {
+  const editId = (document.getElementById('deptEditSchId').value || '').trim();
+  const company = document.getElementById('deptAddCompany').value.trim();
+  if (!company) { showAppAlert('사업장명을 입력하세요.'); return; }
+  const payload = {
+    themeId: document.getElementById('deptAddThemeSel').value,
+    type: document.getElementById('deptAddTypeSel').value,
+    status: document.getElementById('deptAddStatusSel').value,
+    company,
+    address: document.getElementById('deptAddAddress').value.trim(),
+    major: document.getElementById('deptAddMajorSel').value,
+    sub: document.getElementById('deptAddSubSel').value,
+    inspector: document.getElementById('deptAddInspector').value.trim(),
+    date: document.getElementById('deptAddDate').value,
+    workers: document.getElementById('deptAddWorkers').value,
+    cost: document.getElementById('deptAddCost').value,
+    note: document.getElementById('deptAddNote').value.trim()
+  };
+  if (editId) payload.id = editId;
+
+  showToast(editId ? '📤 일정 수정 반영 중...' : '📤 시트·캘린더에 일정 등록 중...');
+  try {
+    const res = await deptHubPost(editId ? 'editSchedule' : 'addSchedule', payload);
+    if (!res.ok) throw new Error(res.error || (editId ? '수정 실패' : '등록 실패'));
+    saveDeptCache(res);
+    renderDeptBanner();
+    populateDeptThemeSelect();
+    renderDeptScheduleList();
+    closeDeptAddModal();
+    showToast(editId ? ('✅ [' + company + '] 일정이 수정되었습니다!') : ('✅ [' + company + '] 일정이 등록되었습니다!'));
+  } catch (err) {
+    const msg = (err && err.message) ? err.message : String(err);
+    if (editId && msg.includes('지원하지 않는 작업')) {
+      showAppAlert('수정 기능을 사용하려면 Apps Script를 v1.0.13 코드로 업데이트한 뒤 [배포 관리 → 새 버전]으로 재배포해 주세요.');
+    } else {
+      showAppAlert((editId ? '일정 수정 실패:\n' : '일정 등록 실패:\n') + msg);
+    }
+  }
+}
+
+async function deleteDeptSchedule(schId) {
+  const s = (_deptData.schedules || []).find(x => x.id === schId);
+  if (!s) return;
+  if (!confirm('[' + s.company + '] 일정을 부서 시트와 공유 캘린더에서 삭제할까요?\n(삭제 후 복구할 수 없습니다.)')) return;
+  showToast('🗑️ 일정 삭제 중...');
+  try {
+    const res = await deptHubPost('deleteSchedule', { id: schId });
+    if (!res.ok) throw new Error(res.error || '삭제 실패');
+    saveDeptCache(res);
+    renderDeptBanner();
+    populateDeptThemeSelect();
+    renderDeptScheduleList();
+    if (document.getElementById('deptAddModal').style.display === 'block') {
+      closeDeptAddModal();
+    }
+    showToast('🗑️ [' + s.company + '] 일정이 삭제되었습니다.');
+  } catch (err) {
+    const msg = (err && err.message) ? err.message : String(err);
+    if (msg.includes('지원하지 않는 작업')) {
+      showAppAlert('삭제 기능을 사용하려면 Apps Script를 v1.0.13 코드로 업데이트한 뒤 [배포 관리 → 새 버전]으로 재배포해 주세요.');
+    } else {
+      showAppAlert('일정 삭제 실패:\n' + msg);
+    }
+  }
+}
+
+function deleteCurrentEditingSchedule() {
+  const editId = (document.getElementById('deptEditSchId').value || '').trim();
+  if (editId) deleteDeptSchedule(editId);
+}
+
+async function submitDeptAddTheme() {
+  const title = document.getElementById('deptNewThemeTitle').value.trim();
+  if (!title) { showAppAlert('점검 테마 제목을 입력하세요.'); return; }
+  const payload = {
+    themeId: document.getElementById('deptNewThemeId').value.trim(),
+    title,
+    period: document.getElementById('deptNewThemePeriod').value.trim(),
+    guide: document.getElementById('deptNewThemeGuide').value.trim()
+  };
+  showToast('📤 점검 테마 저장 중...');
+  try {
+    const res = await deptHubPost('addTheme', payload);
+    if (!res.ok) throw new Error(res.error || '저장 실패');
+    saveDeptCache(res);
+    populateDeptThemeSelect();
+    if (res.themeId && document.getElementById('deptThemeSelect')) {
+      document.getElementById('deptThemeSelect').value = res.themeId;
+    }
+    renderDeptScheduleList();
+    closeDeptAddModal();
+    showToast(res.updated ? '✅ 기존 점검 테마가 수정되었습니다!' : '✅ 새 점검 테마가 추가되었습니다!');
+  } catch (err) {
+    showAppAlert('테마 저장 실패:\n' + (err && err.message ? err.message : String(err)));
+  }
+}
+
+// ==========================================
+// v1.0.13 엑셀(.xlsx) 양식 다운로드 · 일괄 업로드 · 현황 내려받기 · 캘린더 동기화
+// ==========================================
+function getExcelCellRawValue(cell) {
+  if (!cell) return '';
+  const v = cell.value;
+  if (v === null || v === undefined) return '';
+  if (v instanceof Date) return v;
+  if (typeof v === 'object') {
+    if (v.result !== undefined && v.result !== null) return v.result;
+    if (Array.isArray(v.richText)) return v.richText.map(r => r.text || '').join('');
+    if (v.text !== undefined) return v.text;
+    return '';
+  }
+  return v;
+}
+
+function getExcelCellText(cell) {
+  const v = getExcelCellRawValue(cell);
+  if (v instanceof Date) return normalizeExcelDateVal(v);
+  return String(v === null || v === undefined ? '' : v).trim();
+}
+
+function normalizeExcelDateVal(val) {
+  if (val === null || val === undefined || val === '') return '';
+  if (val instanceof Date && !isNaN(val.getTime())) {
+    // ExcelJS는 엑셀 날짜 셀을 UTC 00:00 기준으로 파싱하므로 UTC 연/월/일 추출이 정확함
+    const y = val.getUTCFullYear();
+    const m = String(val.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(val.getUTCDate()).padStart(2, '0');
+    return y + '-' + m + '-' + d;
+  }
+  if (typeof val === 'number' && val > 25000 && val < 80000) {
+    const dt = new Date(Math.round((val - 25569) * 86400 * 1000));
+    if (!isNaN(dt.getTime())) {
+      const y = dt.getUTCFullYear();
+      const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+      const d = String(dt.getUTCDate()).padStart(2, '0');
+      return y + '-' + m + '-' + d;
+    }
+  }
+  const s = String(val).trim();
+  let m = s.match(/^(\d{4})[-./년\s]+(\d{1,2})[-./월\s]+(\d{1,2})/);
+  if (m) {
+    return m[1] + '-' + ('0' + m[2]).slice(-2) + '-' + ('0' + m[3]).slice(-2);
+  }
+  m = s.match(/^(\d{4})(\d{2})(\d{2})$/);
+  if (m) {
+    return m[1] + '-' + m[2] + '-' + m[3];
+  }
+  return s;
+}
+
+function normalizeHeaderKey(str) {
+  return String(str || '').toLowerCase().replace(/[\s_\-()\[\]·]/g, '');
+}
+
+function buildHeaderColMap(ws, fieldAliases) {
+  const headerRow = ws.getRow(1);
+  const colCount = Math.max(headerRow.cellCount || 0, ws.columnCount || 0, 20);
+  const normHeaders = [];
+  for (let c = 1; c <= colCount; c++) {
+    normHeaders[c] = normalizeHeaderKey(getExcelCellText(headerRow.getCell(c)));
+  }
+  const map = {};
+  Object.keys(fieldAliases).forEach(field => {
+    const aliases = fieldAliases[field].map(normalizeHeaderKey);
+    let found = -1;
+    for (let c = 1; c <= colCount; c++) {
+      if (!normHeaders[c]) continue;
+      if (aliases.includes(normHeaders[c])) { found = c; break; }
+    }
+    if (found === -1) {
+      for (let c = 1; c <= colCount; c++) {
+        if (!normHeaders[c]) continue;
+        if (aliases.some(a => normHeaders[c].includes(a))) { found = c; break; }
+      }
+    }
+    map[field] = found;
+  });
+  return map;
+}
+
+function buildClientDupKey(s) {
+  return [
+    String(s.themeId || '').trim().toLowerCase(),
+    String(s.company || '').trim().toLowerCase().replace(/\s+/g, ''),
+    normalizeExcelDateVal(s.date)
+  ].join('|');
+}
+
+function resetDeptExcelUploadUI() {
+  _pendingExcelBulk = null;
+  const inp = document.getElementById('deptExcelFileInput');
+  if (inp) inp.value = '';
+  const prev = document.getElementById('deptExcelPreviewBox');
+  if (prev) { prev.style.display = 'none'; prev.innerHTML = ''; }
+  const prog = document.getElementById('deptExcelProgressWrap');
+  if (prog) prog.style.display = 'none';
+  const fill = document.getElementById('deptExcelProgressFill');
+  if (fill) fill.style.width = '0%';
+  const btn = document.getElementById('deptExcelUploadBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '📤 허브에 일괄 업로드'; }
+}
+
+async function previewDeptExcelUpload(inp) {
+  const file = inp && inp.files && inp.files[0];
+  if (!file) { resetDeptExcelUploadUI(); return; }
+  if (typeof ExcelJS === 'undefined') {
+    showAppAlert('엑셀 변환 도구(ExcelJS)가 로드되지 않았습니다. 인터넷 연결을 확인해 주세요.');
+    return;
+  }
+  const prev = document.getElementById('deptExcelPreviewBox');
+  prev.style.display = 'block';
+  prev.innerHTML = '⏳ 엑셀 파일 분석 중...';
+  try {
+    const buf = await file.arrayBuffer();
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(buf);
+
+    // 1. 테마_지시사항 시트 탐색
+    let themeWs = wb.worksheets.find(ws => ws.name.includes('테마') || ws.name.includes('지시'));
+    const parsedThemes = [];
+    if (themeWs) {
+      const tMap = buildHeaderColMap(themeWs, {
+        themeId: ['themeId', '테마코드', '차수코드', '코드'],
+        title: ['테마제목', '점검테마', '테마명', '제목', 'title'],
+        period: ['점검기간', '기간', 'period'],
+        guide: ['세부지시사항', '지시사항', '안내사항', '비고', 'guide']
+      });
+      const rCnt = themeWs.rowCount;
+      for (let r = 2; r <= rCnt; r++) {
+        const row = themeWs.getRow(r);
+        const themeId = tMap.themeId > 0 ? getExcelCellText(row.getCell(tMap.themeId)) : getExcelCellText(row.getCell(1));
+        const title = tMap.title > 0 ? getExcelCellText(row.getCell(tMap.title)) : getExcelCellText(row.getCell(2));
+        const period = tMap.period > 0 ? getExcelCellText(row.getCell(tMap.period)) : getExcelCellText(row.getCell(3));
+        const guide = tMap.guide > 0 ? getExcelCellText(row.getCell(tMap.guide)) : getExcelCellText(row.getCell(4));
+        if (!themeId && !title) continue;
+        parsedThemes.push({ themeId, title, period, guide });
+      }
+    }
+
+    // 2. 사업장_일정 시트 탐색
+    let schWs = wb.worksheets.find(ws => ws.name.includes('사업장') || ws.name.includes('일정'));
+    if (!schWs) {
+      schWs = wb.worksheets.find(ws => {
+        if (ws === themeWs || ws.name.includes('안내') || ws.name.includes('요약')) return false;
+        const m = buildHeaderColMap(ws, { company: ['사업장명', '회사명', '현장명', 'company'] });
+        return m.company > 0;
+      }) || wb.worksheets[0];
+    }
+
+    const parsedSchedules = [];
+    if (schWs) {
+      const sMap = buildHeaderColMap(schWs, {
+        id: ['id', '일정id', '고유id'],
+        themeId: ['themeId', '테마코드', '차수코드', '테마'],
+        type: ['물량구분', '구분', '물량', 'type'],
+        company: ['사업장명', '회사명', '현장명', '업체명', 'company'],
+        address: ['소재지', '주소', '현장주소', 'address'],
+        major: ['산업대분류', '대분류', '업종대분류', 'major'],
+        sub: ['세부공종', '세부업종', '공종', '업종', 'sub'],
+        workers: ['근로자수', '상시근로자수', '인원', 'workers'],
+        cost: ['공사금액억', '공사금액', 'cost'],
+        inspector: ['담당자', '점검자', '감독관', 'inspector'],
+        date: ['예정일', '점검예정일', '점검일자', '날짜', '일자', 'date'],
+        status: ['상태', '진행상태', 'status'],
+        note: ['비고', '메모', '특이사항', 'note']
+      });
+      if (sMap.company < 0) {
+        throw new Error('엑셀에서 [사업장명] 열을 찾지 못했습니다. 표준 엑셀 양식을 내려받아 사용해 주세요.');
+      }
+      const fallbackThemeId = parsedThemes.length > 0 ? parsedThemes[parsedThemes.length - 1].themeId : (
+        (document.getElementById('deptThemeSelect') && document.getElementById('deptThemeSelect').value !== 'ALL')
+          ? document.getElementById('deptThemeSelect').value : ''
+      );
+
+      const rCnt = schWs.rowCount;
+      for (let r = 2; r <= rCnt; r++) {
+        const row = schWs.getRow(r);
+        const company = getExcelCellText(row.getCell(sMap.company));
+        if (!company) continue;
+        const rawType = sMap.type > 0 ? getExcelCellText(row.getCell(sMap.type)) : '';
+        const rawStatus = sMap.status > 0 ? getExcelCellText(row.getCell(sMap.status)) : '';
+        let type = rawType || ((rawStatus === '예비대기') ? '예비물량' : '본물량');
+        const isRes = (type === '예비물량' || rawStatus === '예비대기');
+        if (isRes) type = '예비물량';
+
+        const dateStr = isRes ? '' : (sMap.date > 0 ? normalizeExcelDateVal(getExcelCellRawValue(row.getCell(sMap.date))) : '');
+        const workersRaw = sMap.workers > 0 ? getExcelCellText(row.getCell(sMap.workers)).replace(/,/g, '') : '';
+        const costRaw = sMap.cost > 0 ? getExcelCellText(row.getCell(sMap.cost)).replace(/,/g, '') : '';
+
+        parsedSchedules.push({
+          id: sMap.id > 0 ? getExcelCellText(row.getCell(sMap.id)) : '',
+          themeId: (sMap.themeId > 0 ? getExcelCellText(row.getCell(sMap.themeId)) : '') || fallbackThemeId,
+          type,
+          company,
+          address: sMap.address > 0 ? getExcelCellText(row.getCell(sMap.address)) : '',
+          major: sMap.major > 0 ? getExcelCellText(row.getCell(sMap.major)) : '',
+          sub: sMap.sub > 0 ? getExcelCellText(row.getCell(sMap.sub)) : '',
+          workers: workersRaw === '' || isNaN(Number(workersRaw)) ? '' : Number(workersRaw),
+          cost: costRaw === '' || isNaN(Number(costRaw)) ? '' : Number(costRaw),
+          inspector: isRes ? '' : (sMap.inspector > 0 ? getExcelCellText(row.getCell(sMap.inspector)) : ''),
+          date: dateStr,
+          status: isRes ? '예비대기' : (rawStatus || '예정'),
+          note: sMap.note > 0 ? getExcelCellText(row.getCell(sMap.note)) : ''
+        });
+      }
+    }
+
+    if (parsedThemes.length === 0 && parsedSchedules.length === 0) {
+      throw new Error('업로드할 테마 또는 사업장 일정 행이 없습니다.');
+    }
+
+    _pendingExcelBulk = {
+      fileName: file.name,
+      themes: parsedThemes,
+      schedules: parsedSchedules
+    };
+    refreshDeptExcelPreviewSummary();
+  } catch (err) {
+    _pendingExcelBulk = null;
+    prev.style.display = 'block';
+    prev.innerHTML = '<div style="color:#dc2626; font-weight:700;">❌ 엑셀 분석 실패: ' + esc(err && err.message ? err.message : String(err)) + '</div>';
+    const btn = document.getElementById('deptExcelUploadBtn');
+    if (btn) btn.disabled = true;
+  }
+}
+
+function refreshDeptExcelPreviewSummary() {
+  const prev = document.getElementById('deptExcelPreviewBox');
+  const btn = document.getElementById('deptExcelUploadBtn');
+  if (!_pendingExcelBulk || !prev) return;
+
+  const { fileName, themes, schedules } = _pendingExcelBulk;
+  const skipDup = Boolean(document.getElementById('deptExcelSkipDupChk') && document.getElementById('deptExcelSkipDupChk').checked);
+  const existingIds = new Set((_deptData.schedules || []).map(x => x.id));
+  const existingKeys = new Set((_deptData.schedules || []).map(x => buildClientDupKey(x)));
+
+  let dupCnt = 0;
+  let mainCnt = 0;
+  let resCnt = 0;
+  schedules.forEach(s => {
+    if (s.type === '예비물량') resCnt++;
+    else mainCnt++;
+    if ((s.id && existingIds.has(s.id)) || existingKeys.has(buildClientDupKey(s))) {
+      dupCnt++;
+    }
+  });
+
+  const sampleRows = schedules.slice(0, 5).map((s, idx) =>
+    '<tr>' +
+      '<td>' + (idx + 1) + '</td>' +
+      '<td>' + esc(s.themeId || '-') + '</td>' +
+      '<td>' + esc(s.type) + '</td>' +
+      '<td><b>' + esc(s.company) + '</b></td>' +
+      '<td>' + esc(s.inspector || '-') + '</td>' +
+      '<td>' + esc(s.date || '-') + '</td>' +
+    '</tr>'
+  ).join('');
+
+  prev.style.display = 'block';
+  prev.innerHTML =
+    '<div style="font-weight:800; color:#1e3a8a; margin-bottom:4px;">📄 ' + esc(fileName) + '</div>' +
+    '<div style="line-height:1.5;">' +
+      '• 테마·지시사항: <b>' + themes.length + '건</b><br>' +
+      '• 사업장 일정: 총 <b>' + schedules.length + '건</b> (본물량·대체 ' + mainCnt + '건 / 공용 예비 ' + resCnt + '건)' +
+      (dupCnt > 0 ? ('<br>• 기존 중복 감지: <b style="color:#b45309;">' + dupCnt + '건</b>' + (skipDup ? ' (업로드 시 자동 건너뜀)' : ' (중복 허용)')) : '') +
+    '</div>' +
+    (schedules.length > 0 ? (
+      '<div class="dept-preview-tbl-wrap">' +
+        '<table class="dept-preview-tbl">' +
+          '<thead><tr><th>#</th><th>테마</th><th>구분</th><th>사업장명</th><th>담당자</th><th>예정일</th></tr></thead>' +
+          '<tbody>' + sampleRows + '</tbody>' +
+        '</table>' +
+      '</div>' +
+      (schedules.length > 5 ? '<div style="font-size:10.5px; color:#64748b; margin-top:4px;">※ 상위 5건만 미리보기로 표시됩니다. (전체 ' + schedules.length + '건 전송)</div>' : '')
+    ) : '');
+
+  if (btn) {
+    btn.disabled = false;
+    btn.textContent = '📤 허브에 일괄 업로드 (' + schedules.length + '건)';
+  }
+}
+
+async function submitDeptExcelBulkUpload() {
+  if (!_pendingExcelBulk || _deptBulkBusy) return;
+  const cfg = getDeptHubConfig();
+  if (!cfg.scriptUrl) {
+    showAppAlert('먼저 부서 일정 허브(Apps Script 웹앱 URL)를 설정해 주세요.');
+    return;
+  }
+
+  const skipDuplicates = Boolean(document.getElementById('deptExcelSkipDupChk') && document.getElementById('deptExcelSkipDupChk').checked);
+  const syncCalendar = Boolean(document.getElementById('deptExcelSyncCalChk') && document.getElementById('deptExcelSyncCalChk').checked);
+  const { themes, schedules } = _pendingExcelBulk;
+
+  _deptBulkBusy = true;
+  const btn = document.getElementById('deptExcelUploadBtn');
+  const progWrap = document.getElementById('deptExcelProgressWrap');
+  const progText = document.getElementById('deptExcelProgressText');
+  const progFill = document.getElementById('deptExcelProgressFill');
+  if (btn) btn.disabled = true;
+  if (progWrap) progWrap.style.display = 'block';
+
+  const CHUNK_SIZE = 20;
+  const totalChunks = Math.max(1, Math.ceil(schedules.length / CHUNK_SIZE));
+  let totAddedThemes = 0, totUpdatedThemes = 0, totAddedSch = 0, totSkippedSch = 0, totCalSynced = 0, totCalErr = 0;
+  let lastFullData = null;
+
+  try {
+    for (let i = 0; i < totalChunks; i++) {
+      const slice = schedules.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+      const isLast = (i === totalChunks - 1);
+      const pct = Math.round((i / totalChunks) * 100);
+      if (progFill) progFill.style.width = Math.max(8, pct) + '%';
+      if (progText) {
+        progText.textContent = '📤 전송 중... (' + (i + 1) + ' / ' + totalChunks + ' 묶음 · ' +
+          Math.min((i + 1) * CHUNK_SIZE, schedules.length) + ' / ' + schedules.length + '건)';
+      }
+
+      const res = await deptHubPost('addSchedulesBulk', {
+        themes: i === 0 ? themes : [],
+        schedules: slice,
+        skipDuplicates,
+        syncCalendar,
+        skipDataReturn: !isLast
+      });
+      if (!res.ok) throw new Error(res.error || '일괄 업로드 실패');
+
+      totAddedThemes += (res.addedThemes || 0);
+      totUpdatedThemes += (res.updatedThemes || 0);
+      totAddedSch += (res.addedSchedules || 0);
+      totSkippedSch += (res.skippedSchedules || 0);
+      totCalSynced += (res.calendarSynced || 0);
+      totCalErr += (res.calendarErrors || 0);
+      if (res.themes || res.schedules) lastFullData = res;
+    }
+
+    if (progFill) progFill.style.width = '100%';
+    if (progText) progText.textContent = '✅ 업로드 완료!';
+
+    if (lastFullData) {
+      saveDeptCache(lastFullData);
+    } else {
+      await syncDeptHubData(false);
+    }
+    renderDeptBanner();
+    populateDeptThemeSelect();
+    if (themes.length > 0 && document.getElementById('deptThemeSelect')) {
+      const lastTid = themes[themes.length - 1].themeId;
+      if (lastTid && Array.from(document.getElementById('deptThemeSelect').options).some(o => o.value === lastTid)) {
+        document.getElementById('deptThemeSelect').value = lastTid;
+      }
+    }
+    renderDeptScheduleList();
+
+    _deptBulkBusy = false;
+    closeDeptAddModal();
+    showAppAlert(
+      '✅ 엑셀 일괄 업로드 완료!\n\n' +
+      '• 테마: 신규 ' + totAddedThemes + '건 / 수정 ' + totUpdatedThemes + '건\n' +
+      '• 사업장 일정: 등록 ' + totAddedSch + '건' + (totSkippedSch > 0 ? (' / 중복·빈행 제외 ' + totSkippedSch + '건') : '') + '\n' +
+      '• 공용 캘린더 알람: ' + totCalSynced + '건 자동 등록' + (totCalErr > 0 ? (' (오류 ' + totCalErr + '건)') : '')
+    );
+  } catch (err) {
+    _deptBulkBusy = false;
+    if (btn) btn.disabled = false;
+    const msg = (err && err.message) ? err.message : String(err);
+    if (msg.includes('지원하지 않는 작업')) {
+      showAppAlert('엑셀 일괄 업로드 기능을 쓰려면 구글 시트의 Apps Script를 v1.0.13 코드로 교체한 뒤 [배포 관리 → 새 버전]으로 재배포해 주세요.');
+    } else {
+      showAppAlert('엑셀 일괄 업로드 중 오류:\n' + msg + (totAddedSch > 0 ? ('\n\n(오류 직전까지 ' + totAddedSch + '건은 이미 등록되었으며, 중복 건너뛰기 옵션으로 재시도하면 이어서 올릴 수 있습니다.)') : ''));
+    }
+  }
+}
+
+async function syncMissingDeptCalendarEvents() {
+  const unsynced = getUnsyncedCalendarSchedules();
+  if (unsynced.length === 0) {
+    showToast('✅ 모든 배정 일정이 이미 캘린더에 등록되어 있습니다.');
+    return;
+  }
+  if (!confirm('캘린더에 아직 등록되지 않은 배정 일정 ' + unsynced.length + '건을 부서 공용 캘린더에 일괄 등록할까요?\n(전날 17:00, 당일 08:30 알람이 함께 설정됩니다.)')) return;
+
+  const btn = document.getElementById('deptCalSyncBtn');
+  if (btn) { btn.disabled = true; btn.textContent = '동기화 중...'; }
+
+  let totSynced = 0, totErr = 0;
+  const skipIds = [];
+  let guard = 0;
+
+  try {
+    while (guard < 25) {
+      guard++;
+      showToast('📅 캘린더 동기화 중... (누적 ' + totSynced + '건 완료)');
+      const res = await deptHubPost('syncMissingCalendarEvents', { maxBatch: 20, skipIds });
+      if (!res.ok) throw new Error(res.error || '캘린더 동기화 실패');
+      totSynced += (res.syncedCount || 0);
+      totErr += (res.errorCount || 0);
+      if (Array.isArray(res.failedIds)) res.failedIds.forEach(id => skipIds.push(id));
+      if (res.themes || res.schedules) saveDeptCache(res);
+      if (!res.remainingCount || res.remainingCount <= 0) break;
+    }
+    await syncDeptHubData(false);
+    renderDeptScheduleList();
+    showAppAlert('📅 캘린더 일괄 동기화 완료!\n• 신규 등록: ' + totSynced + '건' + (totErr > 0 ? ('\n• 실패: ' + totErr + '건 (날짜 형식 또는 캘린더 권한 확인 필요)') : ''));
+  } catch (err) {
+    const msg = (err && err.message) ? err.message : String(err);
+    if (msg.includes('지원하지 않는 작업')) {
+      showAppAlert('캘린더 일괄 동기화 기능을 쓰려면 Apps Script를 v1.0.13 코드로 교체한 뒤 [배포 관리 → 새 버전]으로 재배포해 주세요.');
+    } else {
+      showAppAlert('캘린더 동기화 실패:\n' + msg);
+    }
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '📅 지금 동기화'; }
+  }
+}
+
+async function downloadDeptExcelTemplate() {
+  if (typeof ExcelJS === 'undefined') {
+    showAppAlert('엑셀 변환 도구(ExcelJS)가 로드되지 않았습니다. 인터넷 연결을 확인해 주세요.');
+    return;
+  }
+  try {
+    const wb = new ExcelJS.Workbook();
+    wb.creator = '현장점검 보고 앱 v1.0.13';
+
+    const today = getLocalDateStr();
+    const curSelTheme = (document.getElementById('deptThemeSelect') && document.getElementById('deptThemeSelect').value !== 'ALL')
+      ? document.getElementById('deptThemeSelect').value : '';
+    const sampleThemeId = curSelTheme || (today.slice(0, 7) + '-1');
+    const existingThemeObj = (_deptData.themes || []).find(t => t.themeId === sampleThemeId);
+
+    // 1. 테마_지시사항
+    const wsT = wb.addWorksheet('테마_지시사항');
+    wsT.columns = [
+      { header: 'themeId', key: 'themeId', width: 16 },
+      { header: '테마제목', key: 'title', width: 34 },
+      { header: '점검기간', key: 'period', width: 24 },
+      { header: '세부지시사항', key: 'guide', width: 58 }
+    ];
+    wsT.addRow({
+      themeId: sampleThemeId,
+      title: existingThemeObj ? existingThemeObj.title : '점검 테마 제목 입력 (예: 1월 1차 취약사업장 점검)',
+      period: existingThemeObj ? existingThemeObj.period : (today + ' ~ '),
+      guide: existingThemeObj ? existingThemeObj.guide : '핵심 점검사항 및 현장 전달사항 입력'
+    });
+    wsT.getRow(1).eachCell(c => {
+      c.font = { name: 'Malgun Gothic', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+      c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A5F' } };
+      c.alignment = { horizontal: 'center', vertical: 'center' };
+    });
+    wsT.getRow(1).height = 24;
+    wsT.views = [{ state: 'frozen', ySplit: 1 }];
+
+    // 2. 사업장_일정
+    const wsS = wb.addWorksheet('사업장_일정');
+    wsS.columns = [
+      { header: 'id', key: 'id', width: 14 },
+      { header: 'themeId', key: 'themeId', width: 14 },
+      { header: '물량구분', key: 'type', width: 11 },
+      { header: '사업장명', key: 'company', width: 24 },
+      { header: '소재지', key: 'address', width: 28 },
+      { header: '산업대분류', key: 'major', width: 12 },
+      { header: '세부공종', key: 'sub', width: 32 },
+      { header: '근로자수', key: 'workers', width: 10 },
+      { header: '공사금액(억)', key: 'cost', width: 12 },
+      { header: '담당자', key: 'inspector', width: 11 },
+      { header: '예정일', key: 'date', width: 13 },
+      { header: '상태', key: 'status', width: 10 },
+      { header: '비고', key: 'note', width: 22 }
+    ];
+    wsS.addRow({
+      id: '', themeId: sampleThemeId, type: '본물량', company: '(주)샘플건설 현장',
+      address: '부산 사상구 ○○로 123', major: '건설업', sub: '[건축공사업] 철근콘크리트 골조공사',
+      workers: 25, cost: 35.5, inspector: getDeptHubConfig().myName || '홍길동',
+      date: today, status: '예정', note: ''
+    });
+    wsS.addRow({
+      id: '', themeId: sampleThemeId, type: '예비물량', company: '(주)샘플금속 공용예비',
+      address: '부산 북구 ○○산단 45', major: '제조업', sub: '[소재·금속] 금속제품·판금·제관 제조업',
+      workers: 18, cost: '', inspector: '', date: '', status: '예비대기', note: '부서 공용 예비물량'
+    });
+    wsS.getRow(1).eachCell(c => {
+      c.font = { name: 'Malgun Gothic', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+      c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F766E' } };
+      c.alignment = { horizontal: 'center', vertical: 'center' };
+    });
+    wsS.getRow(1).height = 24;
+    wsS.views = [{ state: 'frozen', xSplit: 3, ySplit: 1 }];
+
+    // 3. 작성안내
+    const wsG = wb.addWorksheet('작성안내');
+    wsG.columns = [
+      { header: '항목', key: 'k', width: 20 },
+      { header: '작성 및 업로드 안내', key: 'v', width: 72 }
+    ];
+    [
+      ['업로드 방법', '현장점검 앱 [📅 부서 점검일정 → 📤 엑셀 업로드]에서 이 파일을 선택하면 시트와 캘린더에 자동 반영됩니다.'],
+      ['A열(id)', '새로 등록하는 사업장은 비워두세요. 업로드 시 고유 ID가 자동 부여됩니다.'],
+      ['본물량 vs 예비물량', '본물량은 담당자·예정일(YYYY-MM-DD) 입력 시 캘린더 알람이 자동 생성되며, 예비물량은 담당자·예정일을 비워두면 부서 공용 예비 풀에 들어갑니다.'],
+      ['중복 방지', '같은 themeId + 사업장명 + 예정일은 업로드 시 자동 건너뛰기 옵션으로 중복을 막을 수 있습니다.']
+    ].forEach(pair => wsG.addRow({ k: pair[0], v: pair[1] }));
+    wsG.getRow(1).eachCell(c => {
+      c.font = { name: 'Malgun Gothic', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+      c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF334155' } };
+    });
+
+    const buf = await wb.xlsx.writeBuffer();
+    const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '부서일정_업로드양식_' + today + '.xlsx';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
+    showToast('📥 부서일정 엑셀 양식을 내려받았습니다.');
+  } catch (err) {
+    showAppAlert('양식 생성 오류:\n' + (err && err.message ? err.message : String(err)));
+  }
+}
+
+async function exportDeptStatusExcel() {
+  if (typeof ExcelJS === 'undefined') {
+    showAppAlert('엑셀 변환 도구(ExcelJS)가 로드되지 않았습니다. 인터넷 연결을 확인해 주세요.');
+    return;
+  }
+  const selTheme = document.getElementById('deptThemeSelect') ? document.getElementById('deptThemeSelect').value : 'ALL';
+  const allThemesChk = document.getElementById('deptAllThemesChk') && document.getElementById('deptAllThemesChk').checked;
+  const exportAll = (allThemesChk || selTheme === 'ALL' || !selTheme);
+
+  const schedules = (_deptData.schedules || []).filter(s => exportAll || (s.themeId || '') === selTheme);
+  const themes = (_deptData.themes || []).filter(t => exportAll || (t.themeId || '') === selTheme);
+
+  if (schedules.length === 0 && themes.length === 0) {
+    showAppAlert('내려받을 일정 데이터가 없습니다.');
+    return;
+  }
+
+  try {
+    const wb = new ExcelJS.Workbook();
+    wb.creator = '현장점검 보고 앱 v1.0.13';
+    const cfg = getDeptHubConfig();
+    const today = getLocalDateStr();
+
+    const assigned = schedules.filter(s => s.status !== '예비대기' && s.type !== '예비물량');
+    const reserve = schedules.filter(s => s.status === '예비대기' || s.type === '예비물량');
+    const doneCnt = assigned.filter(s => s.status === '완료').length;
+    const pendCnt = assigned.filter(s => s.status === '예정').length;
+    const closedCnt = assigned.filter(s => s.status === '휴폐업').length;
+    const ratePct = assigned.length > 0 ? Math.round((doneCnt / assigned.length) * 1000) / 10 : 0;
+
+    // 1. 요약_현황 탭
+    const wsSum = wb.addWorksheet('요약_현황');
+    wsSum.columns = [
+      { width: 18 }, { width: 12 }, { width: 12 }, { width: 12 }, { width: 12 }, { width: 14 }
+    ];
+    wsSum.addRow(['부서 점검 진척 현황 (' + (cfg.deptName || '우리 부서') + ' · ' + (exportAll ? '전체 기간' : selTheme) + ')']);
+    wsSum.mergeCells('A1:F1');
+    wsSum.getCell('A1').font = { name: 'Malgun Gothic', size: 13, bold: true, color: { argb: 'FF1E3A5F' } };
+    wsSum.getRow(1).height = 28;
+
+    wsSum.addRow(['추출일자', today, '총 배정(본+대체)', assigned.length, '남은 공용예비', reserve.length]);
+    wsSum.addRow(['완료', doneCnt, '예정', pendCnt, '휴폐업', closedCnt]);
+    wsSum.addRow(['전체 진척률', ratePct + '%', '', '', '', '']);
+    wsSum.addRow([]);
+
+    wsSum.addRow(['담당자', '총 배정', '완료', '예정', '휴폐업', '진척률(%)']);
+    wsSum.getRow(6).eachCell(c => {
+      c.font = { name: 'Malgun Gothic', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+      c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A5F' } };
+      c.alignment = { horizontal: 'center', vertical: 'center' };
+    });
+
+    const byInsp = {};
+    assigned.forEach(s => {
+      const k = s.inspector || '(미지정)';
+      if (!byInsp[k]) byInsp[k] = { total: 0, done: 0, pend: 0, closed: 0 };
+      byInsp[k].total++;
+      if (s.status === '완료') byInsp[k].done++;
+      else if (s.status === '휴폐업') byInsp[k].closed++;
+      else byInsp[k].pend++;
+    });
+    Object.keys(byInsp).sort().forEach(name => {
+      const st = byInsp[name];
+      const pct = st.total > 0 ? Math.round((st.done / st.total) * 1000) / 10 : 0;
+      const r = wsSum.addRow([name, st.total, st.done, st.pend, st.closed, pct + '%']);
+      r.eachCell((c, idx) => {
+        c.alignment = { horizontal: idx === 1 ? 'left' : 'center', vertical: 'center' };
+      });
+    });
+
+    // 2. 테마_지시사항 탭
+    const wsT = wb.addWorksheet('테마_지시사항');
+    wsT.columns = [
+      { header: 'themeId', key: 'themeId', width: 16 },
+      { header: '테마제목', key: 'title', width: 34 },
+      { header: '점검기간', key: 'period', width: 24 },
+      { header: '세부지시사항', key: 'guide', width: 58 }
+    ];
+    themes.forEach(t => wsT.addRow(t));
+    wsT.getRow(1).eachCell(c => {
+      c.font = { name: 'Malgun Gothic', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+      c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1E3A5F' } };
+      c.alignment = { horizontal: 'center', vertical: 'center' };
+    });
+    wsT.views = [{ state: 'frozen', ySplit: 1 }];
+
+    // 3. 사업장_일정 탭
+    const wsS = wb.addWorksheet('사업장_일정');
+    wsS.columns = [
+      { header: 'id', key: 'id', width: 18 },
+      { header: 'themeId', key: 'themeId', width: 14 },
+      { header: '물량구분', key: 'type', width: 11 },
+      { header: '사업장명', key: 'company', width: 24 },
+      { header: '소재지', key: 'address', width: 28 },
+      { header: '산업대분류', key: 'major', width: 12 },
+      { header: '세부공종', key: 'sub', width: 32 },
+      { header: '근로자수', key: 'workers', width: 10 },
+      { header: '공사금액(억)', key: 'cost', width: 12 },
+      { header: '담당자', key: 'inspector', width: 11 },
+      { header: '예정일', key: 'date', width: 13 },
+      { header: '상태', key: 'status', width: 10 },
+      { header: '비고', key: 'note', width: 26 }
+    ];
+    wsS.getRow(1).eachCell(c => {
+      c.font = { name: 'Malgun Gothic', size: 10, bold: true, color: { argb: 'FFFFFFFF' } };
+      c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0F766E' } };
+      c.alignment = { horizontal: 'center', vertical: 'center' };
+    });
+    wsS.getRow(1).height = 24;
+
+    const statusColors = {
+      '완료': { bg: 'FFDCFCE7', fg: 'FF166534' },
+      '휴폐업': { bg: 'FFFEE2E2', fg: 'FF991B1B' },
+      '예정': { bg: 'FFDBEAFE', fg: 'FF1E40AF' },
+      '예비대기': { bg: 'FFE0F2FE', fg: 'FF0369A1' }
+    };
+
+    schedules.forEach(s => {
+      const row = wsS.addRow({
+        id: s.id, themeId: s.themeId, type: s.type, company: s.company,
+        address: s.address, major: s.major, sub: s.sub,
+        workers: s.workers, cost: s.cost, inspector: s.inspector,
+        date: s.date, status: s.status, note: s.note
+      });
+      const stCell = row.getCell(12);
+      const sc = statusColors[s.status];
+      if (sc) {
+        stCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: sc.bg } };
+        stCell.font = { name: 'Malgun Gothic', size: 10, bold: true, color: { argb: sc.fg } };
+      }
+      stCell.alignment = { horizontal: 'center', vertical: 'center' };
+    });
+    wsS.views = [{ state: 'frozen', xSplit: 3, ySplit: 1 }];
+
+    const buf = await wb.xlsx.writeBuffer();
+    const blob = new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const safeDept = (cfg.deptName || '부서').replace(/[\\\/\?\*\[\]:]/g, '_');
+    const scopeTag = exportAll ? '전체기간' : selTheme.replace(/[\\\/\?\*\[\]:]/g, '_');
+    const fileName = '점검일정_진척현황_' + safeDept + '_' + scopeTag + '_' + today + '.xlsx';
+
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
+    showToast('📊 부서 점검 진척현황 엑셀(' + schedules.length + '건)을 내려받았습니다.');
+  } catch (err) {
+    showAppAlert('현황 엑셀 생성 오류:\n' + (err && err.message ? err.message : String(err)));
   }
 }
 
